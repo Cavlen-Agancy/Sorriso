@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Image as ImageIcon, Trash2, UploadCloud } from 'lucide-vue-next'
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 const canManageSettings = useAdminCan('settings.business')
 const toast = useAdminToast()
 const { confirm: confirmDialog } = useAdminConfirm()
@@ -39,8 +39,8 @@ const missingAr = computed(() => ({
 const missingArCount = computed(() => Object.values(missingAr.value).filter(Boolean).length)
 
 const uploadLabels: Record<string, { en: string, ar: string }> = {
-  logo: { en: 'Logo', ar: 'الشعار' },
-  favicon: { en: 'Favicon', ar: 'أيقونة المتصفح' },
+  logo: { en: t('adm.generalLogo'), ar: 'الشعار' },
+  favicon: { en: t('adm.generalFavicon'), ar: 'أيقونة المتصفح' },
   hero: { en: 'Hero image', ar: 'صورة الواجهة' },
 }
 
@@ -119,21 +119,21 @@ async function deleteLogo() {
     <!-- Field 1: Store Name -->
     <div class="rounded-md border bg-white p-4 shadow-xs dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
       <h2 class="mb-1 font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {{ 'Store Name' }}
+        {{ t('adm.generalName') }}
       </h2>
       <p class="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Platform name in Arabic and English as shown in the navbar.' }}
+        {{ t('adm.generalNameHint') }}
       </p>
 
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label class="block">
             <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              {{ 'Store Name (AR)' }}
+              {{ t('adm.generalNameAr') }}
             </span>
             <input v-model="form.siteNameAr" type="text" placeholder="أمير" dir="rtl" :class="settingsInputCls" :style="{ borderColor: missingAr.siteName ? '#F59E0B' : 'var(--color-border)' }" />
             <span v-if="missingAr.siteName" class="mt-1 block text-[11px] font-medium text-amber-600 dark:text-amber-400">
-              {{ 'Heads up: English is filled but the Arabic translation is empty.' }}
+              {{ t('adm.warnArEmpty') }}
             </span>
           </label>
           <!-- Live navbar preview (AR) -->
@@ -150,7 +150,7 @@ async function deleteLogo() {
         <div>
           <label class="block">
             <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              {{ 'Store Name (EN)' }}
+              {{ t('adm.generalNameEn') }}
             </span>
             <input v-model="form.siteNameEn" type="text" placeholder="Sorriso Dental Clinics" dir="ltr" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
@@ -170,10 +170,10 @@ async function deleteLogo() {
     <!-- Field 2: Logo -->
     <div class="rounded-md border bg-white p-4 shadow-xs dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
       <h2 class="mb-1 font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {{ 'Logo' }}
+        {{ t('adm.generalLogo') }}
       </h2>
       <p class="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Recommended size: 200×60px — transparent PNG' }}
+        {{ t('adm.generalLogoSize') }}
       </p>
 
       <label
@@ -189,15 +189,15 @@ async function deleteLogo() {
           </div>
           <UploadCloud v-else class="h-8 w-8 text-neutral-400 transition-colors group-hover:text-primary" aria-hidden="true" />
           <span class="mt-2 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ uploadingType === 'logo' ? ('Uploading…') : ('Click to browse logo or drag & drop here') }}
+            {{ uploadingType === 'logo' ? (t('adm.uploading')) : (t('adm.generalLogoBrowse')) }}
           </span>
-          <span class="mt-1 block text-[11px] text-neutral-400">PNG, JPG, or WEBP. Max 5MB.</span>
+          <span class="mt-1 block text-[11px] text-neutral-400">{{ t('adm.generalUploadHint') }}</span>
         </div>
         <input type="file" accept="image/*" class="hidden" @change="uploadFile('logo', $event)" />
       </label>
 
       <div v-if="data?.logoPath" class="mt-2 flex items-center justify-between">
-        <span class="text-[11px] text-neutral-400">{{ 'Current logo previewed above.' }}</span>
+        <span class="text-[11px] text-neutral-400">{{ t('adm.generalLogoCurrent') }}</span>
         <button
           type="button"
           :disabled="deletingLogo || !canManageSettings"
@@ -205,7 +205,7 @@ async function deleteLogo() {
           @click="deleteLogo"
         >
           <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ deletingLogo ? '…' : ('Delete logo') }}</span>
+          <span>{{ deletingLogo ? '…' : (t('adm.generalLogoDelete')) }}</span>
         </button>
       </div>
     </div>
@@ -213,24 +213,24 @@ async function deleteLogo() {
     <!-- Field 3: Tagline -->
     <div class="rounded-md border bg-white p-4 shadow-xs dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
       <h2 class="mb-1 font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {{ 'Tagline' }}
+        {{ t('adm.generalTagline') }}
       </h2>
       <p class="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Brand statement below the store name and in the hero.' }}
+        {{ t('adm.generalTaglineHint') }}
       </p>
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block">
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ 'Tagline (AR)' }}
+            {{ t('adm.generalTaglineAr') }}
           </span>
           <input v-model="form.taglineAr" type="text" placeholder="اعملها صح، اعملها بذكاء" dir="rtl" :class="settingsInputCls" :style="{ borderColor: missingAr.tagline ? '#F59E0B' : 'var(--color-border)' }" />
           <span v-if="missingAr.tagline" class="mt-1 block text-[11px] font-medium text-amber-600 dark:text-amber-400">
-            {{ 'Heads up: English is filled but the Arabic translation is empty.' }}
+            {{ t('adm.warnArEmpty') }}
           </span>
         </label>
         <label class="block">
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ 'Tagline (EN)' }}
+            {{ t('adm.generalTaglineEn') }}
           </span>
           <input v-model="form.taglineEn" type="text" placeholder="Do It Right, Do It Smart" dir="ltr" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" />
         </label>
@@ -240,16 +240,16 @@ async function deleteLogo() {
     <!-- Field 4: Brand Colors -->
     <div class="rounded-md border bg-white p-4 shadow-xs dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
       <h2 class="mb-1 font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {{ 'Brand Colors' }}
+        {{ t('adm.generalColors') }}
       </h2>
       <p class="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Pick brand colors with instant preview.' }}
+        {{ t('adm.generalColorsHint') }}
       </p>
 
       <div class="grid gap-4 sm:grid-cols-3">
         <div>
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ 'Dark Primary' }}
+            {{ t('adm.generalColorDarkPrimary') }}
           </span>
           <div class="flex items-center gap-2">
             <label class="relative h-11 w-10 shrink-0 cursor-pointer overflow-hidden rounded-full border border-neutral-300 shadow-xs" :style="{ backgroundColor: form.primaryDarkColor }" title="Pick color">
@@ -261,7 +261,7 @@ async function deleteLogo() {
 
         <div>
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ 'Primary' }}
+            {{ t('adm.generalColorPrimary') }}
           </span>
           <div class="flex items-center gap-2">
             <label class="relative h-11 w-10 shrink-0 cursor-pointer overflow-hidden rounded-full border border-neutral-300 shadow-xs" :style="{ backgroundColor: form.primaryColor }" title="Pick color">
@@ -273,7 +273,7 @@ async function deleteLogo() {
 
         <div>
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ 'Accent' }}
+            {{ t('adm.generalColorAccent') }}
           </span>
           <div class="flex items-center gap-2">
             <label class="relative h-11 w-10 shrink-0 cursor-pointer overflow-hidden rounded-full border border-neutral-300 shadow-xs" :style="{ backgroundColor: form.accentColor }" title="Pick color">
@@ -305,10 +305,10 @@ async function deleteLogo() {
     <!-- Field 5: Favicon -->
     <div class="rounded-md border bg-white p-4 shadow-xs dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
       <h2 class="mb-1 font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-        {{ 'Favicon' }}
+        {{ t('adm.generalFavicon') }}
       </h2>
       <p class="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Recommended size: 32×32px or 64×64px — ICO or PNG' }}
+        {{ t('adm.generalFaviconSize') }}
       </p>
       <div class="flex items-center gap-4">
         <label
@@ -324,9 +324,9 @@ async function deleteLogo() {
         </label>
         <div class="text-xs text-neutral-500 dark:text-neutral-400">
           <p class="font-semibold text-neutral-700 dark:text-neutral-300">
-            {{ uploadingType === 'favicon' ? ('Uploading…') : ('Click or drag the icon file here') }}
+            {{ uploadingType === 'favicon' ? (t('adm.uploading')) : (t('adm.generalFaviconPick')) }}
           </p>
-          <p class="mt-1 text-[11px]">ICO, PNG. Square icon.</p>
+          <p class="mt-1 text-[11px]">{{ t('adm.generalIconHint') }}</p>
         </div>
       </div>
     </div>
@@ -351,11 +351,11 @@ async function deleteLogo() {
       :disabled="loading || !canManageSettings"
       class="h-12 w-full rounded-lg bg-primary text-sm font-bold text-on-primary shadow-xs transition hover:bg-primary/90 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {{ loading ? ('Saving…') : ('Save Changes') }}
+      {{ loading ? (t('adm.saving')) : (t('adm.saveChanges')) }}
     </button>
     <div class="flex items-center justify-center gap-3 text-[11px]">
       <span :class="dirty ? 'text-amber-600 dark:text-amber-400' : 'text-neutral-400'">
-        {{ dirty ? ('Unsaved changes') : ('All changes saved') }}
+        {{ dirty ? (t('adm.unsaved')) : (t('adm.saved')) }}
       </span>
       <button
         v-if="dirty"
@@ -363,7 +363,7 @@ async function deleteLogo() {
         class="font-semibold text-neutral-500 underline-offset-2 hover:underline dark:text-neutral-400"
         @click="reset"
       >
-        {{ 'Reset' }}
+        {{ t('adm.reset') }}
       </button>
       <span v-if="missingArCount > 0" class="font-medium text-amber-600 dark:text-amber-400">
         {{ `${missingArCount} Arabic field${missingArCount > 1 ? 's' : ''} empty while English is filled.` }}

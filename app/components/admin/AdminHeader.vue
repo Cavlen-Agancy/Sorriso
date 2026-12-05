@@ -71,7 +71,7 @@ const userInitials = computed(() => {
         <div class="text-xs leading-tight">
           <p class="font-semibold text-ink dark:text-white">{{ data.user.name }}</p>
           <p class="text-[10px] text-muted dark:text-neutral-400">
-            {{ data.user.isSuper ? 'Super Admin' : (data.user.role === 'STAFF' ? 'Staff' : 'Admin') }}
+            {{ data.user.isSuper ? t('adm.superAdmin') : (data.user.role === 'STAFF' ? t('adm.roleStaff') : t('adm.roleAdmin')) }}
           </p>
         </div>
       </div>
