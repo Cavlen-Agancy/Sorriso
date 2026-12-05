@@ -131,7 +131,7 @@ async function openAssignModal(b: any) {
     availableStaff.value = res.staff || []
   }
   catch (e: any) {
-    toast.error('Error', e?.data?.message || 'Could not load staff list')
+    toast.error(t('bk.error'), e?.data?.message || t('bk.staffLoadError'))
   }
   finally {
     staffPickerLoading.value = false
@@ -147,7 +147,7 @@ async function submitAssign() {
       body: { staffId: selectedStaffId.value },
     })
     toast.success(
-      'Assigned',
+      t('bk.assigned'),
       t('adminBookings.assignedSuccess'),
     )
     assignModalOpen.value = false
@@ -155,8 +155,8 @@ async function submitAssign() {
   }
   catch (e: any) {
     toast.error(
-      'Assignment Failed',
-      e?.data?.message || 'Failed to assign staff member',
+      t('bk.assignFailed'),
+      e?.data?.message || t('bk.assignStaffFailed'),
     )
   }
   finally {
@@ -195,7 +195,7 @@ async function submitStaffCancel() {
       },
     })
     toast.success(
-      'Cancelled',
+      t('bk.cancelled'),
       t('adminBookings.cancelSuccess'),
     )
     cancelModalOpen.value = false
@@ -204,8 +204,8 @@ async function submitStaffCancel() {
   }
   catch (e: any) {
     toast.error(
-      'Cancellation Failed',
-      e?.data?.message || 'Failed to cancel booking(s)',
+      t('bk.cancelFailed'),
+      e?.data?.message || t('bk.cancelBookingsFailed'),
     )
   }
   finally {
@@ -234,7 +234,7 @@ async function submitAdminCancel() {
       body: { reason: adminCancelReason.value.trim() || undefined },
     })
     toast.success(
-      'Cancelled',
+      t('bk.cancelled'),
       t('adminBookings.cancelSuccess'),
     )
     cancelOpen.value = false
@@ -242,8 +242,8 @@ async function submitAdminCancel() {
   }
   catch (e: any) {
     toast.error(
-      'Cancellation Failed',
-      e?.data?.message || e?.data?.statusMessage || 'Failed to cancel booking',
+      t('bk.cancelFailed'),
+      e?.data?.message || e?.data?.statusMessage || t('bk.cancelBookingFailed'),
     )
   }
   finally {
@@ -338,7 +338,7 @@ function toggleSelect(id: string) {
           class="inline-flex h-11 items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-50 px-3.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
         >
           <Filter class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Filter</span>
+          <span>{{ t('bk.filter') }}</span>
         </button>
 
         <!-- Reset Button -->
@@ -349,7 +349,7 @@ function toggleSelect(id: string) {
           @click="resetFilters"
         >
           <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Reset</span>
+          <span>{{ t('bk.reset') }}</span>
         </button>
       </form>
     </div>
@@ -361,13 +361,13 @@ function toggleSelect(id: string) {
           <thead class="sticky top-0 z-10">
             <tr class="border-b bg-neutral-50/75 text-[10px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
               <th scope="col" class="w-8 px-3 py-3 text-center">#</th>
-              <th scope="col" class="px-4 py-3 text-start">Booking</th>
-              <th scope="col" class="px-4 py-3 text-start">Customer</th>
-              <th scope="col" class="px-4 py-3 text-start">Service</th>
-              <th scope="col" class="px-4 py-3 text-start">Time (Berlin)</th>
-              <th scope="col" class="px-4 py-3 text-center">Status</th>
-              <th scope="col" class="px-4 py-3 text-start">Staff</th>
-              <th scope="col" class="px-4 py-3 text-end">Actions</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('bk.booking') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('bk.customer') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('bk.service') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('bk.time') }}</th>
+              <th scope="col" class="px-4 py-3 text-center">{{ t('bk.status') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('bk.staff') }}</th>
+              <th scope="col" class="px-4 py-3 text-end">{{ t('bk.actions') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -432,9 +432,7 @@ function toggleSelect(id: string) {
                   <UserCheck class="h-3 w-3 text-emerald-600" aria-hidden="true" />
                   {{ b.assignedStaff.name }}
                 </span>
-                <span v-else class="text-[11px] text-neutral-400 italic">
-                  Unassigned
-                </span>
+                <span v-else class="text-[11px] text-neutral-400 italic">{{ t('bk.unassigned') }}</span>
               </td>
 
               <!-- Actions -->
@@ -459,7 +457,7 @@ function toggleSelect(id: string) {
                     title="Cancel booking"
                     @click="openCancel(b)" aria-label="Cancel booking">
                     <X class="h-3 w-3" aria-hidden="true" />
-                    <span>Cancel booking</span>
+                    <span>{{ t('bk.cancelBooking') }}</span>
                   </button>
 
                   <!-- Staff Cancel (Assigned staff or manager) -->
@@ -470,7 +468,7 @@ function toggleSelect(id: string) {
                     title="Cancel assignment and return to queue"
                     @click="openCancelSingle(b)" aria-label="Cancel assignment and return to queue">
                     <UserX class="h-3 w-3" aria-hidden="true" />
-                    <span>Cancel</span>
+                    <span>{{ t('bk.cancel') }}</span>
                   </button>
                 </div>
               </td>
@@ -517,17 +515,14 @@ function toggleSelect(id: string) {
           </button>
         </div>
 
-        <p class="mb-3 text-xs text-neutral-500">
-          Booking: <span class="font-mono font-bold text-neutral-700 dark:text-neutral-300">{{ targetBooking?.bookingNumber }}</span> · {{ formatDate(targetBooking?.startsAt) }} ({{ targetBooking?.durationMinSnapshot }} min)
+        <p class="mb-3 text-xs text-neutral-500">{{ t('bk.bookingColon') }}<span class="font-mono font-bold text-neutral-700 dark:text-neutral-300">{{ targetBooking?.bookingNumber }}</span> · {{ formatDate(targetBooking?.startsAt) }} ({{ targetBooking?.durationMinSnapshot }} min)
         </p>
 
         <div v-if="staffPickerLoading" class="flex justify-center p-6">
           <Loader2 class="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
         </div>
 
-        <div v-else-if="!availableStaff.length" class="p-4 text-center text-xs text-neutral-400">
-          No active staff members found.
-        </div>
+        <div v-else-if="!availableStaff.length" class="p-4 text-center text-xs text-neutral-400">{{ t('bk.noStaff') }}</div>
 
         <div v-else class="space-y-2 max-h-60 overflow-y-auto p-1">
           <label
@@ -553,23 +548,19 @@ function toggleSelect(id: string) {
                 <p class="text-[10px] text-neutral-400">{{ st.email }}</p>
               </div>
             </div>
-            <span v-if="!st.isAvailable" class="rounded bg-rose-100 px-1.5 py-0.5 text-[9px] font-bold text-rose-700 dark:bg-rose-950 dark:text-rose-300">
-              Unavailable (Overlapping)
-            </span>
+            <span v-if="!st.isAvailable" class="rounded bg-rose-100 px-1.5 py-0.5 text-[9px] font-bold text-rose-700 dark:bg-rose-950 dark:text-rose-300">{{ t('bk.overlap') }}</span>
           </label>
         </div>
 
         <div class="mt-5 flex justify-end gap-2 border-t pt-3" :style="{ borderColor: 'var(--color-border)' }">
-          <button type="button" class="h-11 rounded px-3 text-xs font-semibold text-neutral-600 hover:bg-neutral-100" @click="assignModalOpen = false">
-            Cancel
-          </button>
+          <button type="button" class="h-11 rounded px-3 text-xs font-semibold text-neutral-600 hover:bg-neutral-100" @click="assignModalOpen = false">{{ t('bk.cancel') }}</button>
           <button
             type="button"
             :disabled="assigningLoading || !selectedStaffId"
             class="inline-flex h-11 items-center gap-1 rounded bg-primary px-4 text-xs font-bold text-on-primary hover:bg-primary/90 disabled:opacity-50"
             @click="submitAssign"
           >
-            <span>Save</span>
+            <span>{{ t('bk.save') }}</span>
           </button>
         </div>
       </div>
@@ -585,9 +576,7 @@ function toggleSelect(id: string) {
     >
       <div class="w-full max-w-md rounded-lg border bg-white p-6 shadow-xl dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
         <div class="mb-4 flex items-center justify-between border-b pb-3" :style="{ borderColor: 'var(--color-border)' }">
-          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">
-            Cancel Assignment
-          </h3>
+          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">{{ t('bk.cancelAssignment') }}</h3>
           <button type="button" class="text-neutral-400 hover:text-neutral-600" @click="cancelModalOpen = false" :aria-label="t('common.close')">
             <X class="h-4 w-4" aria-hidden="true" />
           </button>
@@ -609,16 +598,14 @@ function toggleSelect(id: string) {
         </label>
 
         <div class="flex justify-end gap-2 border-t pt-3" :style="{ borderColor: 'var(--color-border)' }">
-          <button type="button" class="h-11 rounded px-3 text-xs font-semibold text-neutral-600 hover:bg-neutral-100" @click="cancelModalOpen = false">
-            Keep Assigned
-          </button>
+          <button type="button" class="h-11 rounded px-3 text-xs font-semibold text-neutral-600 hover:bg-neutral-100" @click="cancelModalOpen = false">{{ t('bk.keepAssigned') }}</button>
           <button
             type="button"
             :disabled="cancellingLoading"
             class="inline-flex h-11 items-center gap-1 rounded bg-rose-600 px-4 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
             @click="submitStaffCancel"
           >
-            <span>Confirm Cancel</span>
+            <span>{{ t('bk.confirmCancel') }}</span>
           </button>
         </div>
       </div>
@@ -634,9 +621,7 @@ function toggleSelect(id: string) {
     >
       <div class="w-full max-w-md rounded-lg border bg-white p-6 shadow-xl dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
         <div class="mb-4 flex items-center justify-between border-b pb-3" :style="{ borderColor: 'var(--color-border)' }">
-          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">
-            Cancel booking
-          </h3>
+          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">{{ t('bk.cancelBooking') }}</h3>
           <button type="button" class="text-neutral-400 hover:text-neutral-600" @click="cancelOpen = false" :aria-label="t('common.close')">
             <X class="h-4 w-4" aria-hidden="true" />
           </button>
@@ -652,15 +637,13 @@ function toggleSelect(id: string) {
         </label>
 
         <div class="flex justify-end gap-2 border-t pt-3" :style="{ borderColor: 'var(--color-border)' }">
-          <button type="button" class="h-11 rounded-md px-4 text-xs font-semibold text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800" @click="cancelOpen = false">Cancel</button>
+          <button type="button" class="h-11 rounded-md px-4 text-xs font-semibold text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800" @click="cancelOpen = false">{{ t('bk.cancel') }}</button>
           <button
             type="button"
             :disabled="adminCancelling"
             class="h-11 rounded-md bg-rose-600 px-5 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
             @click="submitAdminCancel"
-          >
-            Confirm cancellation
-          </button>
+          >{{ t('bk.confirmCancellation') }}</button>
         </div>
       </div>
     </div>
