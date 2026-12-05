@@ -20,6 +20,7 @@ async function main() {
     create: {
       email,
       name: 'Super Admin',
+      role: 'ADMIN',
       passwordHash: await bcrypt.hash(password, 10),
       isSuper: true,
       isActive: true,

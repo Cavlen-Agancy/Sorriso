@@ -9,6 +9,7 @@
 // checked by callers via tzParts (Africa/Cairo at the edges).
 
 import { overlaps } from './booking-slots.ts'
+import { prisma } from './prisma.ts'
 
 export interface StaffOption {
   id: string
@@ -40,7 +41,7 @@ type DbClient = {
 }
 
 function db(c?: unknown): DbClient {
-  return (c ?? (globalThis as any).prisma ?? (prisma as unknown)) as DbClient
+  return (c ?? prisma) as unknown as DbClient
 }
 
 /** Bookable staff for a service. Empty StaffService rows = all services. */

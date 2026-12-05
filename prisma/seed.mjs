@@ -5,7 +5,7 @@
 //   - Site settings row (only when none exists; timezone defaults to Africa/Cairo).
 //   - Starter services, only when the Service table is empty.
 //   - Opening hours, only when the WorkingHours table is empty.
-//   - One bookable STAFF user + profile, only when no STAFF user exists.
+//   - One bookable STAFF user + profile, only when no real STAFF user exists (the super admin does not count).
 //
 // Everything below is a starting point: edit it from the admin panel
 // (Clinic Management: Services, Team, Working Hours).
@@ -56,10 +56,12 @@ async function main() {
 
   await prisma.adminUser.upsert({
     where: { email },
-    update: {},
+    // role was left at the column default (STAFF) by an earlier seed run: fix it.
+    update: { role: 'ADMIN' },
     create: {
       email,
       name: 'Super Admin',
+      role: 'ADMIN',
       passwordHash: await bcrypt.hash(password, 10),
       isSuper: true,
       isActive: true,
@@ -103,7 +105,7 @@ async function main() {
     console.log('Created opening hours (Sat-Thu 10:00-20:00, Friday closed)')
   }
 
-  if ((await prisma.adminUser.count({ where: { role: 'STAFF' } })) === 0) {
+  if ((await prisma.adminUser.count({ where: { role: 'STAFF', isSuper: false } })) === 0) {
     // Nobody knows this password. Online booking only needs the STAFF user to
     // exist; to let the dentist log in, set a password from the admin Users page.
     const staff = await prisma.adminUser.create({
