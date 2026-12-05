@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Store } from 'lucide-vue-next'
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 
 const canManageSettings = useAdminCan('settings.business')
 
@@ -28,15 +28,15 @@ const {
       <div class="mb-3 flex items-center gap-2">
         <Store class="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-          {{ 'Catalog Settings' }}
+          {{ t('adm.storeCatalog') }}
         </h2>
       </div>
 
       <div class="grid max-w-xl gap-4 sm:grid-cols-2">
         <label class="block">
-          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Products Per Page</span>
+          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('adm.storePerPage') }}</span>
           <input v-model.number="form.productsPerPage" type="number" min="4" max="100" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" />
-          <span class="mt-1 block text-[11px] text-neutral-400">Default number of items displayed per catalog pagination page.</span>
+          <span class="mt-1 block text-[11px] text-neutral-400">{{ t('adm.storePerPageHint') }}</span>
         </label>
       </div>
     </div>
@@ -57,9 +57,9 @@ const {
       :loading="loading"
       :dirty="dirty"
       :disabled="!canManageSettings"
-      :save-label="'Save Store Config'"
-      :saving-label="'Saving…'"
-      :reset-label="'Reset'"
+      :save-label="t('adm.saveStore')"
+      :saving-label="t('adm.saving')"
+      :reset-label="t('adm.reset')"
       @reset="reset"
     />
   </form>

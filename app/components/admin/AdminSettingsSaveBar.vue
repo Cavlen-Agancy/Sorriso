@@ -13,16 +13,16 @@ const props = withDefaults(defineProps<{
   loading: false,
   dirty: false,
   disabled: false,
-  saveLabel: 'Save',
-  savingLabel: 'Saving…',
-  resetLabel: 'Reset',
+  saveLabel: '',
+  savingLabel: '',
+  resetLabel: '',
 })
 
 defineEmits<{
   (e: 'reset'): void
 }>()
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 </script>
 
 <template>
@@ -39,10 +39,10 @@ const { locale } = useI18n()
           :class="dirty ? 'bg-amber-500' : 'bg-emerald-500'"
           aria-hidden="true"
         />
-        <span v-if="dirty">{{ 'Unsaved changes' }}</span>
+        <span v-if="dirty">{{ t('adm.unsaved') }}</span>
         <span v-else class="inline-flex items-center gap-1">
           <Check class="h-3 w-3" aria-hidden="true" />
-          {{ 'All changes saved' }}
+          {{ t('adm.saved') }}
         </span>
       </span>
 
@@ -57,7 +57,7 @@ const { locale } = useI18n()
         @click="$emit('reset')"
       >
         <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-        <span>{{ resetLabel }}</span>
+        <span>{{ resetLabel || t('adm.reset') }}</span>
       </button>
 
       <button
@@ -66,7 +66,7 @@ const { locale } = useI18n()
         class="inline-flex h-11 items-center gap-1.5 rounded-md bg-primary px-6 text-xs font-semibold text-on-primary shadow-xs transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Save class="h-3.5 w-3.5" aria-hidden="true" />
-        <span>{{ loading ? savingLabel : saveLabel }}</span>
+        <span>{{ loading ? (savingLabel || t('adm.saving')) : (saveLabel || t('adm.save')) }}</span>
       </button>
     </div>
   </div>

@@ -220,10 +220,10 @@ const quickActions = computed(() => [
       <div class="mb-3 flex items-center justify-between">
         <div>
           <h2 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100 sm:text-base">
-            {{ 'Quick Actions' }}
+            {{ t('adm.quickActions') }}
           </h2>
           <p class="text-xs text-neutral-500 dark:text-neutral-400">
-            {{ 'Direct access to frequent administrative workflows.' }}
+            {{ t('adm.quickActionsHint') }}
           </p>
         </div>
       </div>
