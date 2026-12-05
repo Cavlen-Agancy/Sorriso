@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Menu, Moon, Sun } from 'lucide-vue-next'
+import { Languages, Menu, Moon, Sun } from 'lucide-vue-next'
 
 defineEmits<{
   (e: 'toggle-sidebar'): void
 }>()
 
-const { t } = useI18n()
+const { t, locale, setLocale } = useI18n()
 const colorMode = useColorMode()
 const { data } = useAdminSession()
 
@@ -13,6 +13,20 @@ const isDark = computed(() => colorMode.value === 'dark')
 
 function toggleTheme() {
   colorMode.preference = isDark.value ? 'light' : 'dark'
+}
+
+// Admin language switch: Arabic is the default for everyone; the choice is
+// remembered in a cookie and re-applied by app/plugins/locale-cookie.ts.
+const localeCookie = useCookie<string | null>('sorriso-locale', {
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: 'lax',
+  path: '/',
+})
+
+async function toggleLocale() {
+  const next = locale.value === 'ar' ? 'en' : 'ar'
+  localeCookie.value = next
+  await setLocale(next)
 }
 
 const userInitials = computed(() => {
@@ -44,6 +58,18 @@ const userInitials = computed(() => {
       <!-- Latest activity -->
       <AdminActivityBell />
 
+      <!-- Language toggle (AR / EN) -->
+      <button
+        type="button"
+        :aria-label="t('common.switchLanguage')"
+        :title="t('common.switchLanguage')"
+        class="flex h-11 min-w-10 items-center justify-center gap-1 rounded-md border border-line px-2 text-[11px] font-bold text-ink transition-colors hover:bg-sand/60 dark:border-white/10 dark:text-white dark:hover:bg-white/10"
+        @click="toggleLocale"
+      >
+        <Languages class="h-4 w-4" aria-hidden="true" />
+        <span>{{ locale === 'ar' ? 'EN' : 'AR' }}</span>
+      </button>
+
       <!-- Theme toggle -->
       <button
         type="button"
@@ -71,7 +97,7 @@ const userInitials = computed(() => {
         <div class="text-xs leading-tight">
           <p class="font-semibold text-ink dark:text-white">{{ data.user.name }}</p>
           <p class="text-[10px] text-muted dark:text-neutral-400">
-            {{ data.user.isSuper ? 'Super Admin' : (data.user.role === 'STAFF' ? 'Staff' : 'Admin') }}
+            {{ data.user.isSuper ? t('adm.superAdmin') : (data.user.role === 'STAFF' ? t('adm.roleStaff') : t('adm.roleAdmin')) }}
           </p>
         </div>
       </div>
