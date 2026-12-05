@@ -311,7 +311,8 @@
     "viewDetails": "View details",
     "storedEncrypted": "Stored (encrypted). Leave blank to keep.",
     "notStored": "No key stored yet.",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "switchLanguage": "Switch language"
   },
   "services": {
     "sectionCount": "{n} services",

@@ -453,7 +453,8 @@
     "viewDetails": "عرض التفاصيل",
     "storedEncrypted": "محفوظ (مشفّر). اتركه فارغًا للإبقاء عليه.",
     "notStored": "لا يوجد مفتاح محفوظ بعد.",
-    "loading": "جارٍ التحميل…"
+    "loading": "جارٍ التحميل…",
+    "switchLanguage": "تغيير اللغة"
   },
   "services": {
     "sectionCount": "{n} خدمات",
