@@ -355,10 +355,10 @@ async function assignTo(staffId: string) {
   assigning.value = true
   try {
     await $fetch(`/api/admin/bookings/${panelId.value}/assign`, { method: 'PUT', body: { staffId } })
-    toast.success('Assigned', t('adminBookings.assignedSuccess'))
+    toast.success(t('cal.assigned'), t('adminBookings.assignedSuccess'))
     await Promise.all([refresh(), refreshDetail()])
   }
-  catch (e: any) { toast.error('Error', e?.data?.message || 'Assign failed') }
+  catch (e: any) { toast.error(t('cal.error'), e?.data?.message || t('cal.assignFailed')) }
   finally { assigning.value = false }
 }
 const completing = ref(false)
@@ -368,7 +368,7 @@ async function completeCurrent() {
     await $fetch(`/api/admin/bookings/${panelId.value}/complete`, { method: 'POST' })
     await Promise.all([refresh(), refreshDetail()])
   }
-  catch (e: any) { toast.error('Error', e?.data?.message || 'Complete failed') }
+  catch (e: any) { toast.error(t('cal.error'), e?.data?.message || t('cal.completeFailed')) }
   finally { completing.value = false }
 }
 const resched = reactive({ at: '', staffId: '' })
@@ -383,9 +383,9 @@ async function rescheduleCurrent() {
     })
     resched.at = ''; resched.staffId = ''
     await Promise.all([refresh(), refreshDetail()])
-    toast.success('Moved', t('calendar.moved'))
+    toast.success(t('cal.moved'), t('calendar.moved'))
   }
-  catch (e: any) { toast.error('Error', e?.data?.message || 'Move failed') }
+  catch (e: any) { toast.error(t('cal.error'), e?.data?.message || t('cal.moveFailed')) }
   finally { rescheduling.value = false }
 }
 
@@ -430,7 +430,7 @@ async function saveManual() {
     manualResult.value = { bookingNumber: res.booking.bookingNumber }
     await refresh()
   }
-  catch (e: any) { manualError.value = e?.data?.message || e?.data?.statusMessage || 'Create failed' }
+  catch (e: any) { manualError.value = e?.data?.message || e?.data?.statusMessage || t('cal.createFailed') }
   finally { savingManual.value = false }
 }
 </script>

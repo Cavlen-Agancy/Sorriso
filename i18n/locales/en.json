@@ -770,5 +770,30 @@
     "cancelFailed": "Cancellation Failed",
     "cancelBookingsFailed": "Failed to cancel booking(s)",
     "cancelBookingFailed": "Failed to cancel booking"
+  },
+  "cal": {
+    "assigned": "Assigned",
+    "error": "Error",
+    "assignFailed": "Assign failed",
+    "completeFailed": "Complete failed",
+    "moved": "Moved",
+    "moveFailed": "Move failed",
+    "createFailed": "Create failed"
+  },
+  "inb": {
+    "markAllRead": "Mark all as read",
+    "name": "Name",
+    "phone": "Phone",
+    "message": "Message",
+    "date": "Date",
+    "status": "Status",
+    "actions": "Actions",
+    "noMessages": "No messages",
+    "delete": "Delete",
+    "close": "Close",
+    "cannotUndo": "This action cannot be undone.",
+    "all": "All",
+    "unread": "Unread",
+    "read": "Read"
   }
 }

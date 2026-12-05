@@ -912,5 +912,30 @@
     "cancelFailed": "تعذّر الإلغاء",
     "cancelBookingsFailed": "تعذّر إلغاء الحجز",
     "cancelBookingFailed": "تعذّر إلغاء الحجز"
+  },
+  "cal": {
+    "assigned": "تم التعيين",
+    "error": "خطأ",
+    "assignFailed": "تعذّر التعيين",
+    "completeFailed": "تعذّر إكمال الحجز",
+    "moved": "تم النقل",
+    "moveFailed": "تعذّر النقل",
+    "createFailed": "تعذّر الإنشاء"
+  },
+  "inb": {
+    "markAllRead": "تحديد الكل كمقروء",
+    "name": "الاسم",
+    "phone": "الهاتف",
+    "message": "الرسالة",
+    "date": "التاريخ",
+    "status": "الحالة",
+    "actions": "إجراءات",
+    "noMessages": "لا توجد رسائل",
+    "delete": "حذف",
+    "close": "إغلاق",
+    "cannotUndo": "لا يمكن التراجع عن هذا الإجراء.",
+    "all": "الكل",
+    "unread": "غير مقروء",
+    "read": "مقروء"
   }
 }
