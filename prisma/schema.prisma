@@ -395,8 +395,8 @@ model SiteSettings {
   // historical duplicate rows are normalized to NULL by the migration.
   singleton Boolean? @unique @default(true)
 
-  siteNameAr           String  @default("أمير")
-  siteNameEn           String  @default("Amir")
+  siteNameAr           String  @default("عيادات سوريسو")
+  siteNameEn           String  @default("Sorriso Dental Clinics")
   taglineAr            String? @db.Text
   taglineEn            String? @db.Text
   logoPath             String?

@@ -32,7 +32,7 @@ getMessaging()
     messaging.onBackgroundMessage((payload) => {
       const title = (payload.notification && payload.notification.title)
         || (payload.data && payload.data.title)
-        || 'Amir'
+        || 'Sorriso'
       const body = (payload.notification && payload.notification.body)
         || (payload.data && payload.data.body)
         || ''
