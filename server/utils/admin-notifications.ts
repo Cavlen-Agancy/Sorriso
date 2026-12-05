@@ -74,8 +74,8 @@ export async function notifyAdmins(input: NotifyAdminsInput): Promise<void> {
         },
       })
       await sendPushToUser(u.id, {
-        title: input.titleEn,
-        body: input.bodyEn,
+        title: input.titleAr || input.titleEn,
+        body: input.bodyAr || input.bodyEn,
         url: userUrl,
         type: input.type,
       }).catch(() => null)
@@ -108,8 +108,8 @@ export async function notifyUser(userId: string, input: NotifyAdminsInput): Prom
       },
     })
     await sendPushToUser(user.id, {
-      title: input.titleEn,
-      body: input.bodyEn,
+      title: input.titleAr || input.titleEn,
+      body: input.bodyAr || input.bodyEn,
       url: userUrl,
       type: input.type,
     }).catch(() => null)

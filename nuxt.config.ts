@@ -67,7 +67,7 @@ export default defineNuxtConfig({
 
   i18n: {
     vueI18n: './i18n.config.ts',
-    defaultLocale: 'en',
+    defaultLocale: 'ar',
     locales: [
       { code: 'en', language: 'en-US', name: 'English', dir: 'ltr' },
       { code: 'ar', language: 'ar-EG', name: 'العربية', dir: 'rtl' },

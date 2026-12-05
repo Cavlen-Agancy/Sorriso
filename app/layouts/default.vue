@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const route = useRoute()
 const { locale, setLocale } = useI18n()
-if (locale.value !== 'en') {
-  await setLocale('en')
+if (locale.value !== 'ar') {
+  await setLocale('ar')
 }
 onMounted(() => {
-  if (locale.value !== 'en') {
-    setLocale('en')
+  if (locale.value !== 'ar') {
+    setLocale('ar')
   }
 })
 const { data: marketingPublic } = await useAsyncData('marketing-public-config', () =>

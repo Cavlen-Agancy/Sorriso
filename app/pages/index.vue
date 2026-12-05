@@ -366,7 +366,7 @@ onBeforeUnmount(() => {
     window.removeEventListener('keydown', handleDialogKeydown)
   }
   cleanupMotion?.()
-  setLocale('en')
+  setLocale('ar')
 })
 </script>
 
