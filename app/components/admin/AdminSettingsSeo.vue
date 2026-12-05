@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Globe, Search, Sparkles } from 'lucide-vue-next'
 
-const { t } = useI18n()
 const canManageSettings = useAdminCan('settings.business')
 
 const {
@@ -32,37 +31,37 @@ const {
       <div class="mb-3 flex items-center gap-2">
         <Search class="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-          {{ t('adm.seoTemplates') }}
+          {{ 'Search Metadata Templates' }}
         </h2>
       </div>
 
       <div class="space-y-4">
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="block">
-            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('adm.seoTitleEn') }}</span>
+            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Meta Title Template (EN)</span>
             <input v-model="form.seoMetaTitleTemplateEn" type="text" placeholder="{page} | Sorriso" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
           <label class="block">
-            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('adm.seoTitleAr') }}</span>
+            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Meta Title Template (AR)</span>
             <input v-model="form.seoMetaTitleTemplateAr" type="text" placeholder="{page} | سوريسو" dir="rtl" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="block">
-            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('adm.seoDescEn') }}</span>
+            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Default Meta Description (EN)</span>
             <textarea v-model="form.seoMetaDescriptionEn" rows="2.5" placeholder="Sorriso Dental Clinics..." class="w-full rounded-md border bg-white p-2.5 text-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:bg-bg" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
           <label class="block">
-            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('adm.seoDescAr') }}</span>
+            <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Default Meta Description (DE)</span>
             <textarea v-model="form.seoMetaDescriptionAr" rows="2.5" placeholder="عيادات سوريسو..." class="w-full rounded-md border bg-white p-2.5 text-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:bg-bg" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
         </div>
 
         <label class="block">
-          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('adm.seoKeywords') }}</span>
+          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Default Keywords</span>
           <input v-model="form.seoKeywords" type="text" placeholder="dental, clinic, sorriso" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" />
-          <span class="mt-1 block text-[11px] text-neutral-400">{{ t('adm.seoKeywordsHint') }}</span>
+          <span class="mt-1 block text-[11px] text-neutral-400">Comma-separated keywords for meta tags.</span>
         </label>
       </div>
     </div>
@@ -72,11 +71,11 @@ const {
       <div class="mb-2 flex items-center gap-2">
         <Sparkles class="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-          {{ t('adm.seoGeo') }}
+          {{ 'GEO & AI Search Knowledge' }}
         </h2>
       </div>
       <p class="mb-4 text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-        {{ t('adm.seoGeoHint') }}
+        {{ 'Structured natural-language summary describing the clinic for search engines and AI models.' }}
       </p>
 
       <textarea
@@ -104,9 +103,9 @@ const {
       :loading="loading"
       :dirty="dirty"
       :disabled="!canManageSettings"
-      :save-label="t('adm.saveSeo')"
-      :saving-label="t('adm.saving')"
-      :reset-label="t('adm.reset')"
+      :save-label="'Save SEO Settings'"
+      :saving-label="'Saving…'"
+      :reset-label="'Reset'"
       @reset="reset"
     />
   </form>

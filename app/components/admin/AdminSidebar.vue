@@ -111,7 +111,7 @@ const userInitials = computed(() => {
             <img src="/logo.png" alt="Sorriso" class="h-9 w-9 shrink-0 rounded object-contain shadow-xs bg-white/10 p-0.5" width="36" height="36" />
             <div class="leading-tight min-w-0">
               <span class="font-heading text-sm font-bold tracking-tight text-white block truncate">{{ t('brand.name') }}</span>
-              <span class="block text-[10px] font-medium tracking-wider text-blue-200 uppercase">{{ t('adm.adminPanel') }}</span>
+              <span class="block text-[10px] font-medium tracking-wider text-blue-200 uppercase">Admin Panel</span>
             </div>
           </NuxtLink>
 
@@ -192,10 +192,10 @@ const userInitials = computed(() => {
           rel="noopener noreferrer"
           class="group flex items-center rounded-md text-xs font-semibold text-neutral-200 transition-colors hover:bg-white/10 hover:text-white border border-white/10"
           :class="collapsed ? 'h-11 w-9 justify-center mx-auto p-0' : 'h-11 w-full gap-2.5 px-3'"
-          :title="t('adm.openSite')"
+          :title="'Open public website in a new tab'"
         >
           <ExternalLink class="h-4 w-4 shrink-0 text-brand-yellow transition-transform group-hover:scale-110" aria-hidden="true" />
-          <span v-if="!collapsed" class="truncate">{{ t('adm.viewWebsite') }}</span>
+          <span v-if="!collapsed" class="truncate">{{ 'View Website' }}</span>
         </NuxtLink>
 
         <!-- User card -->
@@ -214,7 +214,7 @@ const userInitials = computed(() => {
               v-if="data?.user.isSuper"
               class="mt-0.5 inline-block rounded-full bg-white/15 px-1.5 py-0.2 text-[9px] font-bold tracking-wider text-white uppercase"
             >
-              {{ t('adm.superAdmin') }}
+              Super Admin
             </span>
           </div>
         </div>

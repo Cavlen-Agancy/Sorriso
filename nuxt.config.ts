@@ -36,11 +36,6 @@ export default defineNuxtConfig({
     metricsToken: '',
     public: {
       launchMode: isLaunchMode,
-      // Runtime copy for @nuxtjs/i18n's SEO head (it reads this, not the
-      // module option), so canonical/hreflang tags resolve without warnings.
-      i18n: {
-        baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://sorriso.2.24.50.216.sslip.io',
-      },
       // Build-time marker mirrored at runtime so deployment checks can detect a
       // mismatch between the image build and the runtime environment.
       launchModeBuild: isLaunchMode,
