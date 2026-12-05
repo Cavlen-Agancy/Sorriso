@@ -706,7 +706,10 @@
     "updateFailed": "Update Failed",
     "toggleError": "Error toggling service active state",
     "featuredUpdated": "Featured Status Updated",
-    "updateServiceFailed": "Failed to update service"
+    "updateServiceFailed": "Failed to update service",
+    "active": "Active",
+    "inactive": "Inactive",
+    "standard": "Standard"
   },
   "ban": {
     "addBanner": "Add Banner",

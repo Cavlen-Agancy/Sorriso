@@ -848,7 +848,10 @@
     "updateFailed": "تعذّر التحديث",
     "toggleError": "خطأ أثناء تغيير حالة الخدمة",
     "featuredUpdated": "تم تحديث حالة الإبراز",
-    "updateServiceFailed": "تعذّر تحديث الخدمة"
+    "updateServiceFailed": "تعذّر تحديث الخدمة",
+    "active": "نشطة",
+    "inactive": "موقوفة",
+    "standard": "عادية"
   },
   "ban": {
     "addBanner": "إضافة بانر",

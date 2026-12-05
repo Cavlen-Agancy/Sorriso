@@ -354,7 +354,7 @@ async function toggleFeatured(service: any) {
                       :class="s.isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-600 border border-neutral-200 dark:bg-neutral-800 dark:text-neutral-400'"
                     >
                       <span class="h-1.5 w-1.5 rounded-full" :class="s.isActive ? 'bg-emerald-500' : 'bg-neutral-400'" />
-                      <span>{{ s.isActive ? ('Active') : ('Inactive') }}</span>
+                      <span>{{ s.isActive ? t('svc.active') : t('svc.inactive') }}</span>
                     </span>
                     <button
                       v-else
@@ -364,7 +364,7 @@ async function toggleFeatured(service: any) {
                       :title="'Click to toggle visibility'"
                       @click="toggleActive(s)" :aria-label="'Click to toggle visibility'">
                       <span class="h-1.5 w-1.5 rounded-full" :class="s.isActive ? 'bg-emerald-500' : 'bg-neutral-400'" />
-                      <span>{{ s.isActive ? ('Active') : ('Inactive') }}</span>
+                      <span>{{ s.isActive ? t('svc.active') : t('svc.inactive') }}</span>
                     </button>
                   </td>
 
@@ -382,7 +382,7 @@ async function toggleFeatured(service: any) {
                       @click="toggleFeatured(s)" :aria-label="(s.featuredOnHomepage ? 'Featured on home (click to toggle)' : 'Not featured (click to feature)')">
                       <Loader2 v-if="togglingFeaturedId === s.id" class="h-3 w-3 animate-spin text-primary" aria-hidden="true" />
                       <Star v-else class="h-3 w-3" :class="s.featuredOnHomepage ? 'fill-primary text-primary' : 'text-neutral-400'" aria-hidden="true" />
-                      <span>{{ s.featuredOnHomepage ? (t('svc.featured')) : ('Standard') }}</span>
+                      <span>{{ s.featuredOnHomepage ? t('svc.featured') : t('svc.standard') }}</span>
                     </button>
                     <span
                       v-else
@@ -392,7 +392,7 @@ async function toggleFeatured(service: any) {
                         : 'bg-neutral-100 text-neutral-400 border border-neutral-200 dark:bg-neutral-800 dark:text-neutral-400 dark:border-neutral-700'"
                     >
                       <Star class="h-3 w-3" :class="s.featuredOnHomepage ? 'fill-primary text-primary' : 'text-neutral-400'" aria-hidden="true" />
-                      <span>{{ s.featuredOnHomepage ? (t('svc.featured')) : ('Standard') }}</span>
+                      <span>{{ s.featuredOnHomepage ? t('svc.featured') : t('svc.standard') }}</span>
                     </span>
                   </td>
 
