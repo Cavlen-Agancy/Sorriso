@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { KeyRound, Loader2, LogOut, ShieldCheck, UserRound } from 'lucide-vue-next'
 
+const { t } = useI18n()
 const { data: sessionData } = useAdminSession()
 const toast = useAdminToast()
 const { confirm: confirmDialog } = useAdminConfirm()
@@ -116,30 +117,30 @@ const roleLabel = computed(() => {
         <div>
           <h2 class="flex items-center gap-2 font-heading text-lg font-bold text-text">
             <UserRound class="h-5 w-5" aria-hidden="true" />
-            {{ 'Profile' }}
+            {{ t('admin.profile') }}
           </h2>
           <p class="mt-1 text-xs text-muted">
-            {{ 'You are currently signed in with this account.' }}
+            {{ t('admin.acctSignedInAs') }}
           </p>
         </div>
         <span
           v-if="sessionData?.user?.isSuper"
           class="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-primary/20 dark:text-neutral-200"
         >
-          {{ 'Super admin' }}
+          {{ t('admin.superAdmin') }}
         </span>
       </div>
       <dl class="mt-4 grid gap-3 sm:grid-cols-3">
         <div>
-          <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{{ 'Name' }}</dt>
+          <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{{ t('admin.acctName') }}</dt>
           <dd class="mt-0.5 truncate text-sm font-semibold text-text">{{ sessionData?.user?.name || '—' }}</dd>
         </div>
         <div>
-          <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{{ 'Email' }}</dt>
+          <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{{ t('admin.acctEmail') }}</dt>
           <dd class="mt-0.5 truncate text-sm text-text" dir="ltr">{{ sessionData?.user?.email || '—' }}</dd>
         </div>
         <div>
-          <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{{ 'Role' }}</dt>
+          <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{{ t('admin.acctRole') }}</dt>
           <dd class="mt-0.5 text-sm font-semibold text-text">{{ roleLabel }}</dd>
         </div>
       </dl>
@@ -149,24 +150,24 @@ const roleLabel = computed(() => {
     <section class="rounded-xl border border-border bg-surface p-5 sm:p-6">
       <h2 class="flex items-center gap-2 font-heading text-lg font-bold text-text">
         <KeyRound class="h-5 w-5" aria-hidden="true" />
-        {{ 'Change password' }}
+        {{ t('admin.changePassword') }}
       </h2>
       <p class="mt-1 text-xs text-muted">
-        {{ 'At least 12 characters. All other sessions are signed out after the change.' }}
+        {{ t('admin.changePasswordDesc') }}
       </p>
 
       <form class="mt-5 grid gap-4 sm:grid-cols-2" @submit.prevent="changePassword">
         <label class="block sm:col-span-2">
-          <span class="mb-1 block text-xs font-semibold">{{ 'Current password' }}</span>
+          <span class="mb-1 block text-xs font-semibold">{{ t('admin.currentPassword') }}</span>
           <input v-model="form.currentPassword" type="password" autocomplete="current-password" required class="h-11 w-full rounded-md border bg-white px-3 text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 dark:bg-[#0B1520]" :style="{ borderColor: 'var(--color-border)' }" />
         </label>
         <label class="block">
-          <span class="mb-1 block text-xs font-semibold">{{ 'New password' }}</span>
+          <span class="mb-1 block text-xs font-semibold">{{ t('admin.newPassword') }}</span>
           <input v-model="form.newPassword" type="password" autocomplete="new-password" minlength="12" required class="h-11 w-full rounded-md border bg-white px-3 text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 dark:bg-[#0B1520]" :style="{ borderColor: 'var(--color-border)' }" />
-          <span class="mt-1 block text-[11px] text-muted">{{ 'At least 12 characters.' }}</span>
+          <span class="mt-1 block text-[11px] text-muted">{{ t('admin.passwordMin') }}</span>
         </label>
         <label class="block">
-          <span class="mb-1 block text-xs font-semibold">{{ 'Repeat new password' }}</span>
+          <span class="mb-1 block text-xs font-semibold">{{ t('admin.repeatPassword') }}</span>
           <input
             v-model="form.confirmPassword"
             type="password"
@@ -179,10 +180,10 @@ const roleLabel = computed(() => {
             :style="{ borderColor: passwordMismatch ? '#e11d48' : 'var(--color-border)' }"
           />
           <span v-if="passwordMismatch" id="account-password-mismatch" class="mt-1 block text-[11px] font-medium text-rose-600 dark:text-rose-400">
-            {{ 'The passwords do not match.' }}
+            {{ t('admin.passwordMismatch') }}
           </span>
           <span v-else id="account-password-hint" class="mt-1 block text-[11px] text-muted">
-            {{ 'Both entries must match.' }}
+            {{ t('admin.passwordBothMatch') }}
           </span>
         </label>
         <div class="sm:col-span-2">
@@ -192,7 +193,7 @@ const roleLabel = computed(() => {
             class="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 dark:focus-visible:ring-offset-neutral-900"
           >
             <Loader2 v-if="saving" class="h-4 w-4 animate-spin" aria-hidden="true" />
-            {{ saving ? 'Saving…' : 'Change password' }}
+            {{ saving ? t('admin.saving') : t('admin.changePassword') }}
           </button>
         </div>
       </form>
@@ -202,13 +203,13 @@ const roleLabel = computed(() => {
     <section class="rounded-xl border border-border bg-surface p-5 sm:p-6">
       <h2 class="flex items-center gap-2 font-heading text-lg font-bold text-text">
         <ShieldCheck class="h-5 w-5" aria-hidden="true" />
-        {{ 'Signed-in devices' }}
+        {{ t('admin.signedInDevices') }}
       </h2>
       <p class="mt-1 text-xs text-muted" role="status">
-        {{ 'Current session:' }} <span class="font-semibold text-text" dir="ltr">{{ sessionData?.user?.email || '—' }}</span>
+        {{ t('admin.currentSession') }} <span class="font-semibold text-text" dir="ltr">{{ sessionData?.user?.email || '—' }}</span>
       </p>
       <p class="mt-2 text-xs text-muted">
-        {{ 'Sign out other devices you no longer recognize. “Sign out everywhere” also ends this session.' }}
+        {{ t('admin.signOutHint') }}
       </p>
       <div class="mt-4 flex flex-wrap gap-3">
         <button
@@ -217,7 +218,7 @@ const roleLabel = computed(() => {
           class="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-white px-4 text-xs font-semibold text-text hover:bg-border/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 dark:bg-[#0B1520] dark:focus-visible:ring-offset-neutral-900"
           @click="revokeOtherSessions"
         >
-          {{ 'Sign out other sessions' }}
+          {{ t('admin.signOutOthers') }}
         </button>
         <button
           type="button"
@@ -226,7 +227,7 @@ const roleLabel = computed(() => {
           @click="signOutEverywhere"
         >
           <LogOut class="h-4 w-4" aria-hidden="true" />
-          {{ 'Sign out everywhere' }}
+          {{ t('admin.signOutEverywhere') }}
         </button>
       </div>
     </section>

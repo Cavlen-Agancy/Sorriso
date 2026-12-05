@@ -27,7 +27,7 @@ const { data: headerData, invalidate, load } = useAdminHeader()
 
 let poller: ReturnType<typeof setInterval> | null = null
 onMounted(() => {
-  poller = setInterval(() => { invalidate(); load() }, 30000)
+  poller = setInterval(() => { if (document.hidden) return; invalidate(); load() }, 60000)
 })
 onUnmounted(() => {
   if (poller) clearInterval(poller)

@@ -46,9 +46,9 @@ const stats = computed(() => data.value?.stats)
 
 const cards = computed(() => [
   {
-    label: 'Active Services',
+    label: t('admin.activeServices'),
     value: stats.value?.activeServices ?? 0,
-    hint: 'Services on showcase',
+    hint: t('admin.servicesOnShowcase'),
     icon: Wrench,
     to: '/admin/salon?tab=services',
     iconBg: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400',
@@ -87,22 +87,22 @@ const bookingCards = computed(() => {
 
 const quickActions = computed(() => [
   {
-    title: 'Manage Services',
-    desc: 'Configure showcased services',
+    title: t('admin.manageServices'),
+    desc: t('admin.manageServicesDesc'),
     to: '/admin/salon?tab=services',
     icon: Wrench,
     show: canServicesView.value,
   },
   {
-    title: 'Manage Team',
-    desc: 'Users, roles & staff availability',
+    title: t('admin.manageTeam'),
+    desc: t('admin.manageTeamDesc'),
     to: '/admin/salon?tab=team',
     icon: Users,
     show: canTeamView.value,
   },
   {
-    title: 'Platform Settings',
-    desc: 'Update contact info, SEO & store config',
+    title: t('admin.platformSettings'),
+    desc: t('admin.platformSettingsDesc'),
     to: '/admin/settings',
     icon: Settings,
     show: canSettingsView.value,
@@ -115,7 +115,7 @@ const quickActions = computed(() => [
     <!-- Page Header -->
     <AdminPageHeader
       :title="t('admin.dashboard')"
-      :description="'Catalog and services overview.'"
+      :description="t('admin.dashboardDescription')"
     >
       <template #actions>
         <!-- Refresh Button -->
@@ -127,14 +127,14 @@ const quickActions = computed(() => [
           @click="refresh"
         >
           <RefreshCw class="h-3.5 w-3.5" :class="{ 'animate-spin': pending }" aria-hidden="true" />
-          <span>{{ 'Refresh' }}</span>
+          <span>{{ t('admin.refresh') }}</span>
         </button>
 
       </template>
     </AdminPageHeader>
 
     <!-- KPI Metric Cards Grid -->
-    <section aria-label="Metrics Overview" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <section :aria-label="t('admin.metricsOverview')" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <NuxtLink
         v-for="card in cards"
         :key="card.label"
@@ -175,7 +175,7 @@ const quickActions = computed(() => [
     </section>
 
     <!-- Booking operations (ADM-01; managers only — server omits when absent) -->
-    <section v-if="bookingCards.length" aria-label="Booking Operations" class="space-y-3">
+    <section v-if="bookingCards.length" :aria-label="t('admin.bookingOperations')" class="space-y-3">
       <div>
         <h2 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100 sm:text-base">
           {{ t('admin.bookingOps') }}
@@ -216,7 +216,7 @@ const quickActions = computed(() => [
     </section>
 
     <!-- Quick Shortcuts & Quick Navigation -->
-    <section aria-label="Quick Actions">
+    <section :aria-label="t('admin.quickActions')">
       <div class="mb-3 flex items-center justify-between">
         <div>
           <h2 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100 sm:text-base">

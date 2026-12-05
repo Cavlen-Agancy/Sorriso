@@ -42,10 +42,10 @@ const permissionGranted = computed<Record<SettingsPermission, boolean>>(() => ({
 }))
 
 const ALL_TABS = computed<SettingsTab[]>(() => [
-  { id: 'general', label: 'General & Brand', icon: Sliders, permissions: ['settings.business'] },
-  { id: 'contact', label: 'Contact & Social', icon: Phone, permissions: ['settings.business'] },
-  { id: 'seo', label: 'SEO & AI Discovery', icon: Globe, permissions: ['settings.business'] },
-  { id: 'store', label: 'Store Config', icon: Store, permissions: ['settings.business'] },
+  { id: 'general', label: t('admin.settingsTabGeneral'), icon: Sliders, permissions: ['settings.business'] },
+  { id: 'contact', label: t('admin.settingsTabContact'), icon: Phone, permissions: ['settings.business'] },
+  { id: 'seo', label: t('admin.settingsTabSeo'), icon: Globe, permissions: ['settings.business'] },
+  { id: 'store', label: t('admin.settingsTabStore'), icon: Store, permissions: ['settings.business'] },
   { id: 'booking', label: t('salon.title'), icon: Building2, permissions: ['settings.business'] },
   { id: 'mail', label: t('mail.title'), icon: Mail, permissions: ['settings.business'] },
   { id: 'website', label: t('admin.websiteSettings'), icon: Newspaper, permissions: ['banners.manage', 'settings.business'] },
@@ -91,9 +91,9 @@ async function switchTab(id: string) {
   if (id === activeTab.value) return
   if (settingsDirty.value) {
     const confirmed = await confirmDialog({
-      title: 'Discard unsaved changes?',
-      message: 'You have unsaved changes in this section. Switch tabs without saving?',
-      confirmLabel: 'Discard & Switch',
+      title: t('admin.discardChangesTitle'),
+      message: t('admin.discardChangesMessage'),
+      confirmLabel: t('admin.discardAndSwitch'),
       danger: false,
     })
     if (!confirmed) return
@@ -114,12 +114,14 @@ async function switchTab(id: string) {
         :model-value="activeTab"
         :tabs="ALL_TABS"
         id-prefix="settings"
-        :aria-label="'Settings sections'"
+        :aria-label="t('admin.settingsSections')"
         @update:model-value="switchTab"
       />
     </div>
 
     <div class="max-w-5xl">
+      <Suspense>
+      <div>
       <div v-if="activeTab === 'general'" id="settings-panel-general" role="tabpanel" aria-labelledby="settings-tab-general">
         <AdminSettingsGeneral />
       </div>
@@ -144,6 +146,11 @@ async function switchTab(id: string) {
       <div v-else-if="activeTab === 'account'" id="settings-panel-account" role="tabpanel" aria-labelledby="settings-tab-account">
         <AdminSettingsAccount />
       </div>
+      </div>
+      <template #fallback>
+        <div class="flex items-center justify-center py-16 text-sm text-muted">{{ t('common.loading') }}</div>
+      </template>
+      </Suspense>
     </div>
   </div>
 </template>

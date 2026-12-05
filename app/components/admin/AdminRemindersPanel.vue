@@ -17,7 +17,7 @@ watch(hours, () => refresh())
 let timer: ReturnType<typeof setInterval> | undefined
 
 onMounted(() => {
-  timer = setInterval(() => refresh(), 60000)
+  timer = setInterval(() => { if (!document.hidden) refresh() }, 120000)
 })
 onUnmounted(() => clearInterval(timer))
 

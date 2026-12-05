@@ -19,6 +19,7 @@
     "seed": "node prisma/seed.mjs"
   },
   "dependencies": {
+    "@fontsource/cairo": "^5.3.0",
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
     "@nuxtjs/color-mode": "^4.0.1",

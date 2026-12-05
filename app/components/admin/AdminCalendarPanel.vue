@@ -68,7 +68,7 @@ watch([view, dayStr, staffFilter], () => refresh())
 
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
-  timer = setInterval(() => refresh(), 30000)
+  timer = setInterval(() => { if (!document.hidden) refresh() }, 60000)
 })
 onUnmounted(() => clearInterval(timer))
 

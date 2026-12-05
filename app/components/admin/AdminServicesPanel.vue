@@ -502,29 +502,29 @@ async function toggleFeatured(service: any) {
           </div>
 
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Name (DE) *</span>
-            <input v-model="serviceForm.name" type="text" required placeholder="Wash, cut & blow-dry, short hair" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" :style="{ borderColor: 'var(--color-border)' }" />
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('services.nameAr') }} *</span>
+            <input v-model="serviceForm.name" type="text" required placeholder="مثال: تنظيف وتلميع الأسنان" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Description (DE)</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('services.descAr') }}</span>
             <textarea v-model="serviceForm.description" rows="3" class="w-full rounded-md border bg-transparent p-2.5 text-xs transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <!-- AUDIT P2-11: optional English copy; blank falls back to the stored name. -->
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Name (EN) — optional</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('services.nameEnOpt') }}</span>
             <input v-model="serviceForm.nameEn" type="text" dir="ltr" placeholder="Wash, cut, blow-dry, short" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Description (EN) — optional</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('services.descEnOpt') }}</span>
             <textarea v-model="serviceForm.descriptionEn" rows="3" dir="ltr" class="w-full rounded-md border bg-transparent p-2.5 text-xs transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <!-- Cover image (service card, like category covers) -->
           <div class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Cover image' }}</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('services.coverImage') }}</span>
             <div class="flex items-center gap-3">
               <img
                 v-if="coverPreview"

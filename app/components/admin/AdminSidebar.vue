@@ -54,9 +54,9 @@ interface SidebarItem {
 const items = computed<SidebarItem[]>(() => [
   { label: t('admin.dashboard'), to: '/admin', icon: LayoutDashboard, show: canDashboard.value },
   { label: t('admin.appointments'), to: '/admin/appointments', icon: CalendarDays, show: canBookingsViewAll.value || canBookingsViewOwn.value },
-  { label: 'Calendar', to: '/admin/calendar', icon: CalendarRange, show: canBookingsViewAll.value || canBookingsViewOwn.value },
-  { label: 'Services', to: '/admin/salon?tab=services', icon: ListChecks, show: canServicesManage.value },
-  { label: 'Staff & schedules', to: '/admin/salon?tab=team', icon: Users, show: canUsersManage.value || canScheduleManage.value },
+  { label: t('admin.navCalendar'), to: '/admin/calendar', icon: CalendarRange, show: canBookingsViewAll.value || canBookingsViewOwn.value },
+  { label: t('admin.navServices'), to: '/admin/salon?tab=services', icon: ListChecks, show: canServicesManage.value },
+  { label: t('admin.navStaff'), to: '/admin/salon?tab=team', icon: Users, show: canUsersManage.value || canScheduleManage.value },
   { label: t('admin.settings'), to: '/admin/settings', icon: Settings, show: canSettings.value },
   { label: t('admin.account'), to: '/admin/account', icon: UserCog, show: true },
 ])

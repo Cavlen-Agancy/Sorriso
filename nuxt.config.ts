@@ -65,8 +65,20 @@ export default defineNuxtConfig({
     storageKey: 'sorriso-color-mode',
   },
 
+  // Dozens of route chunks were being prefetched on first paint over an
+  // HTTP/1.1 connection; prefetch on hover/focus instead of on visibility.
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        prefetchOn: { visibility: false },
+      },
+    },
+  },
+
   i18n: {
     vueI18n: './i18n.config.ts',
+    // Absolute base so hreflang/canonical SEO tags resolve.
+    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://sorriso.2.24.50.216.sslip.io',
     defaultLocale: 'ar',
     locales: [
       { code: 'en', language: 'en-US', name: 'English', dir: 'ltr' },
