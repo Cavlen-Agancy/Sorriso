@@ -821,5 +821,33 @@
     "openSite": "فتح الموقع العام في تبويب جديد",
     "roleStaff": "موظف",
     "roleAdmin": "مدير"
+  },
+  "svc": {
+    "addService": "إضافة خدمة",
+    "service": "الخدمة",
+    "status": "الحالة",
+    "featured": "مميزة",
+    "actions": "إجراءات",
+    "configureHint": "اضبط الأسماء والوصف والظهور",
+    "chooseImage": "اختيار صورة",
+    "remove": "إزالة",
+    "activeHint": "نشطة وظاهرة للعملاء",
+    "featureHint": "إبراز في الصفحة الرئيسية",
+    "cancel": "إلغاء",
+    "imageTooBig": "حجم الصورة يجب ألا يزيد عن 5 ميجابايت.",
+    "fileTooLarge": "الملف كبير جدًا",
+    "nameRequired": "اسم الخدمة مطلوب.",
+    "serviceUpdated": "تم تحديث الخدمة",
+    "serviceAdded": "تمت إضافة الخدمة",
+    "saveFailed": "تعذّر الحفظ",
+    "cannotUndo": "لا يمكن التراجع عن هذا الإجراء.",
+    "serviceDeleted": "تم حذف الخدمة",
+    "deleteFailed": "تعذّر الحذف",
+    "deleteError": "خطأ أثناء حذف الخدمة",
+    "statusUpdated": "تم تحديث الحالة",
+    "updateFailed": "تعذّر التحديث",
+    "toggleError": "خطأ أثناء تغيير حالة الخدمة",
+    "featuredUpdated": "تم تحديث حالة الإبراز",
+    "updateServiceFailed": "تعذّر تحديث الخدمة"
   }
 }

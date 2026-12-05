@@ -108,10 +108,10 @@ function onCoverChange(e: Event) {
   const file = (e.target as HTMLInputElement).files?.[0]
   if (!file) return
   if (file.size > 5 * 1024 * 1024) {
-    const msg = 'Image size must be 5MB or less.'
+    const msg = t('svc.imageTooBig')
     serviceFormError.value = msg
     toast.warning(
-      'File too large',
+      t('svc.fileTooLarge'),
       msg,
     )
     return}
@@ -128,7 +128,7 @@ function clearCover() {
 
 async function saveService() {
   if (!serviceForm.name.trim()) {
-    serviceFormError.value = 'Service name is required.'
+    serviceFormError.value = t('svc.nameRequired')
     return}
   savingService.value = true
   serviceFormError.value = ''
@@ -175,15 +175,15 @@ async function saveService() {
     await refreshServices()
     toast.success(
       editingServiceId.value
-        ? ('Service Updated')
-        : ('Service Added'),
+        ? (t('svc.serviceUpdated'))
+        : (t('svc.serviceAdded')),
       `Service "${serviceForm.name}" saved successfully.`,
     )
   }
   catch (e: any) {
-    serviceFormError.value = e?.data?.message || 'Save failed'
+    serviceFormError.value = e?.data?.message || t('svc.saveFailed')
     toast.error(
-      'Save Failed',
+      t('svc.saveFailed'),
       serviceFormError.value,
     )
   }
@@ -198,7 +198,7 @@ const canConfigServices = useAdminCan('services.manage')
 async function deleteService(s: any) {
   const ok = await confirmDialog({
     title: `Delete service "${s.name}"?`,
-    message: 'This action cannot be undone.',
+    message: t('svc.cannotUndo'),
   })
   if (!ok) return
   deleting.value = s.id
@@ -206,14 +206,14 @@ async function deleteService(s: any) {
     await $fetch(`/api/admin/services/${s.id}`, { method: 'DELETE' })
     await refreshServices()
     toast.success(
-      'Service Deleted',
+      t('svc.serviceDeleted'),
       `Service "${s.name}" deleted.`,
     )
   }
   catch (e: any) {
     toast.error(
-      'Delete Failed',
-      e?.data?.message || 'Error deleting service',
+      t('svc.deleteFailed'),
+      e?.data?.message || t('svc.deleteError'),
     )
   }
   finally {
@@ -230,14 +230,14 @@ async function toggleActive(service: any) {
     })
     await refreshServices()
     toast.success(
-      'Status Updated',
+      t('svc.statusUpdated'),
       `Service "${service.name}" is now ${nextState ? 'active' : 'inactive'}.`,
     )
   }
   catch (e: any) {
     toast.error(
-      'Update Failed',
-      e?.data?.message || 'Error toggling service active state',
+      t('svc.updateFailed'),
+      e?.data?.message || t('svc.toggleError'),
     )
   }
 }
@@ -254,14 +254,14 @@ async function toggleFeatured(service: any) {
     })
     service.featuredOnHomepage = next
     toast.success(
-      'Featured Status Updated',
+      t('svc.featuredUpdated'),
       `Service is now ${next ? 'featured' : 'not featured'}.`,
     )
   }
   catch (e: any) {
     toast.error(
-      'Update Failed',
-      e?.data?.message || 'Failed to update service',
+      t('svc.updateFailed'),
+      e?.data?.message || t('svc.updateServiceFailed'),
     )
   }
   finally {
@@ -282,7 +282,7 @@ async function toggleFeatured(service: any) {
           @click="openCreateService"
         >
           <Plus class="h-4 w-4" aria-hidden="true" />
-          <span>{{ 'Add Service' }}</span>
+          <span>{{ t('svc.addService') }}</span>
         </button>
     </div>
 
@@ -290,7 +290,7 @@ async function toggleFeatured(service: any) {
     <div class="space-y-6">
       <section v-for="group in grouped" :key="group.section" :aria-label="group.section">
         <h2 class="mb-2 font-heading text-sm font-bold tracking-wide text-neutral-900 dark:text-neutral-100 sm:text-base">
-          {{ group.section }}
+          {{ t(`serviceSections.${group.section}`) }}
           <span class="ms-2 rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-bold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
             {{ group.items.length }}
           </span>
@@ -301,12 +301,12 @@ async function toggleFeatured(service: any) {
             <table class="w-full min-w-[760px] text-start text-sm">
               <thead class="sticky top-0 z-10">
                 <tr class="border-b bg-neutral-50/75 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
-                  <th scope="col" class="px-4 py-3 text-start">{{ 'Service' }}</th>
+                  <th scope="col" class="px-4 py-3 text-start">{{ t('svc.service') }}</th>
                   <th scope="col" class="px-4 py-3 text-center">{{ t('services.duration') }}</th>
-                  <th scope="col" class="px-4 py-3 text-center">{{ 'Status' }}</th>
-                  <th scope="col" class="px-4 py-3 text-center">{{ 'Featured' }}</th>
+                  <th scope="col" class="px-4 py-3 text-center">{{ t('svc.status') }}</th>
+                  <th scope="col" class="px-4 py-3 text-center">{{ t('svc.featured') }}</th>
                   <th scope="col" class="px-4 py-3 text-center">{{ t('services.sortOrder') }}</th>
-                  <th scope="col" class="px-4 py-3 text-end">{{ 'Actions' }}</th>
+                  <th scope="col" class="px-4 py-3 text-end">{{ t('svc.actions') }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -382,7 +382,7 @@ async function toggleFeatured(service: any) {
                       @click="toggleFeatured(s)" :aria-label="(s.featuredOnHomepage ? 'Featured on home (click to toggle)' : 'Not featured (click to feature)')">
                       <Loader2 v-if="togglingFeaturedId === s.id" class="h-3 w-3 animate-spin text-primary" aria-hidden="true" />
                       <Star v-else class="h-3 w-3" :class="s.featuredOnHomepage ? 'fill-primary text-primary' : 'text-neutral-400'" aria-hidden="true" />
-                      <span>{{ s.featuredOnHomepage ? ('Featured') : ('Standard') }}</span>
+                      <span>{{ s.featuredOnHomepage ? (t('svc.featured')) : ('Standard') }}</span>
                     </button>
                     <span
                       v-else
@@ -392,7 +392,7 @@ async function toggleFeatured(service: any) {
                         : 'bg-neutral-100 text-neutral-400 border border-neutral-200 dark:bg-neutral-800 dark:text-neutral-400 dark:border-neutral-700'"
                     >
                       <Star class="h-3 w-3" :class="s.featuredOnHomepage ? 'fill-primary text-primary' : 'text-neutral-400'" aria-hidden="true" />
-                      <span>{{ s.featuredOnHomepage ? ('Featured') : ('Standard') }}</span>
+                      <span>{{ s.featuredOnHomepage ? (t('svc.featured')) : ('Standard') }}</span>
                     </span>
                   </td>
 
@@ -461,10 +461,10 @@ async function toggleFeatured(service: any) {
         <div class="mb-5 flex items-center justify-between border-b pb-4" :style="{ borderColor: 'var(--color-border)' }">
           <div>
             <h2 class="font-heading text-lg font-bold text-neutral-900 dark:text-neutral-100">
-              {{ editingServiceId ? ('Edit Service') : ('Add Service') }}
+              {{ editingServiceId ? ('Edit Service') : (t('svc.addService')) }}
             </h2>
             <p class="text-xs text-neutral-500 dark:text-neutral-400">
-              {{ 'Configure names, description, and visibility' }}
+              {{ t('svc.configureHint') }}
             </p>
           </div>
           <button
@@ -492,7 +492,7 @@ async function toggleFeatured(service: any) {
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('services.section') }} *</span>
               <select v-model="serviceForm.section" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" :style="{ borderColor: 'var(--color-border)' }">
-                <option v-for="sec in SERVICE_SECTIONS" :key="sec" :value="sec">{{ sec }}</option>
+                <option v-for="sec in SERVICE_SECTIONS" :key="sec" :value="sec">{{ t(`serviceSections.${sec}`) }}</option>
               </select>
             </label>
             <label class="block">
@@ -542,7 +542,7 @@ async function toggleFeatured(service: any) {
               </span>
               <div class="flex flex-col gap-2">
                 <label class="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800">
-                  <span>{{ 'Choose image' }}</span>
+                  <span>{{ t('svc.chooseImage') }}</span>
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
@@ -557,7 +557,7 @@ async function toggleFeatured(service: any) {
                   @click="clearCover"
                 >
                   <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{{ 'Remove' }}</span>
+                  <span>{{ t('svc.remove') }}</span>
                 </button>
               </div>
             </div>
@@ -575,12 +575,12 @@ async function toggleFeatured(service: any) {
             <div class="space-y-2">
               <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
                 <input v-model="serviceForm.isActive" type="checkbox" class="h-4 w-4 rounded accent-primary" />
-                <span>{{ 'Active and visible to clients' }}</span>
+                <span>{{ t('svc.activeHint') }}</span>
               </label>
 
               <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
                 <input v-model="serviceForm.featuredOnHomepage" type="checkbox" class="h-4 w-4 rounded accent-primary" />
-                <span>{{ 'Feature on homepage' }}</span>
+                <span>{{ t('svc.featureHint') }}</span>
               </label>
 
               <label class="flex cursor-pointer items-center gap-2 text-xs font-bold text-primary">
@@ -603,7 +603,7 @@ async function toggleFeatured(service: any) {
             class="h-11 rounded-md border px-4 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
             @click="showServiceModal = false"
           >
-            {{ 'Cancel' }}
+            {{ t('svc.cancel') }}
           </button>
           <button
             type="button"

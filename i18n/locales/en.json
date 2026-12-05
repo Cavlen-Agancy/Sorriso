@@ -679,5 +679,33 @@
     "openSite": "Open public website in a new tab",
     "roleStaff": "Staff",
     "roleAdmin": "Admin"
+  },
+  "svc": {
+    "addService": "Add Service",
+    "service": "Service",
+    "status": "Status",
+    "featured": "Featured",
+    "actions": "Actions",
+    "configureHint": "Configure names, description, and visibility",
+    "chooseImage": "Choose image",
+    "remove": "Remove",
+    "activeHint": "Active and visible to clients",
+    "featureHint": "Feature on homepage",
+    "cancel": "Cancel",
+    "imageTooBig": "Image size must be 5MB or less.",
+    "fileTooLarge": "File too large",
+    "nameRequired": "Service name is required.",
+    "serviceUpdated": "Service Updated",
+    "serviceAdded": "Service Added",
+    "saveFailed": "Save Failed",
+    "cannotUndo": "This action cannot be undone.",
+    "serviceDeleted": "Service Deleted",
+    "deleteFailed": "Delete Failed",
+    "deleteError": "Error deleting service",
+    "statusUpdated": "Status Updated",
+    "updateFailed": "Update Failed",
+    "toggleError": "Error toggling service active state",
+    "featuredUpdated": "Featured Status Updated",
+    "updateServiceFailed": "Failed to update service"
   }
 }
