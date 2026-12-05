@@ -104,8 +104,8 @@ async function onImageChange(e: Event) {
   }
   catch (err: any) {
     toast.error(
-      'Upload Failed',
-      err?.data?.message || 'Upload failed',
+      t('ban.uploadFailed'),
+      err?.data?.message || t('ban.uploadFailed'),
     )
   }
   finally {
@@ -116,7 +116,7 @@ async function onImageChange(e: Event) {
 
 async function saveBanner() {
   if (!form.titleAr.trim() || !form.titleEn.trim()) {
-    formError.value = 'Banner title (AR/EN) is required.'
+    formError.value = t('ban.titleRequired')
     return}
   const link = linkOptions.value.find(o => o.value === form.buttonLinkValue)
   saving.value = true
@@ -147,10 +147,10 @@ async function saveBanner() {
     }
     showModal.value = false
     await refreshBanners()
-    toast.success('Banner Saved')
+    toast.success(t('ban.bannerSaved'))
   }
   catch (e: any) {
-    formError.value = e?.data?.message || 'Save failed'
+    formError.value = e?.data?.message || t('ban.saveFailed')
   }
   finally {
     saving.value = false
@@ -163,17 +163,17 @@ async function deleteBanner(b: any) {
   const label = (b.titleEn || b.titleAr)
   const ok = await confirmDialog({
     title: `Delete banner "${label}"?`,
-    message: 'This action cannot be undone.',
+    message: t('ban.cannotUndo'),
   })
   if (!ok) return
   deleting.value = b.id
   try {
     await $fetch(`/api/admin/banners/${b.id}`, { method: 'DELETE' })
     await refreshBanners()
-    toast.success('Banner Deleted')
+    toast.success(t('ban.bannerDeleted'))
   }
   catch (e: any) {
-    toast.error('Delete Failed', e?.data?.message)
+    toast.error(t('ban.deleteFailed'), e?.data?.message)
   }
   finally {
     deleting.value = ''
@@ -185,7 +185,7 @@ async function toggleActive(b: any) {
     await refreshBanners()
   }
   catch (e: any) {
-    toast.error('Update Failed', e?.data?.message)
+    toast.error(t('ban.updateFailed'), e?.data?.message)
   }
 }
 
@@ -206,7 +206,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           @click="openCreate"
         >
           <Plus class="h-4 w-4" aria-hidden="true" />
-          <span>{{ 'Add Banner' }}</span>
+          <span>{{ t('ban.addBanner') }}</span>
         </button>
     </div>
 
@@ -217,11 +217,11 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <table class="w-full min-w-[720px] text-start text-sm">
             <thead class="sticky top-0 z-10">
               <tr class="border-b bg-neutral-50/75 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
-                <th scope="col" class="px-4 py-3 text-start">{{ 'Banner' }}</th>
-                <th scope="col" class="px-4 py-3 text-start">{{ 'Placement' }}</th>
-                <th scope="col" class="px-4 py-3 text-center">{{ 'Width' }}</th>
-                <th scope="col" class="px-4 py-3 text-center">{{ 'Status' }}</th>
-                <th scope="col" class="px-4 py-3 text-end">{{ 'Actions' }}</th>
+                <th scope="col" class="px-4 py-3 text-start">{{ t('ban.banner') }}</th>
+                <th scope="col" class="px-4 py-3 text-start">{{ t('ban.placement') }}</th>
+                <th scope="col" class="px-4 py-3 text-center">{{ t('ban.width') }}</th>
+                <th scope="col" class="px-4 py-3 text-center">{{ t('ban.status') }}</th>
+                <th scope="col" class="px-4 py-3 text-end">{{ t('ban.actions') }}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -256,7 +256,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                     <button type="button" :title="'Edit'" :aria-label="'Edit'" class="inline-flex h-11 w-11 items-center justify-center rounded text-primary transition-colors hover:bg-primary/10 dark:text-neutral-400 dark:hover:bg-neutral-950/50" @click="openEdit(bn)">
                       <Pencil class="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <button type="button" :disabled="deleting === bn.id" :title="'Delete'" :aria-label="'Delete'" class="inline-flex h-11 w-11 items-center justify-center rounded text-rose-600 transition-colors hover:bg-rose-50 disabled:opacity-40 dark:text-rose-400 dark:hover:bg-rose-950/40" @click="deleteBanner(bn)">
+                    <button type="button" :disabled="deleting === bn.id" :title="t('ban.delete')" :aria-label="t('ban.delete')" class="inline-flex h-11 w-11 items-center justify-center rounded text-rose-600 transition-colors hover:bg-rose-50 disabled:opacity-40 dark:text-rose-400 dark:hover:bg-rose-950/40" @click="deleteBanner(bn)">
                       <Trash2 class="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -280,7 +280,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
       <div class="my-8 max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-lg border bg-white p-6 shadow-xl dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
         <div class="mb-5 flex items-center justify-between border-b pb-4" :style="{ borderColor: 'var(--color-border)' }">
           <h2 class="font-heading text-lg font-bold text-neutral-900 dark:text-neutral-100">
-            {{ editing ? ('Edit Banner') : ('Add Banner') }}
+            {{ editing ? t('ban.editBanner') : t('ban.addBanner') }}
           </h2>
           <button type="button" class="flex h-11 w-11 items-center justify-center rounded-md text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800" @click="showModal = false" :aria-label="t('common.close')">
             <X class="h-5 w-5" aria-hidden="true" />
@@ -292,26 +292,26 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         <div class="space-y-4">
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Title (EN) *</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.titleEn') }}</span>
               <input v-model="form.titleEn" type="text" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Title (AR) *</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.titleAr') }}</span>
               <input v-model="form.titleAr" type="text" dir="rtl" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Description (EN)</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.descEn') }}</span>
               <textarea v-model="form.descriptionEn" rows="2" :class="inputCls" class="h-auto py-2" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Description (AR)</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.descAr') }}</span>
               <textarea v-model="form.descriptionAr" rows="2" dir="rtl" :class="inputCls" class="h-auto py-2" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
           </div>
           <div>
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Background Image' }}</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.bgImage') }}</span>
             <div class="flex items-center gap-3">
               <div class="h-14 w-24 shrink-0 overflow-hidden rounded-md border bg-neutral-50 dark:bg-bg" :style="{ borderColor: 'var(--color-border)' }">
                 <img v-if="form.backgroundImagePath" :src="form.backgroundImagePath" alt="" class="h-full w-full object-cover" loading="lazy" />
@@ -326,18 +326,18 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           </div>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Button Text (EN, optional)' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.btnTextEn') }}</span>
               <input v-model="form.buttonTextEn" type="text" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Button Text (AR, optional)' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.btnTextAr') }}</span>
               <input v-model="form.buttonTextAr" type="text" dir="rtl" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
           </div>
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Button Link (auto-built from live site pages)' }}</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.btnLink') }}</span>
             <select v-model="form.buttonLinkValue" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm focus:border-primary focus:outline-none" :style="{ borderColor: 'var(--color-border)' }">
-              <option value="">{{ 'No button' }}</option>
+              <option value="">{{ t('ban.noButton') }}</option>
               <option v-for="o in linkOptions" :key="o.type + o.value" :value="o.value">
                 {{ o.labelEn}}
               </option>
@@ -345,14 +345,14 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           </label>
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Banner Background Color' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.bgColor') }}</span>
               <div class="flex items-center gap-2">
                 <input v-model="form.backgroundColor" type="color" class="h-11 w-9 cursor-pointer rounded border border-neutral-300 p-0.5" />
                 <input v-model="form.backgroundColor" type="text" placeholder="#0B1520" dir="ltr" :class="inputCls" />
               </div>
             </label>
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Banner Text Color' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.textColor') }}</span>
               <div class="flex items-center gap-2">
                 <input v-model="form.textColor" type="color" class="h-11 w-9 cursor-pointer rounded border border-neutral-300 p-0.5" />
                 <input v-model="form.textColor" type="text" placeholder="#FFFFFF" dir="ltr" :class="inputCls" />
@@ -361,7 +361,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           </div>
           <div class="grid gap-3 sm:grid-cols-3">
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Placement' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.placement') }}</span>
               <select v-model="form.placement" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm focus:border-primary focus:outline-none" :style="{ borderColor: 'var(--color-border)' }">
                 <option v-for="pl in BANNER_PLACEMENTS" :key="pl.value" :value="pl.value">
                   {{ pl.labelEn}}
@@ -369,24 +369,24 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
               </select>
             </label>
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Width' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.width') }}</span>
               <select v-model.number="form.widthPercent" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm focus:border-primary focus:outline-none" :style="{ borderColor: 'var(--color-border)' }">
                 <option v-for="w in BANNER_WIDTHS" :key="w" :value="w">{{ w }}%</option>
               </select>
             </label>
             <label class="block">
-              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Order' }}</span>
+              <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ban.order') }}</span>
               <input v-model.number="form.sortOrder" type="number" class="h-11 w-full rounded-md border bg-transparent px-3 text-sm" :style="{ borderColor: 'var(--color-border)' }" />
             </label>
           </div>
           <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
             <input v-model="form.isActive" type="checkbox" class="h-4 w-4 rounded accent-primary" />
-            <span>{{ 'Active and visible' }}</span>
+            <span>{{ t('ban.activeVisible') }}</span>
           </label>
         </div>
         <div class="mt-6 flex items-center justify-end gap-2.5 border-t pt-4" :style="{ borderColor: 'var(--color-border)' }">
           <button type="button" class="h-11 rounded-md border px-4 text-xs font-semibold hover:bg-neutral-50 dark:border-neutral-700 dark:hover:bg-neutral-800" @click="showModal = false">
-            {{ 'Cancel' }}
+            {{ t('ban.cancel') }}
           </button>
           <button type="button" :disabled="saving" class="inline-flex h-11 items-center gap-1.5 rounded-md bg-primary px-5 text-xs font-semibold text-on-primary hover:bg-primary/90 disabled:opacity-50" @click="saveBanner">
             <span>{{ saving ? ('Saving…') : ('Save Banner') }}</span>
