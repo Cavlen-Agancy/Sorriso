@@ -111,7 +111,7 @@ async function deleteMessage(m: ContactMessageItem, e?: Event) {
   e?.stopPropagation()
   const ok = await confirmDialog({
     title: `Delete message from "${m.name}"?`,
-    message: 'This action cannot be undone.',
+    message: t('inb.cannotUndo'),
   })
   if (!ok) return
   deletingId.value = m.id
@@ -143,9 +143,9 @@ async function markAllAsRead() {
 }
 
 const tabs = computed(() => [
-  { id: 'all' as const, labelAr: 'الكل', labelEn: 'All' },
-  { id: 'unread' as const, labelAr: 'غير المقروءة', labelEn: 'Unread' },
-  { id: 'read' as const, labelAr: 'المقروءة', labelEn: 'Read' },
+  { id: 'all' as const, labelAr: 'الكل', labelEn: t('inb.all') },
+  { id: 'unread' as const, labelAr: 'غير المقروءة', labelEn: t('inb.unread') },
+  { id: 'read' as const, labelAr: 'المقروءة', labelEn: t('inb.read') },
 ])
 </script>
 
@@ -160,7 +160,7 @@ const tabs = computed(() => [
           @click="markAllAsRead"
         >
           <CheckCheck class="h-4 w-4" aria-hidden="true" />
-          <span>{{ 'Mark all as read' }}</span>
+          <span>{{ t('inb.markAllRead') }}</span>
         </button>
     </div>
 
@@ -193,7 +193,7 @@ const tabs = computed(() => [
         @click="markAllAsRead"
       >
         <CheckCheck class="h-4 w-4" aria-hidden="true" />
-        <span>{{ 'Mark all as read' }}</span>
+        <span>{{ t('inb.markAllRead') }}</span>
       </button>
     </div>
 
@@ -203,12 +203,12 @@ const tabs = computed(() => [
         <table class="w-full min-w-[760px] text-start text-sm">
           <thead class="sticky top-0 z-10">
             <tr class="border-b bg-neutral-50/75 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Name' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Phone' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Message' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Date' }}</th>
-              <th scope="col" class="px-4 py-3 text-center">{{ 'Status' }}</th>
-              <th scope="col" class="px-4 py-3 text-end">{{ 'Actions' }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('inb.name') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('inb.phone') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('inb.message') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('inb.date') }}</th>
+              <th scope="col" class="px-4 py-3 text-center">{{ t('inb.status') }}</th>
+              <th scope="col" class="px-4 py-3 text-end">{{ t('inb.actions') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -237,7 +237,7 @@ const tabs = computed(() => [
                   class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold"
                   :class="m.isRead ? 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400' : 'bg-primary/10 text-primary dark:bg-primary/15 dark:text-primary'"
                 >
-                  {{ m.isRead ? ('Read') : ('Unread') }}
+                  {{ m.isRead ? (t('inb.read')) : (t('inb.unread')) }}
                 </span>
               </td>
               <td class="px-4 py-3 text-end">
@@ -280,7 +280,7 @@ const tabs = computed(() => [
       <div v-if="!pending && !items.length" class="flex flex-col items-center p-8 text-center">
         <Inbox class="mb-2 h-6 w-6 text-neutral-300 dark:text-neutral-600" aria-hidden="true" />
         <p class="text-xs font-semibold text-neutral-600 dark:text-neutral-300">
-          {{ 'No messages' }}
+          {{ t('inb.noMessages') }}
         </p>
       </div>
 
@@ -319,7 +319,7 @@ const tabs = computed(() => [
           <button
             type="button"
             class="flex h-11 w-8 shrink-0 items-center justify-center rounded-md text-white hover:bg-white/10 transition-colors"
-            :aria-label="'Close'"
+            :aria-label="t('inb.close')"
             @click="selected = null"
           >
             <X class="h-5 w-5" aria-hidden="true" />
@@ -340,14 +340,14 @@ const tabs = computed(() => [
             @click="deleteMessage(selected)"
           >
             <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{{ 'Delete' }}</span>
+            <span>{{ t('inb.delete') }}</span>
           </button>
           <button
             type="button"
             class="inline-flex h-11 items-center gap-1.5 rounded-md border border-primary px-3 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
             @click="selected = null"
           >
-            <span>{{ 'Close' }}</span>
+            <span>{{ t('inb.close') }}</span>
           </button>
         </div>
       </div>
