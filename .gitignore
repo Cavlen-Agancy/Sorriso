@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+
+# build output
+.nuxt
+.output
+.data
+dist
+.nitro
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store

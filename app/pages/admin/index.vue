@@ -1,0 +1,263 @@
+<script setup lang="ts">
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  RefreshCw,
+  Settings,
+  UserCheck,
+  Users,
+  Wrench,
+} from 'lucide-vue-next'
+
+definePageMeta({
+  layout: 'admin',
+  middleware: 'admin-auth',
+  // AUDIT P3-09: dashboard is an operations view. Staff without company-wide
+  // booking access are redirected to their own bookings by the middleware.
+  requiredPermission: ['bookings.view_all', 'products.view', 'services.manage', 'settings.business'],
+})
+
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
+
+interface DashboardResponse {
+  stats: {
+    activeServices: number
+  }
+  bookings: {
+    totalBookings: number
+    todayBookings: number
+    upcomingUnassigned: number
+  } | null
+}
+
+const fetch = useRequestFetch()
+const { data, pending, refresh } = await useAsyncData<DashboardResponse>(
+  'admin-dashboard-stats',
+  () => fetch<DashboardResponse>('/api/admin/dashboard/stats'),
+)
+
+const canServicesView = useAdminCan('services.manage')
+const canSettingsView = useAdminCan(['settings.business', 'banners.manage'])
+const canTeamView = useAdminCan(['users.manage', 'schedule.manage'])
+
+const stats = computed(() => data.value?.stats)
+
+const cards = computed(() => [
+  {
+    label: 'Active Services',
+    value: stats.value?.activeServices ?? 0,
+    hint: 'Services on showcase',
+    icon: Wrench,
+    to: '/admin/salon?tab=services',
+    iconBg: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400',
+    highlight: false,
+    show: canServicesView.value,
+  },
+].filter(card => card.show))
+
+// ADM-01: booking operations metrics (only sent when the user can view all
+// bookings — server omits `bookings` otherwise).
+const bookingStats = computed(() => data.value?.bookings || null)
+
+const bookingCards = computed(() => {
+  const b = bookingStats.value
+  if (!b) return []
+  return [
+    {
+      label: t('admin.bookingsToday'),
+      value: b.todayBookings,
+      icon: CalendarDays,
+      to: '/admin/appointments?tab=calendar',
+      iconBg: 'bg-neutral-50 text-primary dark:bg-neutral-950/60 dark:text-neutral-400',
+      highlight: false,
+    },
+    {
+      label: t('admin.upcomingUnassigned'),
+      value: b.upcomingUnassigned,
+      icon: UserCheck,
+      to: '/admin/appointments?tab=bookings&status=UNASSIGNED',
+      iconBg: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400',
+      highlight: b.upcomingUnassigned > 0,
+    },
+  ]
+})
+
+
+const quickActions = computed(() => [
+  {
+    title: 'Manage Services',
+    desc: 'Configure showcased services',
+    to: '/admin/salon?tab=services',
+    icon: Wrench,
+    show: canServicesView.value,
+  },
+  {
+    title: 'Manage Team',
+    desc: 'Users, roles & staff availability',
+    to: '/admin/salon?tab=team',
+    icon: Users,
+    show: canTeamView.value,
+  },
+  {
+    title: 'Platform Settings',
+    desc: 'Update contact info, SEO & store config',
+    to: '/admin/settings',
+    icon: Settings,
+    show: canSettingsView.value,
+  },
+].filter(a => a.show))
+</script>
+
+<template>
+  <div class="space-y-6">
+    <!-- Page Header -->
+    <AdminPageHeader
+      :title="t('admin.dashboard')"
+      :description="'Catalog and services overview.'"
+    >
+      <template #actions>
+        <!-- Refresh Button -->
+        <button
+          type="button"
+          class="inline-flex h-11 items-center gap-1.5 rounded-md border bg-white px-3 text-xs font-semibold text-neutral-700 shadow-2xs transition-colors hover:bg-neutral-50 focus-visible:outline-none dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+          :style="{ borderColor: 'var(--color-border)' }"
+          :disabled="pending"
+          @click="refresh"
+        >
+          <RefreshCw class="h-3.5 w-3.5" :class="{ 'animate-spin': pending }" aria-hidden="true" />
+          <span>{{ 'Refresh' }}</span>
+        </button>
+
+      </template>
+    </AdminPageHeader>
+
+    <!-- KPI Metric Cards Grid -->
+    <section aria-label="Metrics Overview" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <NuxtLink
+        v-for="card in cards"
+        :key="card.label"
+        :to="localePath(card.to)"
+        class="group relative flex flex-col justify-between rounded-lg border bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:bg-neutral-900"
+        :class="{ 'border-amber-300 dark:border-amber-700/60': card.highlight && card.label.includes('Pending') }"
+        :style="{ borderColor: card.highlight ? undefined : 'var(--color-border)' }"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              {{ card.label }}
+            </p>
+            <p class="font-heading text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100">
+              {{ card.value.toLocaleString('en-US') }}
+            </p>
+          </div>
+          <div
+            class="flex h-11 w-10 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105"
+            :class="card.iconBg"
+          >
+            <component :is="card.icon" class="h-5 w-5" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3 text-xs text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400">
+          <span class="truncate text-[11px]">{{ card.hint }}</span>
+          <span
+            v-if="card.badge"
+            class="rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0"
+            :class="card.badgeColor"
+          >
+            {{ card.badge }}
+          </span>
+          <ArrowUpRight v-else class="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 text-primary dark:text-primary" aria-hidden="true" />
+        </div>
+      </NuxtLink>
+    </section>
+
+    <!-- Booking operations (ADM-01; managers only — server omits when absent) -->
+    <section v-if="bookingCards.length" aria-label="Booking Operations" class="space-y-3">
+      <div>
+        <h2 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100 sm:text-base">
+          {{ t('admin.bookingOps') }}
+        </h2>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400">{{ t('admin.bookingOpsDesc') }}</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <NuxtLink
+          v-for="card in bookingCards"
+          :key="card.label"
+          :to="localePath(card.to)"
+          class="group relative flex flex-col justify-between rounded-lg border bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:bg-neutral-900"
+          :class="{ 'border-amber-300 dark:border-amber-700/60': card.highlight }"
+          :style="{ borderColor: card.highlight ? undefined : 'var(--color-border)' }"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                {{ card.label }}
+              </p>
+              <p class="font-heading text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-100">
+                {{ typeof card.value === 'number' ? card.value.toLocaleString('en-US') : card.value }}
+              </p>
+            </div>
+            <div
+              class="flex h-11 w-10 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-105"
+              :class="card.iconBg"
+            >
+              <component :is="card.icon" class="h-5 w-5" aria-hidden="true" />
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3 text-xs text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400">
+            <span class="truncate text-[11px]" />
+            <ArrowUpRight class="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 text-primary dark:text-primary" aria-hidden="true" />
+          </div>
+        </NuxtLink>
+      </div>
+    </section>
+
+    <!-- Quick Shortcuts & Quick Navigation -->
+    <section aria-label="Quick Actions">
+      <div class="mb-3 flex items-center justify-between">
+        <div>
+          <h2 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100 sm:text-base">
+            {{ 'Quick Actions' }}
+          </h2>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400">
+            {{ 'Direct access to frequent administrative workflows.' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <NuxtLink
+          v-for="action in quickActions"
+          :key="action.title"
+          :to="localePath(action.to)"
+          class="group flex flex-col justify-between rounded-xl border bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-md dark:bg-neutral-900 dark:hover:border-primary"
+          :style="{ borderColor: 'var(--color-border)' }"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary dark:bg-neutral-800 dark:text-primary dark:group-hover:bg-primary dark:group-hover:text-on-primary">
+                <component :is="action.icon" class="h-5 w-5" aria-hidden="true" />
+              </div>
+              <ArrowUpRight class="h-4 w-4 text-neutral-400 opacity-60 transition group-hover:opacity-100 group-hover:text-primary dark:group-hover:text-primary rtl:rotate-270" aria-hidden="true" />
+            </div>
+
+            <h3 class="font-heading text-sm font-bold text-neutral-900 transition-colors group-hover:text-primary dark:text-neutral-100 dark:group-hover:text-primary">
+              {{ action.title }}
+            </h3>
+            <p class="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+              {{ action.desc }}
+            </p>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3 text-xs font-semibold text-primary dark:border-neutral-800/80 dark:text-primary">
+            <span>{{ 'Open action' }}</span>
+            <ArrowRight class="h-3.5 w-3.5 rtl:rotate-180 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+          </div>
+        </NuxtLink>
+      </div>
+    </section>
+  </div>
+</template>
