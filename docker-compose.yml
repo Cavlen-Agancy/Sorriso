@@ -6,19 +6,19 @@ services:
     container_name: sorriso-db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-amir}
+      POSTGRES_USER: ${POSTGRES_USER:-sorriso}
       # AUDIT P2-14: no hard-coded production credential. Set this in the
       # deployment environment/secret store; Compose refuses to start without it.
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the deployment environment}
-      POSTGRES_DB: ${POSTGRES_DB:-amir}
+      POSTGRES_DB: ${POSTGRES_DB:-sorriso}
     # Local development only. The loopback binding prevents remote access even
     # when the host firewall is misconfigured. Remove this block in production.
     ports:
       - "127.0.0.1:5449:5432"
     volumes:
-      - amir-pgdata:/var/lib/postgresql/data
+      - sorriso-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-amir} -d ${POSTGRES_DB:-amir}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sorriso} -d ${POSTGRES_DB:-sorriso}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -28,12 +28,13 @@ services:
   # AUDIT P2-14: one-shot migration job. Runs once, must succeed before the app
   # starts. Take/verify a backup before running this in production.
   migrate:
-    image: ghcr.io/puplichost/amir:latest
+    build: .
+    image: sorriso-dev:local
     container_name: sorriso-migrate
     restart: "no"
     env_file: .env
     environment:
-      DATABASE_URL: "postgresql://${POSTGRES_USER:-amir}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-amir}?schema=public"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-sorriso}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-sorriso}?schema=public"
       NODE_ENV: production
     command: ["npx", "prisma", "migrate", "deploy"]
     depends_on:
@@ -43,12 +44,12 @@ services:
       - internal
 
   app:
-    image: ghcr.io/puplichost/amir:latest
+    image: sorriso-dev:local
     container_name: sorriso-app
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: "postgresql://${POSTGRES_USER:-amir}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-amir}?schema=public"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-sorriso}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-sorriso}?schema=public"
       NODE_ENV: development
       NITRO_PORT: "3000"
       NITRO_HOST: "0.0.0.0"
@@ -73,7 +74,7 @@ volumes:
   # Fresh data volume for the application database. The previous volume
   # (me-project_pgdata, holding mango_electronics_db) is intentionally NOT
   # referenced here — it stays intact in Docker as a backup. Do not delete it.
-  amir-pgdata:
+  sorriso-pgdata:
   uploads-data:
   app-storage:
 

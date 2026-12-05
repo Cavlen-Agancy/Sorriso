@@ -1,0 +1,92 @@
+# Production stack for Sorriso. NOT deployed yet.
+# Nginx Proxy Manager reaches the app by container name `sorriso_app:3000` over
+# the external Docker network `proxy`. Nothing is published to the host.
+# Secrets live only in the server-side `.env` (never in the repo). The image is
+# built by GitHub Actions and pushed to GHCR; the server only pulls it.
+name: sorriso
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sorriso_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sorriso
+      POSTGRES_DB: sorriso_db
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?required}"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sorriso -d sorriso_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    mem_limit: 1g
+    cpus: 1.0
+    networks:
+      - internal
+
+  # One-shot migration job. Same prebuilt image as app, never restarted.
+  migrate:
+    image: ${SORRISO_IMAGE:?set by deploy.sh}
+    pull_policy: never   # deploy.sh pulls explicitly before this runs
+    container_name: sorriso_migrate
+    restart: "no"
+    command: ["npx", "prisma", "migrate", "deploy"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql://sorriso:${POSTGRES_PASSWORD}@db:5432/sorriso_db?schema=public"
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 512m
+    cpus: 0.5
+    networks:
+      - internal
+
+  app:
+    image: ${SORRISO_IMAGE:?set by deploy.sh}
+    pull_policy: never   # deploy.sh pulls explicitly before this runs
+    container_name: sorriso_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql://sorriso:${POSTGRES_PASSWORD}@db:5432/sorriso_db?schema=public"
+      NODE_ENV: production
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: "3000"
+    expose:
+      - "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - uploads:/app/public/uploads
+      - storage:/app/storage
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{process.exit(r.ok?0:1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    networks:
+      - internal
+      - proxy
+
+volumes:
+  pgdata:
+  uploads:
+  storage:
+
+networks:
+  internal:
+  proxy:
+    external: true
