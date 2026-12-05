@@ -37,7 +37,7 @@ npm ci
    docker compose up -d db
    ```
    Example `DATABASE_URL` for that database: `postgresql://sorriso:<POSTGRES_PASSWORD>@127.0.0.1:5449/sorriso?schema=public`
-3. **Seed.** Creates the super admin and default site settings if none exist. Requires `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (at least 8 characters); there are no default credentials.
+3. **Seed.** Creates the super admin and default site settings if none exist, plus (only when empty) starter dental services, opening hours (Sat-Thu 10:00-20:00, Friday closed) and one bookable STAFF user (`dentist@sorriso.invalid`, nobody knows its password: set one in the admin Users page). Everything is editable in the admin and re-running never overwrites it. Requires `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (at least 8 characters); there are no default credentials.
    ```bash
    npm run seed          # same as: npx prisma db seed
    npm run seed:admin    # admin user only

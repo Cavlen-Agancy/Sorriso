@@ -1,7 +1,50 @@
+// Base data for a fresh Sorriso database. Safe to re-run: it only creates what
+// is missing and never overwrites anything edited in the admin panel.
+//
+//   - Super admin (needs SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD).
+//   - Site settings row (only when none exists; timezone defaults to Africa/Cairo).
+//   - Starter services, only when the Service table is empty.
+//   - Opening hours, only when the WorkingHours table is empty.
+//   - One bookable STAFF user + profile, only when no STAFF user exists.
+//
+// Everything below is a starting point: edit it from the admin panel
+// (Clinic Management: Services, Team, Working Hours).
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcryptjs'
+import { randomBytes } from 'node:crypto'
 
 const prisma = new PrismaClient()
+
+// Section values are the DB enum names; the labels patients see are
+// DAMEN = Checkups & Prevention, HERREN = Treatments & Restoration,
+// KINDER = Kids Dentistry, KOSMETIK = Cosmetic Dentistry.
+const SERVICES = [
+  { slug: 'dental-checkup', section: 'DAMEN', name: 'كشف وفحص الأسنان', nameEn: 'Dental Checkup & Exam', durationMin: 30, featuredOnHomepage: true,
+    description: 'كشف شامل على الأسنان واللثة مع خطة العلاج المناسبة.', descriptionEn: 'A full check of teeth and gums with a recommended treatment plan.' },
+  { slug: 'scaling-polishing', section: 'DAMEN', name: 'تنظيف وتلميع الأسنان', nameEn: 'Scaling & Polishing', durationMin: 45, featuredOnHomepage: true,
+    description: 'إزالة الجير والتصبغات وتلميع الأسنان.', descriptionEn: 'Removal of tartar and stains, followed by polishing.' },
+  { slug: 'dental-filling', section: 'HERREN', name: 'حشو الأسنان', nameEn: 'Dental Filling', durationMin: 45, featuredOnHomepage: false,
+    description: 'علاج التسوس وحشو السن بحشوة تجميلية.', descriptionEn: 'Treatment of cavities with a tooth-colored filling.' },
+  { slug: 'root-canal', section: 'HERREN', name: 'علاج عصب الأسنان', nameEn: 'Root Canal Treatment', durationMin: 60, featuredOnHomepage: false,
+    description: 'علاج العصب وتنظيف قنوات الجذر.', descriptionEn: 'Cleaning and sealing of the root canals to save the tooth.' },
+  { slug: 'tooth-extraction', section: 'HERREN', name: 'خلع الأسنان', nameEn: 'Tooth Extraction', durationMin: 30, featuredOnHomepage: false,
+    description: 'خلع السن بأمان وبدون ألم.', descriptionEn: 'Safe and comfortable tooth removal.' },
+  { slug: 'kids-dentistry', section: 'KINDER', name: 'كشف وعلاج أسنان الأطفال', nameEn: 'Kids Dental Visit', durationMin: 30, featuredOnHomepage: true,
+    description: 'كشف ورعاية لأسنان الأطفال في جو مريح.', descriptionEn: 'Gentle checkups and care for children.' },
+  { slug: 'teeth-whitening', section: 'KOSMETIK', name: 'تبييض الأسنان', nameEn: 'Teeth Whitening', durationMin: 60, featuredOnHomepage: true,
+    description: 'تبييض الأسنان داخل العيادة لابتسامة أفتح.', descriptionEn: 'In-clinic whitening for a brighter smile.' },
+  { slug: 'smile-design-consultation', section: 'KOSMETIK', name: 'استشارة تجميل الأسنان', nameEn: 'Smile Design Consultation', durationMin: 30, featuredOnHomepage: false,
+    description: 'استشارة لتجميل الأسنان والابتسامة.', descriptionEn: 'A consultation about cosmetic options for your smile.' },
+]
+
+// weekday: 0 = Sunday ... 6 = Saturday. Minutes since midnight, clinic time.
+// Saturday to Thursday 10:00-20:00, Friday closed.
+const HOURS = [0, 1, 2, 3, 4, 5, 6].map(weekday => ({
+  weekday,
+  openMin: 10 * 60,
+  closeMin: 20 * 60,
+  isClosed: weekday === 5,
+}))
 
 async function main() {
   const email = (process.env.SEED_ADMIN_EMAIL || '').trim().toLowerCase()
@@ -22,12 +65,12 @@ async function main() {
       isActive: true,
     },
   })
+  console.log(`Super admin ready: ${email}`)
 
-  
-  const existingSettings = await prisma.siteSettings.findFirst();
-  if (!existingSettings) {
+  if (!(await prisma.siteSettings.findFirst())) {
     await prisma.siteSettings.create({
       data: {
+        singleton: true,
         siteNameAr: 'عيادات سوريسو',
         siteNameEn: 'Sorriso Dental Clinics',
         taglineAr: 'ابتسامة صحية تبدأ من هنا',
@@ -39,222 +82,47 @@ async function main() {
         bannerTextEn: '',
         bannerButtonTextAr: '',
         bannerButtonTextEn: '',
-        bannerButtonUrl: '/services'
-      }
-    });
-  } else {
-    await prisma.siteSettings.update({
-      where: { id: existingSettings.id },
+        bannerButtonUrl: '/services',
+        timezone: 'Africa/Cairo',
+      },
+    })
+    console.log('Created site settings (timezone Africa/Cairo)')
+  }
+
+  if ((await prisma.service.count()) === 0) {
+    for (let i = 0; i < SERVICES.length; i++) {
+      await prisma.service.create({
+        data: { ...SERVICES[i], sortOrder: i + 1, needsDurationReview: false, isActive: true },
+      })
+    }
+    console.log(`Created ${SERVICES.length} starter services`)
+  }
+
+  if ((await prisma.workingHours.count()) === 0) {
+    await prisma.workingHours.createMany({ data: HOURS })
+    console.log('Created opening hours (Sat-Thu 10:00-20:00, Friday closed)')
+  }
+
+  if ((await prisma.adminUser.count({ where: { role: 'STAFF' } })) === 0) {
+    // Nobody knows this password. Online booking only needs the STAFF user to
+    // exist; to let the dentist log in, set a password from the admin Users page.
+    const staff = await prisma.adminUser.create({
       data: {
-        contactPhone1: '',
-        contactWhatsapp: '',
-        contactEmail: '',
-        bannerTextAr: '',
-        bannerTextEn: '',
-        bannerButtonTextAr: '',
-        bannerButtonTextEn: '',
-        bannerButtonUrl: '/services'
-      }
-    });
+        email: 'dentist@sorriso.invalid',
+        name: 'Sorriso Dentist',
+        title: 'Dentist',
+        role: 'STAFF',
+        isActive: true,
+        passwordHash: await bcrypt.hash(randomBytes(24).toString('hex'), 10),
+      },
+    })
+    await prisma.staffProfile.create({
+      data: { userId: staff.id, displayName: 'Sorriso Dentist', isBookable: true, sortOrder: 1 },
+    })
+    // No StaffService / StaffSchedule rows: the dentist offers every service and
+    // follows the clinic opening hours.
+    console.log('Created bookable STAFF user dentist@sorriso.invalid (rename it in the admin)')
   }
-console.log(`Seeded super-admin: ${email}`)
-
-  const services = [
-    {
-      nameAr: 'فحص وإصلاح وصيانة المعدات',
-      nameEn: 'Machinery Repair & Maintenance',
-      descriptionAr: 'تشخيص دقيق، إصلاح الأعطال، وصيانة دورية لضمان استمرارية خطوط الإنتاج والآلات الصناعية.',
-      descriptionEn: 'Comprehensive diagnostics, component troubleshooting, and overhaul maintenance for production machinery.',
-      sortOrder: 1,
-      formFields: [
-        { labelAr: 'اسم العميل', labelEn: 'Customer Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 2 },
-        { labelAr: 'المحافظة', labelEn: 'Governorate', fieldType: 'select', isRequired: true, sortOrder: 3, options: "[]" },
-        { labelAr: 'اسم الماكينة / المعدة', labelEn: 'Machine/Equipment Name', fieldType: 'text', isRequired: true, sortOrder: 4 },
-        { labelAr: 'وصف العطل', labelEn: 'Fault Description', fieldType: 'textarea', isRequired: false, sortOrder: 5 },
-        { labelAr: 'الموعد المتاح للمعاينة', labelEn: 'Available Date for Inspection', fieldType: 'text', isRequired: false, sortOrder: 6 },
-        { labelAr: 'تقارير الصيانة / أكواد الأعطال', labelEn: 'Maintenance Reports / Fault Codes', fieldType: 'file', isRequired: false, sortOrder: 7 },
-        { labelAr: 'صور الماكينة', labelEn: 'Machine Photos', fieldType: 'file', isRequired: false, sortOrder: 8 },
-      ]
-    },
-    {
-      nameAr: 'تركيب وتصميم أنظمة التحكم الذكية',
-      nameEn: 'IoT Systems Design & Installation',
-      descriptionAr: 'حلول إنترنت الأشياء والتحكم الذكي والمراقبة السحابية للمزارع والمنشآت والمشروعات الحديثة.',
-      descriptionEn: 'Custom telemetry, remote environmental monitoring, and smart automation for farms and facilities.',
-      sortOrder: 2,
-      formFields: [
-        { labelAr: 'اسم العميل', labelEn: 'Customer Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 2 },
-        { labelAr: 'المحافظة', labelEn: 'Governorate', fieldType: 'select', isRequired: true, sortOrder: 3, options: '[]' },
-        { labelAr: 'نوع المشروع', labelEn: 'Project Type', fieldType: 'select', isRequired: true, sortOrder: 4, options: JSON.stringify([
-          {valueAr: 'صوبة زراعية', valueEn: 'Greenhouse'},
-          {valueAr: 'مزرعة دواجن', valueEn: 'Poultry Farm'},
-          {valueAr: 'مزرعة حيوانية', valueEn: 'Animal Farm'},
-          {valueAr: 'أرض زراعية', valueEn: 'Agricultural Land'},
-          {valueAr: 'منزل ذكي', valueEn: 'Smart Home'},
-          {valueAr: 'مراقبة عن بعد', valueEn: 'Remote Monitoring'},
-          {valueAr: 'مشروع تخرج', valueEn: 'Graduation Project'},
-          {valueAr: 'مشروع متخصص', valueEn: 'Specialized Project'},
-        ]) },
-        { labelAr: 'اسم المشروع (إن وجد)', labelEn: 'Project Name', fieldType: 'text', isRequired: false, sortOrder: 5 },
-        { labelAr: 'الوظائف المطلوبة / وصف النظام', labelEn: 'Required Functions / System Description', fieldType: 'textarea', isRequired: false, sortOrder: 6 },
-        { labelAr: 'الموقع والمساحة / عدد الحساسات', labelEn: 'Location & Area / Number of Sensors', fieldType: 'text', isRequired: false, sortOrder: 7 },
-        { labelAr: 'صور الموقع أو الرسومات', labelEn: 'Site Photos or Drawings', fieldType: 'file', isRequired: false, sortOrder: 8 },
-      ]
-    },
-    {
-      nameAr: 'تركيب وإنشاء وصيانة أنظمة PLC',
-      nameEn: 'PLC Systems',
-      descriptionAr: 'برمجة وتصميم لوحات التحكم الصناعية، وشاشات HMI، ودمج الأنظمة الآلية لزيادة كفاءة الإنتاج.',
-      descriptionEn: 'Industrial programming, control panel assembly, SCADA architecture, and line modernization.',
-      sortOrder: 3,
-      formFields: [
-        { labelAr: 'اسم العميل', labelEn: 'Customer Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 2 },
-        { labelAr: 'المحافظة', labelEn: 'Governorate', fieldType: 'select', isRequired: true, sortOrder: 3, options: '[]' },
-        { labelAr: 'اسم الماكينة / الخط أو وصف التصميم', labelEn: 'Machine / Line Name or PLC Design Description', fieldType: 'text', isRequired: false, sortOrder: 4 },
-        { labelAr: 'وصف العطل أو التعديل', labelEn: 'Fault or Modification Description', fieldType: 'textarea', isRequired: false, sortOrder: 5 },
-        { labelAr: 'نوع PLC / HMI / Inverter', labelEn: 'PLC / HMI / Inverter Type', fieldType: 'text', isRequired: false, sortOrder: 6 },
-        { labelAr: 'صور لوحة التحكم / مخططات التوصيل', labelEn: 'Control Panel Photos / Connection Diagrams', fieldType: 'file', isRequired: false, sortOrder: 7 },
-        { labelAr: 'البرامج أو الرسومات المتاحة', labelEn: 'Available Programs or Drawings', fieldType: 'file', isRequired: false, sortOrder: 8 },
-      ]
-    },
-    {
-      nameAr: 'تصميم وتركيب أنظمة الحريق والإنذار',
-      nameEn: 'Fire Alarm & Fire Systems',
-      descriptionAr: 'تصميم وتنفيذ شبكات الإنذار المبكر ومكافحة الحريق بأعلى معايير السلامة والأمان للمنشآت.',
-      descriptionEn: 'Certified early fire detection, emergency alarm networks, and safety engineering compliance.',
-      sortOrder: 4,
-      formFields: [
-        { labelAr: 'اسم العميل', labelEn: 'Customer Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 2 },
-        { labelAr: 'المحافظة / موقع المشروع', labelEn: 'Governorate / Project Location', fieldType: 'select', isRequired: true, sortOrder: 3, options: '[]' },
-        { labelAr: 'اسم الشركة / المنشأة', labelEn: 'Company / Facility Name', fieldType: 'text', isRequired: false, sortOrder: 4 },
-        { labelAr: 'نوع المشروع', labelEn: 'Project Type', fieldType: 'select', isRequired: false, sortOrder: 5, options: JSON.stringify([
-          {valueAr: 'سكني', valueEn: 'residential'},
-          {valueAr: 'تجاري', valueEn: 'commercial'},
-          {valueAr: 'صناعي', valueEn: 'industrial'},
-          {valueAr: 'مخزن', valueEn: 'warehouse'},
-          {valueAr: 'أخرى', valueEn: 'other'},
-        ]) },
-        { labelAr: 'مساحة المكان وعدد الطوابق', labelEn: 'Space Area and Number of Floors', fieldType: 'text', isRequired: false, sortOrder: 6 },
-        { labelAr: 'الخدمة المطلوبة', labelEn: 'Required Service', fieldType: 'select', isRequired: false, sortOrder: 7, options: JSON.stringify([
-          {valueAr: 'تصميم', valueEn: 'Design'},
-          {valueAr: 'توريد', valueEn: 'Supply'},
-          {valueAr: 'تركيب', valueEn: 'Installation'},
-          {valueAr: 'صيانة', valueEn: 'Maintenance'},
-          {valueAr: 'اختبار', valueEn: 'Testing'},
-        ]) },
-        { labelAr: 'مخططات الموقع أو الصور', labelEn: 'Site Plans or Photos', fieldType: 'file', isRequired: false, sortOrder: 8 },
-      ]
-    },
-    {
-      nameAr: 'تصميم وتركيب وصيانة الأنظمة الهوائية',
-      nameEn: 'Pneumatic Systems',
-      descriptionAr: 'تصميم دوائر الهواء المضغوط وصيانة الصمامات والسلندرات الهوائية لرفع الكفاءة التشغيلية.',
-      descriptionEn: 'Compressed air circuit optimization, solenoid valve maintenance, and pneumatic cylinder retrofits.',
-      sortOrder: 5,
-      formFields: [
-        { labelAr: 'اسم العميل', labelEn: 'Customer Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 2 },
-        { labelAr: 'المحافظة / موقع المشروع', labelEn: 'Governorate / Project Location', fieldType: 'select', isRequired: true, sortOrder: 3, options: '[]' },
-        { labelAr: 'اسم الماكينة / المعدة / الخط', labelEn: 'Machine / Equipment / Line Name', fieldType: 'text', isRequired: false, sortOrder: 4 },
-        { labelAr: 'نوع الخدمة', labelEn: 'Service Type', fieldType: 'select', isRequired: false, sortOrder: 5, options: JSON.stringify([
-          {valueAr: 'تصميم', valueEn: 'Design'},
-          {valueAr: 'تركيب', valueEn: 'Installation'},
-          {valueAr: 'صيانة', valueEn: 'Maintenance'},
-          {valueAr: 'إصلاح', valueEn: 'Repair'},
-          {valueAr: 'تطوير', valueEn: 'Development'},
-          {valueAr: 'دمج مع PLC', valueEn: 'PLC Integration'},
-        ]) },
-        { labelAr: 'وصف المشكلة أو المتطلبات', labelEn: 'Problem Description or Requirements', fieldType: 'textarea', isRequired: false, sortOrder: 6 },
-        { labelAr: 'صور الماكينة / الدائرة / المكونات', labelEn: 'Machine / Circuit / Component Photos', fieldType: 'file', isRequired: false, sortOrder: 7 },
-        { labelAr: 'رسومات أو ملفات البيانات', labelEn: 'Drawings or Datasheets', fieldType: 'file', isRequired: false, sortOrder: 8 },
-        { labelAr: 'الموعد المفضل للمعاينة', labelEn: 'Preferred Date for Inspection', fieldType: 'text', isRequired: false, sortOrder: 9 },
-      ]
-    },
-    {
-      nameAr: 'خدمة البحث وتوفير منتج خاص',
-      nameEn: 'Product Search Service',
-      descriptionAr: 'توفير واستيراد القطع النادرة، والرقائق الإلكترونية المتخصصة، والبدائل المعتمدة لصيانة أجهزتك.',
-      descriptionEn: 'Direct procurement of rare chips, obsolete components, and specialized industrial hardware.',
-      sortOrder: 6,
-      formFields: [
-        { labelAr: 'اسم العميل', labelEn: 'Customer Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 2 },
-        { labelAr: 'المحافظة', labelEn: 'Governorate', fieldType: 'select', isRequired: true, sortOrder: 3, options: '[]' },
-        { labelAr: 'اسم المنتج أو رقم الموديل', labelEn: 'Product Name or Model Number', fieldType: 'text', isRequired: false, sortOrder: 4 },
-        { labelAr: 'صورة المنتج أو المواصفات', labelEn: 'Product Photo or Specification', fieldType: 'file', isRequired: false, sortOrder: 5 },
-      ]
-    },
-    {
-      nameAr: 'خدمة التوريدات العامة للشركات',
-      nameEn: 'Bulk Supply for Companies',
-      descriptionAr: 'عقود توريد دورية وكميات متكاملة للشركات والمصانع ومشاريع التخرج بأسعار تنافسية.',
-      descriptionEn: 'Contract supply schedules, volume pricing, and reliable procurement for factories and businesses.',
-      sortOrder: 7,
-      formFields: [
-        { labelAr: 'اسم الشركة', labelEn: 'Company Name', fieldType: 'text', isRequired: true, sortOrder: 1 },
-        { labelAr: 'اسم مسؤول التواصل', labelEn: 'Contact Person Name', fieldType: 'text', isRequired: true, sortOrder: 2 },
-        { labelAr: 'رقم الهاتف', labelEn: 'Phone', fieldType: 'phone', isRequired: true, sortOrder: 3 },
-        { labelAr: 'موقع التسليم', labelEn: 'Delivery Location', fieldType: 'text', isRequired: true, sortOrder: 4 },
-        { labelAr: 'التاريخ المطلوب', labelEn: 'Required Date', fieldType: 'text', isRequired: false, sortOrder: 5 },
-        { labelAr: 'نوع التوريد', labelEn: 'Supply Type', fieldType: 'select', isRequired: false, sortOrder: 6, options: JSON.stringify([
-          {valueAr: 'مرة واحدة', valueEn: 'One-time'},
-          {valueAr: 'دوري', valueEn: 'Recurring'},
-        ]) },
-        { labelAr: 'قائمة المنتجات (اكسيل أو PDF)', labelEn: 'Products List', fieldType: 'file', isRequired: false, sortOrder: 7 },
-        { labelAr: 'تفاصيل المنتجات / ملاحظات', labelEn: 'Product Details / Notes', fieldType: 'textarea', isRequired: false, sortOrder: 8 },
-      ]
-    },
-  ];
-
-  const existingServicesCount = await prisma.service.count();
-  if (existingServicesCount === 0) {
-    for (const service of services) {
-      const createdService = await prisma.service.create({
-        data: {
-          nameAr: service.nameAr,
-          nameEn: service.nameEn,
-          descriptionAr: service.descriptionAr,
-          descriptionEn: service.descriptionEn,
-          sortOrder: service.sortOrder,
-        }
-      });
-      for (const field of service.formFields) {
-        await prisma.serviceFormField.create({
-          data: {
-            serviceId: createdService.id,
-            labelAr: field.labelAr,
-            labelEn: field.labelEn,
-            fieldType: field.fieldType,
-            isRequired: field.isRequired,
-            sortOrder: field.sortOrder,
-            options: field.options ? JSON.parse(field.options) : null,
-          }
-        });
-      }
-    }
-    console.log('Seeded 7 default services');
-  } else {
-    // Update existing services with rich descriptions if missing
-    for (const service of services) {
-      const existing = await prisma.service.findFirst({
-        where: { sortOrder: service.sortOrder }
-      });
-      if (existing && (!existing.descriptionAr || !existing.descriptionEn)) {
-        await prisma.service.update({
-          where: { id: existing.id },
-          data: {
-            descriptionAr: service.descriptionAr,
-            descriptionEn: service.descriptionEn,
-          }
-        });
-      }
-    }
-  }
-
 }
 
 main()

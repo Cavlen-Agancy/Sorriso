@@ -1,11 +1,11 @@
 /**
  * Centralized formatting utilities for Sorriso Dental Clinics.
  * - Dates/times: the salon timezone configured in admin settings
- *   (default Europe/Berlin). AUDIT P2-05: never hardcode the zone at call
+ *   (default Africa/Cairo). AUDIT P2-05: never hardcode the zone at call
  *   sites; pass it in from settings/API responses.
  */
 
-export const DEFAULT_SALON_TIMEZONE = 'Europe/Berlin'
+export const DEFAULT_SALON_TIMEZONE = 'Africa/Cairo'
 
 const LOCALE_BY_APP: Record<string, string> = {
   en: 'en-US',

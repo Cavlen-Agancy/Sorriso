@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
       businessName: settings?.businessName || '',
       businessAddress: settings?.businessAddress || '',
       slotStepMin: settings?.slotStepMin ?? 15,
-      timezone: settings?.timezone || 'Europe/Berlin',
+      timezone: settings?.timezone || 'Africa/Cairo',
       bookingMinLeadMin: (settings as any)?.bookingMinLeadMin ?? 120,
       reassignmentWaDe: (settings as any)?.reassignmentWaDe ?? '',
       reassignmentWaEn: (settings as any)?.reassignmentWaEn ?? '',

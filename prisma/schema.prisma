@@ -77,7 +77,7 @@ model AdminSession {
 }
 
 // ─── Services & salon bookings ───────────────────────────────
-// All timestamps stored in UTC; Europe/Berlin conversion happens at the edges.
+// All timestamps stored in UTC; Africa/Cairo conversion happens at the edges.
 
 enum ServiceSection {
   DAMEN
@@ -113,7 +113,7 @@ model Service {
 
 model WorkingHours {
   id        String   @id @default(cuid())
-  weekday   Int // 0=Sunday … 6=Saturday (JS getDay convention), salon-local Europe/Berlin
+  weekday   Int // 0=Sunday … 6=Saturday (JS getDay convention), salon-local Africa/Cairo
   openMin   Int // minutes since midnight, salon-local
   closeMin  Int // minutes since midnight, salon-local
   isClosed  Boolean  @default(false)
@@ -229,7 +229,7 @@ model StaffService {
 model StaffSchedule {
   id       String  @id @default(cuid())
   staffId  String
-  weekday  Int // 0=Sunday … 6=Saturday (JS getDay convention), salon-local Europe/Berlin
+  weekday  Int // 0=Sunday … 6=Saturday (JS getDay convention), salon-local Africa/Cairo
   openMin  Int // minutes since midnight, salon-local
   closeMin Int // minutes since midnight, salon-local
   isClosed Boolean @default(false)
@@ -257,7 +257,7 @@ model StaffTimeOff {
 
 model SalonClosure {
   id        String   @id @default(cuid())
-  day       String   @unique // YYYY-MM-DD, salon-local Europe/Berlin
+  day       String   @unique // YYYY-MM-DD, salon-local Africa/Cairo
   reason    String?  @db.Text
   createdAt DateTime @default(now())
 
@@ -457,7 +457,7 @@ model SiteSettings {
   businessAddress String? @db.Text
 
   slotStepMin       Int     @default(15) // slot grid step in minutes
-  timezone          String  @default("Europe/Berlin")
+  timezone          String  @default("Africa/Cairo")
   bookingMinLeadMin Int     @default(120) // min minutes before start for online booking (Roadmap Phase 4, Q8)
   reassignmentWaDe  String? @db.Text // legacy WhatsApp template for customer staff-change notice (Roadmap Phase 6)
   reassignmentWaEn  String? @db.Text // WhatsApp template for customer staff-change notice, English (Roadmap Phase 6)

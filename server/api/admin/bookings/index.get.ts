@@ -26,8 +26,8 @@ export default defineEventHandler(async (event) => {
   if (typeof q.date === 'string' && q.date) {
     const p = parseDayStr(q.date)
     if (p) {
-      const startMs = wallToUtcMs(p.year, p.month, p.day, 0, 0, 'Europe/Berlin')
-      const endMs = wallToUtcMs(p.year, p.month, p.day, 23, 59, 'Europe/Berlin') + 59999
+      const startMs = wallToUtcMs(p.year, p.month, p.day, 0, 0, 'Africa/Cairo')
+      const endMs = wallToUtcMs(p.year, p.month, p.day, 23, 59, 'Africa/Cairo') + 59999
       where.startsAt = { gte: new Date(startMs), lte: new Date(endMs) }
     }
   }

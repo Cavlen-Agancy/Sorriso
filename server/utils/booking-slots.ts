@@ -1,6 +1,6 @@
 // Pure slot/overlap/time helpers for salon booking (Phase 2c).
 // No imports, no I/O: safe to unit-test with plain node.
-// All wall-clock math happens in the salon timezone (default Europe/Berlin,
+// All wall-clock math happens in the salon timezone (default Africa/Cairo,
 // DST-safe via Intl); storage is always UTC milliseconds.
 
 export interface BerlinParts {

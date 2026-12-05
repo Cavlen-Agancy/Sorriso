@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Legacy route — user management now lives in Salon Management → Team.
+// Legacy route — user management now lives in Clinic Management → Team.
 definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
 
 const localePath = useLocalePath()

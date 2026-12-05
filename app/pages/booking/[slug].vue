@@ -281,7 +281,7 @@ async function createBooking() {
         customerPhone: form.phone.trim(),
         customerEmail: form.email.trim() || undefined,
         startsAt: selectedStart.value,
-        locale: 'en',
+        locale: locale.value,
         acceptTerms: form.acceptTerms,
         acceptPrivacy: form.acceptTerms,
         whatsappReminder: form.whatsappReminder,

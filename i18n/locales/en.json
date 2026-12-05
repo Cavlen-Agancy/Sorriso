@@ -19,10 +19,10 @@
     "rightsReserved": "All rights reserved."
   },
   "serviceSections": {
-    "DAMEN": "Women",
-    "HERREN": "Men",
-    "KINDER": "Kids",
-    "KOSMETIK": "Beauty"
+    "DAMEN": "Checkups & Prevention",
+    "HERREN": "Treatments & Restoration",
+    "KINDER": "Kids Dentistry",
+    "KOSMETIK": "Cosmetic Dentistry"
   },
   "serviceNames": {
     "damen-waschen-foehnen-kurz": "Wash & Blow-Dry, Short Hair",
@@ -211,7 +211,7 @@
     },
     "skipToContent": "Skip to main content",
     "appointments": "Appointments",
-    "appointmentsDescription": "Calendar, reminders, personal bookings and the full salon schedule in one place.",
+    "appointmentsDescription": "Calendar, reminders, personal bookings and the full clinic schedule in one place.",
     "salonManagement": "Clinic Management",
     "salonDescription": "Services, team members, permissions and opening hours.",
     "website": "Website & Communication",
@@ -285,7 +285,7 @@
   },
   "schedule": {
     "title": "Opening Hours",
-    "description": "Weekly studio opening hours in Europe/Berlin. Closed days do not accept bookings.",
+    "description": "Weekly clinic opening hours in Africa/Cairo. Closed days do not accept bookings.",
     "day": "Day",
     "open": "Opens",
     "close": "Closes",
@@ -300,10 +300,10 @@
     "saturday": "Saturday"
   },
   "salon": {
-    "title": "Studio & Booking",
+    "title": "Clinic & Booking",
     "description": "Business profile and booking rules.",
-    "businessName": "Studio Name",
-    "businessAddress": "Studio Address",
+    "businessName": "Clinic Name",
+    "businessAddress": "Clinic Address",
     "whatsapp": "WhatsApp Number",
     "slotStep": "Slot step (minutes)",
     "holdTtl": "Booking hold duration (minutes)",
@@ -315,7 +315,7 @@
     "reminderEmail": "Automatic reminder emails",
     "reassignWaEn": "Customer WhatsApp template",
     "reassignWaHint": "Placeholders: {name} {service} {date} {bookingNumber}. Empty = built-in default.",
-    "saved": "Salon settings saved successfully."
+    "saved": "Clinic settings saved successfully."
   },
   "calendar": {
     "title": "Booking Calendar",
@@ -342,7 +342,7 @@
     "srcWalkIn": "Walk-in",
     "srcWhatsapp": "WhatsApp",
     "srcPhone": "Phone",
-    "paySalon": "Paid in salon (cash/card)",
+    "paySalon": "Paid at the clinic (cash/card)",
     "payPending": "Not paid yet",
     "payMethod": "Method",
     "payCash": "Cash",

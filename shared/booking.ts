@@ -38,10 +38,10 @@ export const BOOKING_HORIZON_DAYS_DEFAULT = 60
 
 /**
  * Normalize phone number to international format for wa.me links.
- * Strips formatting, converts a 00 prefix, and rewrites a national leading 0 to 49.
- * E.g. "0171 1234567" -> "491711234567"
- *      "+49-151-998877" -> "49151998877"
- *      "0049 171 123" -> "49171123"
+ * Strips formatting, converts a 00 prefix, and rewrites a national leading 0 to the Egypt code 20.
+ * E.g. "010 1234 5678" -> "201012345678"
+ *      "+20-100-123-4567" -> "201001234567"
+ *      "0020 100 123" -> "20100123"
  */
 export function normalizePhoneForWa(phone: string): string {
   let cleaned = (phone || '').replace(/\D/g, '')
@@ -49,7 +49,7 @@ export function normalizePhoneForWa(phone: string): string {
     cleaned = cleaned.slice(2)
   }
   else if (cleaned.startsWith('0')) {
-    cleaned = `49${cleaned.slice(1)}`
+    cleaned = `20${cleaned.slice(1)}`
   }
   return cleaned
 }

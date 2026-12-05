@@ -37,9 +37,9 @@ export async function recordFailedLogin(email: string): Promise<void> {
         relatedEntityId: key,
         url: '/admin/salon?tab=team&teamTab=users',
         titleEn: `Repeated failed logins: ${key}`,
-        titleAr: `Repeated failed logins: ${key}`,
+        titleAr: `محاولات تسجيل دخول فاشلة متكررة: ${key}`,
         bodyEn: `${record.failures.length} failed attempts in 10 minutes`,
-        bodyAr: `${record.failures.length} failed attempts in 10 minutes`,
+        bodyAr: `${record.failures.length} محاولات فاشلة خلال 10 دقائق`,
       })
     }
   }

@@ -6,7 +6,7 @@
 // selection) block every staff member for the same service so old guarantees
 // survive the transition.
 // All timestamps stored/compared as UTC milliseconds; wall-clock fit is
-// checked by callers via tzParts (Europe/Berlin at the edges).
+// checked by callers via tzParts (Africa/Cairo at the edges).
 
 import { overlaps } from './booking-slots.ts'
 

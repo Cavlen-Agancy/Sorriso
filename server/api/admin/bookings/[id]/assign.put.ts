@@ -124,7 +124,7 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: booking.id,
     url: '/admin/appointments?tab=my-bookings',
     titleEn: `New booking assigned (${booking.bookingNumber})`,
-    titleAr: `New booking assigned (${booking.bookingNumber})`,
+    titleAr: `تم تعيين حجز جديد لك (${booking.bookingNumber})`,
     bodyEn: `${serviceName} · ${dtSalon}`,
     bodyAr: `${serviceName} · ${dtSalon}`,
   })
@@ -135,7 +135,7 @@ export default defineEventHandler(async (event) => {
       relatedEntityId: booking.id,
       url: '/admin/appointments?tab=my-bookings',
       titleEn: `Booking reassigned (${booking.bookingNumber})`,
-      titleAr: `Booking reassigned (${booking.bookingNumber})`,
+      titleAr: `تم إعادة تعيين الحجز (${booking.bookingNumber})`,
       bodyEn: `${serviceName} · ${dtSalon}`,
       bodyAr: `${serviceName} · ${dtSalon}`,
     })

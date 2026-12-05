@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Legacy route — Opening hours now live in Salon Management.
+// Legacy route — Opening hours now live in Clinic Management.
 definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
 
 const localePath = useLocalePath()

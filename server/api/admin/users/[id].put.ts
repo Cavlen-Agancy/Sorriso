@@ -150,9 +150,9 @@ export default defineEventHandler(async (event) => {
       relatedEntityId: user.id,
       url: '/admin/salon?tab=team&teamTab=users',
       titleEn: `Staff updated: ${user.name}`,
-      titleAr: `Staff updated: ${user.name}`,
+      titleAr: `تم تحديث بيانات موظف: ${user.name}`,
       bodyEn: `${user.email} · ${changesEn.join(' · ')} · by ${actor.name}`,
-      bodyAr: `${user.email} · ${changesEn.join(' · ')} · by ${actor.name}`,
+      bodyAr: `${user.email} · ${changesEn.join(' · ')} · بواسطة ${actor.name}`,
     })
   }
 

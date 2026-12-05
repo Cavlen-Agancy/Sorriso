@@ -28,7 +28,7 @@ export default defineEventHandler(async (event) => {
   if (body.reminderLeadMin !== undefined) data.reminderLeadMin = body.reminderLeadMin
   if (body.reminderEmailEnabled !== undefined) data.reminderEmailEnabled = body.reminderEmailEnabled
   if (body.timezone !== undefined) {
-    const tz = body.timezone.trim() || 'Europe/Berlin'
+    const tz = body.timezone.trim() || 'Africa/Cairo'
     try {
       Intl.DateTimeFormat(undefined, { timeZone: tz })
     }

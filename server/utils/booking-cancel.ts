@@ -72,9 +72,9 @@ export async function cancelBooking(input: {
       relatedEntityId: booking.id,
       url: '/admin/appointments?tab=my-bookings',
       titleEn: `Booking cancelled (${booking.bookingNumber})`,
-      titleAr: `Booking cancelled (${booking.bookingNumber})`,
+      titleAr: `تم إلغاء الحجز (${booking.bookingNumber})`,
       bodyEn: 'The slot is free again.',
-      bodyAr: 'The slot is free again.',
+      bodyAr: 'الموعد أصبح متاحًا مرة أخرى.',
     })
   }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Legacy route — staff profiles and availability now live in Salon Management → Team.
+// Legacy route — staff profiles and availability now live in Clinic Management → Team.
 definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
 
 const localePath = useLocalePath()

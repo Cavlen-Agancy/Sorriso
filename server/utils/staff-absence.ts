@@ -91,7 +91,7 @@ export async function recordAbsence(input: {
     .sort((a, b) => a - b)[0]
   const nearestStr = nearest
     ? new Date(nearest).toLocaleString('en-US', {
-      timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+      timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
     })
     : '—'
   await notifyAdmins({
@@ -99,9 +99,9 @@ export async function recordAbsence(input: {
     relatedEntityId: result.timeOffId,
     url: '/admin/appointments?tab=bookings&status=UNASSIGNED',
     titleEn: `${input.staffName} unavailable — ${result.affected.length} booking(s) need reassignment`,
-    titleAr: `${input.staffName} unavailable — ${result.affected.length} booking(s) need reassignment`,
+    titleAr: `${input.staffName} غير متاح، ${result.affected.length} حجز يحتاج إعادة تعيين`,
     bodyEn: `Nearest: ${nearestStr}${input.reason ? ` · ${input.reason}` : ''}`,
-    bodyAr: `Nearest: ${nearestStr}${input.reason ? ` · ${input.reason}` : ''}`,
+    bodyAr: `الأقرب: ${nearestStr}${input.reason ? ` · ${input.reason}` : ''}`,
   })
   return {
     timeOffId: result.timeOffId,

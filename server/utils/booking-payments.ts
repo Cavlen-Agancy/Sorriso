@@ -15,7 +15,7 @@ export async function getBookingSettings(): Promise<BookingSettings> {
   const s = await getSiteSettings()
   return {
     slotStepMin: s?.slotStepMin ?? 15,
-    timezone: s?.timezone || 'Europe/Berlin',
+    timezone: s?.timezone || 'Africa/Cairo',
     bookingMinLeadMin: (s as any)?.bookingMinLeadMin ?? 120,
     cancellationWindowHours: (s as any)?.cancellationWindowHours ?? 24,
   }

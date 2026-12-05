@@ -71,9 +71,9 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: user.id,
     url: '/admin/salon?tab=team&teamTab=users',
     titleEn: `New staff account: ${user.name}`,
-    titleAr: `New staff account: ${user.name}`,
+    titleAr: `حساب موظف جديد: ${user.name}`,
     bodyEn: `${user.email} · by ${actor.name}`,
-    bodyAr: `${user.email} · by ${actor.name}`,
+    bodyAr: `${user.email} · بواسطة ${actor.name}`,
   })
 
   return {

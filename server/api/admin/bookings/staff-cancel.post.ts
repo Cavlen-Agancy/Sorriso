@@ -60,9 +60,9 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: bookings[0]?.id || '',
     url: '/admin/appointments?tab=bookings&status=UNASSIGNED',
     titleEn: `Bookings cancelled by staff (${user.name})`,
-    titleAr: `Bookings cancelled by staff (${user.name})`,
+    titleAr: `حجوزات ألغاها الموظف (${user.name})`,
     bodyEn: `Staff ${user.name} cancelled ${bookingNumbers.join(', ')}. Reason: ${reason}`,
-    bodyAr: `Staff ${user.name} cancelled ${bookingNumbers.join(', ')}. Reason: ${reason}`,
+    bodyAr: `الموظف ${user.name} ألغى ${bookingNumbers.join(', ')}. السبب: ${reason}`,
   })
 
   // Audit log for each cancelled booking

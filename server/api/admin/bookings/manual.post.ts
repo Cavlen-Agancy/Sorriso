@@ -57,12 +57,12 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Date is outside the booking horizon' })
   }
   if (await isSalonClosedOnDay(dayStr)) {
-    throw createError({ statusCode: 409, statusMessage: 'Salon is closed on this day' })
+    throw createError({ statusCode: 409, statusMessage: 'The clinic is closed on this day' })
   }
   const dayWeekday = tzParts(Date.parse(`${dayStr}T12:00:00Z`), tz).weekday
   const hours = await prisma.workingHours.findUnique({ where: { weekday: dayWeekday } })
   if (!hours || hours.isClosed) {
-    throw createError({ statusCode: 409, statusMessage: 'Salon is closed on this day' })
+    throw createError({ statusCode: 409, statusMessage: 'The clinic is closed on this day' })
   }
   if (!isOnSlotStep(startsAt.getTime(), dayStr, hours.openMin, settings.slotStepMin, tz)) {
     throw createError({ statusCode: 400, statusMessage: 'Slot is not on the booking grid' })
@@ -184,7 +184,7 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: created.id,
     url: '/admin/appointments?tab=my-bookings',
     titleEn: `New booking assigned (${created.bookingNumber})`,
-    titleAr: `New booking assigned (${created.bookingNumber})`,
+    titleAr: `تم تعيين حجز جديد لك (${created.bookingNumber})`,
     bodyEn: `${service.name} · ${dtSalon}`,
     bodyAr: `${service.name} · ${dtSalon}`,
   })
@@ -193,7 +193,7 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: created.id,
     url: `/admin/bookings/${created.id}`,
     titleEn: `Manual booking (${created.bookingNumber})`,
-    titleAr: `Manual booking (${created.bookingNumber})`,
+    titleAr: `حجز يدوي (${created.bookingNumber})`,
     bodyEn: `${service.name} · ${dtSalon} · ${body.source}`,
     bodyAr: `${service.name} · ${dtSalon} · ${body.source}`,
   })

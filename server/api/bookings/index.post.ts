@@ -28,6 +28,7 @@ import { getClientIp } from '../../utils/client-ip'
 import { notifyAdmins, notifyUser } from '../../utils/admin-notifications'
 import { queueBookingMail } from '../../utils/outbox'
 import { dispatchBookingMarketingEvent } from '../../utils/marketing/dispatch'
+import { toCustomerLocale } from '../../utils/customer-mails'
 
 // Guest booking creation. A booking is confirmed at creation: no payment step,
 // no hold and no gateway. Amounts/currency are not collected at all.
@@ -87,12 +88,12 @@ export default defineEventHandler(async (event) => {
   }
 
   if (await isSalonClosedOnDay(dayStr)) {
-    throw createError({ statusCode: 409, statusMessage: 'Salon is closed on this day' })
+    throw createError({ statusCode: 409, statusMessage: 'The clinic is closed on this day' })
   }
   const dayWeekday = tzParts(Date.parse(`${dayStr}T12:00:00Z`), tz).weekday
   const hours = await prisma.workingHours.findUnique({ where: { weekday: dayWeekday } })
   if (!hours || hours.isClosed) {
-    throw createError({ statusCode: 409, statusMessage: 'Salon is closed on this day' })
+    throw createError({ statusCode: 409, statusMessage: 'The clinic is closed on this day' })
   }
   if (!isOnSlotStep(startsAt.getTime(), dayStr, hours.openMin, settings.slotStepMin, tz)) {
     throw createError({ statusCode: 400, statusMessage: 'Slot is not on the booking grid' })
@@ -185,7 +186,7 @@ export default defineEventHandler(async (event) => {
             status: 'ASSIGNED',
             staffChoice,
             assignedStaffId,
-            locale: 'en',
+            locale: toCustomerLocale(body.locale),
             manageToken: newPublicToken(),
             whatsappReminder: Boolean(body.whatsappReminder),
             notes: body.note?.trim() || null,
@@ -242,7 +243,7 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: created.id,
     url: `/admin/bookings/${created.id}`,
     titleEn: `New booking (${created.bookingNumber})`,
-    titleAr: `New booking (${created.bookingNumber})`,
+    titleAr: `حجز جديد (${created.bookingNumber})`,
     bodyEn: `${service.name} · ${dtSalon}`,
     bodyAr: `${service.name} · ${dtSalon}`,
   })
@@ -251,7 +252,7 @@ export default defineEventHandler(async (event) => {
     relatedEntityId: created.id,
     url: '/admin/appointments?tab=my-bookings',
     titleEn: `New booking assigned (${created.bookingNumber})`,
-    titleAr: `New booking assigned (${created.bookingNumber})`,
+    titleAr: `تم تعيين حجز جديد لك (${created.bookingNumber})`,
     bodyEn: `${service.name} · ${dtSalon}`,
     bodyAr: `${service.name} · ${dtSalon}`,
   })

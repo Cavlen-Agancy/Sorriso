@@ -18,10 +18,10 @@ import { getSiteSettings } from './site-settings.ts'
 /** Salon timezone for customer-facing date strings (P2-05). */
 async function salonTimeZone(): Promise<string> {
   try {
-    return (await getSiteSettings())?.timezone || 'Europe/Berlin'
+    return (await getSiteSettings())?.timezone || 'Africa/Cairo'
   }
   catch {
-    return 'Europe/Berlin'
+    return 'Africa/Cairo'
   }
 }
 
@@ -106,8 +106,8 @@ export async function queueBookingMail(
         uid: `${booking.id}@sorriso`,
         startsAt: booking.startsAt,
         durationMin: booking.durationMinSnapshot,
-        summary: `${booking.service.name} — Sorriso Dental Clinics`,
-        description: `Appointment ${booking.bookingNumber}`,
+        summary: `${booking.service.name} — ${locale === 'ar' ? 'عيادات سوريسو' : 'Sorriso Dental Clinics'}`,
+        description: locale === 'ar' ? `موعد رقم ${booking.bookingNumber}` : `Appointment ${booking.bookingNumber}`,
       })
       : null
     const dedupeKey = type === 'booking_confirmed'

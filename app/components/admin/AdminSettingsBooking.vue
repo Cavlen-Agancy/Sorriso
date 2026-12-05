@@ -15,7 +15,7 @@ const {
     businessAddress: '',
     slotStepMin: 15,
     holdTtlMin: 20,
-    timezone: 'Europe/Berlin',
+    timezone: 'Africa/Cairo',
     bookingMinLeadMin: 120,
     manualHoldTtlMin: 1440,
     reassignmentWaDe: '',
@@ -30,7 +30,7 @@ const {
     businessAddress: response.salon?.businessAddress ?? '',
     slotStepMin: response.salon?.slotStepMin ?? 15,
     holdTtlMin: response.salon?.holdTtlMin ?? 20,
-    timezone: response.salon?.timezone ?? 'Europe/Berlin',
+    timezone: response.salon?.timezone ?? 'Africa/Cairo',
     bookingMinLeadMin: response.salon?.bookingMinLeadMin ?? 120,
     manualHoldTtlMin: response.salon?.manualHoldTtlMin ?? 1440,
     reassignmentWaDe: response.salon?.reassignmentWaDe ?? '',
@@ -88,7 +88,7 @@ const {
         </label>
         <label class="block">
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('salon.timezone') }}</span>
-          <input v-model="form.timezone" type="text" placeholder="Europe/Berlin" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" dir="ltr" />
+          <input v-model="form.timezone" type="text" placeholder="Africa/Cairo" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" dir="ltr" />
         </label>
         <label class="block">
           <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('salon.minLead') }}</span>
