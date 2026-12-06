@@ -117,7 +117,7 @@ const showMobileBottomBar = computed(() => {
       <nav class="hidden items-center gap-8 md:flex" aria-label="Main navigation">
         <NuxtLink
           :to="localePath('/')"
-          class="group flex flex-col items-center whitespace-nowrap py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-150 lg:text-[13px]"
+          class="group flex min-h-11 flex-col items-center justify-center whitespace-nowrap py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-150 lg:text-[13px]"
           :class="isActive('/', true)
             ? 'text-brand-blue dark:text-accent'
             : 'text-ink-muted hover:text-ink dark:text-blue-100 dark:hover:text-white'"
@@ -139,7 +139,7 @@ const showMobileBottomBar = computed(() => {
 
         <NuxtLink
           :to="localePath('/services')"
-          class="group flex flex-col items-center whitespace-nowrap py-1 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-150 lg:text-[13px]"
+          class="group flex min-h-11 flex-col items-center justify-center whitespace-nowrap py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-150 lg:text-[13px]"
           :class="isActive('/services')
             ? 'text-brand-blue dark:text-accent'
             : 'text-ink-muted hover:text-ink dark:text-blue-100 dark:hover:text-white'"
@@ -161,7 +161,7 @@ const showMobileBottomBar = computed(() => {
 
         <NuxtLink
           :to="`${localePath('/')}#first-visit`"
-          class="group flex flex-col items-center whitespace-nowrap py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors duration-150 hover:text-ink dark:text-blue-100 dark:hover:text-white lg:text-[13px]"
+          class="group flex min-h-11 flex-col items-center justify-center whitespace-nowrap py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors duration-150 hover:text-ink dark:text-blue-100 dark:hover:text-white lg:text-[13px]"
         >
           <span>{{ t('home.nav.firstVisit') }}</span>
           <svg
