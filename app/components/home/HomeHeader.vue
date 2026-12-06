@@ -49,7 +49,14 @@ onBeforeUnmount(() => {
 <template>
   <header
     class="pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300"
-    :class="scrolled ? 'px-4 pt-3 sm:px-6 sm:pt-4' : 'px-4 pt-4 sm:px-8 sm:pt-5'"
+    :class="[
+      scrolled ? 'px-4 pt-3 sm:px-6 sm:pt-4' : 'px-4 pt-4 sm:px-8 sm:pt-5',
+      scrolled
+        ? props.overLight
+          ? 'bg-gradient-to-b from-sorriso-ivory/95 via-sorriso-ivory/70 to-transparent pb-1'
+          : 'bg-gradient-to-b from-sorriso-navy/95 via-sorriso-navy/70 to-transparent pb-1'
+        : '',
+    ]"
   >
     <div
       class="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-4 transition-all duration-300"
