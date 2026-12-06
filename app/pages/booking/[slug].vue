@@ -210,6 +210,24 @@ const formattedSelectedDate = computed(() => {
   }).format(d)
 })
 
+const datePillLabel = computed(() => {
+  if (!date.value) return t('booking.pickSlot')
+  const d = new Date(`${date.value}T12:00:00Z`)
+  return new Intl.DateTimeFormat(intlLocale(locale.value), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(d)
+})
+
+function openDatePicker(e: MouseEvent) {
+  const el = e.currentTarget as (HTMLInputElement & { showPicker?: () => void }) | null
+  if (el && typeof el.showPicker === 'function') {
+    try { el.showPicker() } catch { /* browser refused, the native click still works */ }
+  }
+}
+
 const groupedSlots = computed(() => {
   const morning: typeof slots.value = []
   const afternoon: typeof slots.value = []
@@ -470,16 +488,18 @@ async function createBooking() {
           <section class="rounded-2xl border border-line bg-paper p-5 shadow-xs dark:border-white/10 dark:bg-surface sm:p-7">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 class="font-heading text-xl font-medium text-ink dark:text-white sm:text-2xl">{{ t('booking.pickSlot') }}</h2>
-              <label class="inline-flex items-center gap-2 rounded-full border border-line bg-sand/50 px-3 py-1.5 text-xs font-medium text-ink dark:border-white/15 dark:bg-bg dark:text-white">
-                <Calendar class="h-3.5 w-3.5 text-brand-blue dark:text-accent" aria-hidden="true" />
+              <label class="relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line bg-sand/50 px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/40 dark:border-white/15 dark:bg-bg dark:text-white dark:hover:border-accent">
+                <Calendar class="h-3.5 w-3.5 shrink-0 text-brand-blue dark:text-accent" aria-hidden="true" />
+                <span class="whitespace-nowrap">{{ datePillLabel }}</span>
                 <input
                   v-model="date"
                   type="date"
                   :min="minDate"
                   :max="maxDate"
                   :aria-label="t('booking.pickSlot')"
-                  class="bg-transparent text-xs font-semibold text-ink focus:outline-none dark:text-white"
-                />
+                  class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  @click="openDatePicker"
+                >
               </label>
             </div>
 
