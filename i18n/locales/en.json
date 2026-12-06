@@ -552,7 +552,9 @@
     "unassigned": "Unassigned",
     "staffChoice": "Provider preference",
     "anyStylist": "Next available provider",
-    "durationLabel": "Duration"
+    "durationLabel": "Duration",
+    "allDates": "All dates",
+    "clearDate": "Clear date"
   },
   "manage": {
     "title": "Manage booking",
@@ -1001,7 +1003,9 @@
     "accepted": "Accepted",
     "processing": "Processing",
     "inReview": "In review",
-    "superAdmin": "Super admin"
+    "superAdmin": "Super admin",
+    "unassigned": "Unassigned",
+    "assigned": "Assigned"
   },
   "bkg": {
     "summary": "Appointment summary",

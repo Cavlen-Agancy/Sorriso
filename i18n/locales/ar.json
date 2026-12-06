@@ -694,7 +694,9 @@
     "unassigned": "غير معيّن",
     "staffChoice": "اختيار الطبيب",
     "anyStylist": "أقرب طبيب متاح",
-    "durationLabel": "المدة"
+    "durationLabel": "المدة",
+    "allDates": "كل التواريخ",
+    "clearDate": "مسح التاريخ"
   },
   "manage": {
     "title": "إدارة الحجز",
@@ -1143,7 +1145,9 @@
     "accepted": "مقبول",
     "processing": "قيد التنفيذ",
     "inReview": "قيد المراجعة",
-    "superAdmin": "مدير أعلى"
+    "superAdmin": "مدير أعلى",
+    "unassigned": "غير مُعيّن",
+    "assigned": "مُعيّن"
   },
   "bkg": {
     "summary": "ملخص الموعد",

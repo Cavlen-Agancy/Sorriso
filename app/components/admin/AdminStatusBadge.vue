@@ -11,6 +11,8 @@ const props = withDefaults(defineProps<{
 })
 
 const STATUS_KEYS: Record<string, string> = {
+  unassigned: 'unassigned',
+  assigned: 'assigned',
   active: 'active',
   inactive: 'inactive',
   pending: 'pending',
@@ -55,13 +57,13 @@ const badgeConfig = computed(() => {
       dot: 'bg-emerald-500 dark:bg-emerald-400',
     }
   }
-  if (['pending', 'pending approval', 'معلق'].includes(s)) {
+  if (['pending', 'pending approval', 'unassigned', 'معلق'].includes(s)) {
     return {
       classes: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/50',
       dot: 'bg-amber-500 dark:bg-amber-400',
     }
   }
-  if (['processing', 'new', 'in review', 'in_review', 'reviewed', 'contacted', 'جديد', 'تمت المراجعة'].includes(s)) {
+  if (['processing', 'new', 'in review', 'in_review', 'reviewed', 'contacted', 'assigned', 'جديد', 'تمت المراجعة'].includes(s)) {
     return {
       classes: 'bg-neutral-50 text-primary border-neutral-200 dark:bg-neutral-950/40 dark:text-neutral-300 dark:border-neutral-800/50',
       dot: 'bg-primary dark:bg-neutral-400',
