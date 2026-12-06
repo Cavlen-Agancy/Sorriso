@@ -138,19 +138,19 @@ onBeforeUnmount(() => {
               {{ t('services.pageTitle') }} <em class="italic text-brand-blue dark:text-accent">{{ t('services.pageTitleAccent') }}</em>
             </h1>
             <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted text-pretty dark:text-blue-100 sm:text-base">
-              {{ t('home.servicesSubtitle') }} Choose a treatment to view real-time availability and book directly.
+              {{ t('services.pageSubtitle') }}
             </p>
           </div>
 
           <div class="w-full lg:max-w-sm">
-            <label for="services-search" class="sr-only">Search treatments by name</label>
+            <label for="services-search" class="sr-only">{{ t('services.searchLabel') }}</label>
             <div class="relative flex items-center">
               <Search class="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted dark:text-blue-100/70" aria-hidden="true" />
               <input
                 id="services-search"
                 v-model="searchQuery"
                 type="search"
-                placeholder="Search treatments..."
+                :placeholder="t('services.searchPlaceholder')"
                 class="h-12 w-full rounded-full border border-line bg-paper ps-10 pe-11 text-sm text-ink shadow-xs transition-colors placeholder:text-ink-muted/70 focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg dark:text-white dark:placeholder:text-blue-100/50 dark:focus:border-accent"
               />
               <button

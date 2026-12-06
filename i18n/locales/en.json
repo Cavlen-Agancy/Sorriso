@@ -332,7 +332,10 @@
     "descAr": "Description (Arabic)",
     "nameEnOpt": "Name (English) — optional",
     "descEnOpt": "Description (English) — optional",
-    "coverImage": "Cover image"
+    "coverImage": "Cover image",
+    "pageSubtitle": "Choose a treatment to view real-time availability and book directly.",
+    "searchLabel": "Search treatments by name",
+    "searchPlaceholder": "Search treatments..."
   },
   "schedule": {
     "title": "Opening Hours",
