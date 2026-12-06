@@ -88,6 +88,22 @@ async function gotoPage(p: number) {
   })
 }
 
+const dateFilterLabel = computed(() => {
+  if (!dateFilter.value) return t('adminBookings.allDates')
+  const d = new Date(`${dateFilter.value}T12:00:00Z`)
+  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d)
+})
+
+async function clearDateFilter() {
+  dateFilter.value = ''
+  await applyFilters()
+}
+
 async function resetFilters() {
   statusFilter.value = ''
   dateFilter.value = ''
@@ -306,18 +322,33 @@ function toggleSelect(id: string) {
           @change="applyFilters"
         >
           <option value="">{{ t('adminBookings.allStatuses') }}</option>
-          <option v-for="s in BOOKING_STATUSES" :key="s" :value="s">{{ s }}</option>
+          <option v-for="s in BOOKING_STATUSES" :key="s" :value="s">{{ t('st.' + s.toLowerCase()) }}</option>
         </select>
 
         <!-- Date Filter -->
-        <input
-          v-model="dateFilter"
-          type="date"
-          :aria-label="t('adminBookings.date')"
-          class="h-11 rounded-md border bg-white px-3 text-xs text-neutral-700 focus:border-primary focus:outline-none dark:bg-bg dark:text-neutral-300"
+        <label
+          class="relative flex h-11 cursor-pointer items-center gap-1.5 rounded-md border bg-white px-3 text-xs text-neutral-700 focus-within:border-primary dark:bg-bg dark:text-neutral-300"
           :style="{ borderColor: 'var(--color-border)' }"
-          @change="applyFilters"
-        />
+        >
+          <CalendarDays class="h-3.5 w-3.5 shrink-0 text-neutral-400" aria-hidden="true" />
+          <span class="whitespace-nowrap font-medium">{{ dateFilterLabel }}</span>
+          <input
+            v-model="dateFilter"
+            type="date"
+            :aria-label="t('adminBookings.date')"
+            class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            @change="applyFilters"
+          >
+          <button
+            v-if="dateFilter"
+            type="button"
+            class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-white/10 dark:hover:text-white"
+            :aria-label="t('adminBookings.clearDate')"
+            @click.prevent="clearDateFilter"
+          >
+            <X class="h-3 w-3" aria-hidden="true" />
+          </button>
+        </label>
 
         <!-- Staff Filter (Manager view only) -->
         <select
