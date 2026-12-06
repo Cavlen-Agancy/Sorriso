@@ -8,7 +8,7 @@ import {
 } from 'lucide-vue-next'
 
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const router = useRouter()
