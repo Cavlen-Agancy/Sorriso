@@ -914,7 +914,8 @@
     "cancelled": "تم الإلغاء",
     "cancelFailed": "تعذّر الإلغاء",
     "cancelBookingsFailed": "تعذّر إلغاء الحجز",
-    "cancelBookingFailed": "تعذّر إلغاء الحجز"
+    "cancelBookingFailed": "تعذّر إلغاء الحجز",
+    "searchPlaceholder": "ابحث برقم الحجز أو العميل أو الهاتف…"
   },
   "cal": {
     "assigned": "تم التعيين",
@@ -1109,8 +1110,7 @@
     "password": "كلمة المرور",
     "roleStaff": "موظف",
     "roleManager": "مدير",
-    "roleAdmin": "مسؤول",
-    "searchPlaceholder": "ابحث برقم الحجز أو العميل أو الهاتف…"
+    "roleAdmin": "مسؤول"
   },
   "st": {
     "active": "نشط",
