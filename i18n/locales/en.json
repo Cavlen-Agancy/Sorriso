@@ -17,7 +17,8 @@
     "businessName": "Sorriso Dental Clinics",
     "owner": "",
     "rightsReserved": "All rights reserved.",
-    "hoursLine": "Mon – Sat · 10:00 – 21:00 · Sheikh Zayed City"
+    "hoursLine": "Mon – Sat · 10:00 – 21:00 · Sheikh Zayed City",
+    "addressLine": "The Gate Plaza Mall, Sheikh Zayed City, Giza Governorate"
   },
   "serviceSections": {
     "DAMEN": "Checkups & Prevention",
