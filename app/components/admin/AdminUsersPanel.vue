@@ -11,6 +11,9 @@ import {
 } from 'lucide-vue-next'
 
 const { t, locale } = useI18n()
+
+const ROLE_KEYS: Record<string, string> = { STAFF: 'ui.roleStaff', MANAGER: 'ui.roleManager', ADMIN: 'ui.roleAdmin' }
+const roleLabel = (role: string) => (ROLE_KEYS[role] ? t(ROLE_KEYS[role]) : role)
 const toast = useAdminToast()
 
 interface AdminUserRow {
@@ -406,7 +409,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                         v-else
                         class="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-bold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
                       >
-                        {{ user.role }}
+                        {{ roleLabel(user.role) }}
                       </span>
                     </div>
                   </div>
