@@ -245,7 +245,8 @@
     "description": "عيادتك للأسنان لطب الأسنان الحديث وعلاجات تجميل الأسنان.",
     "businessName": "عيادات سوريسو",
     "owner": "",
-    "rightsReserved": "جميع الحقوق محفوظة."
+    "rightsReserved": "جميع الحقوق محفوظة.",
+    "hoursLine": "الاثنين – السبت · 10:00 – 21:00 · الشيخ زايد"
   },
   "serviceSections": {
     "DAMEN": "الكشف والوقاية",
@@ -823,7 +824,9 @@
     "superAdmin": "مدير أعلى",
     "openSite": "فتح الموقع العام في تبويب جديد",
     "roleStaff": "موظف",
-    "roleAdmin": "مدير"
+    "roleAdmin": "مدير",
+    "signIn": "تسجيل الدخول",
+    "authenticating": "جارٍ التحقق…"
   },
   "svc": {
     "addService": "إضافة خدمة",

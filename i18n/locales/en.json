@@ -16,7 +16,8 @@
     "description": "Your dental clinic for modern dentistry and aesthetic dental treatments.",
     "businessName": "Sorriso Dental Clinics",
     "owner": "",
-    "rightsReserved": "All rights reserved."
+    "rightsReserved": "All rights reserved.",
+    "hoursLine": "Mon – Sat · 10:00 – 21:00 · Sheikh Zayed City"
   },
   "serviceSections": {
     "DAMEN": "Checkups & Prevention",
@@ -681,7 +682,9 @@
     "superAdmin": "Super Admin",
     "openSite": "Open public website in a new tab",
     "roleStaff": "Staff",
-    "roleAdmin": "Admin"
+    "roleAdmin": "Admin",
+    "signIn": "Sign In",
+    "authenticating": "Authenticating…"
   },
   "svc": {
     "addService": "Add Service",

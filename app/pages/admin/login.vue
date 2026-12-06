@@ -159,14 +159,14 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
           class="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary text-xs font-bold tracking-wide uppercase text-white transition-colors hover:bg-blue-700 active:scale-[0.99] shadow-sm disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
           <span v-if="pending" class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current opacity-50 border-t-transparent motion-reduce:animate-none" aria-hidden="true" />
-          <span>{{ pending ? 'Authenticating…' : 'Sign In' }}</span>
+          <span>{{ pending ? t('adm.authenticating') : t('adm.signIn') }}</span>
         </button>
       </form>
     </div>
 
     <!-- Footer Copyright -->
     <div class="text-center text-[11px] text-muted">
-      &copy; {{ new Date().getFullYear() }} {{ t('brand.name') }}. All rights reserved.
+      &copy; {{ new Date().getFullYear() }} {{ t('brand.name') }}. {{ t('footer.rightsReserved') }}
     </div>
   </div>
 </template>

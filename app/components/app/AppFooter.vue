@@ -79,8 +79,8 @@ const displayedServices = computed(() => (footerServices.value || []).slice(0, 5
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink :to="`${localePath('/')}#visit`" class="inline-flex items-center gap-1.5 py-0.5 text-blue-100/80 transition duration-150 hover:translate-x-1 hover:text-brand-yellow">
-                <span>Visit &amp; Hours</span>
+              <NuxtLink :to="`${localePath('/')}#first-visit`" class="inline-flex items-center gap-1.5 py-0.5 text-blue-100/80 transition duration-150 hover:translate-x-1 hover:text-brand-yellow">
+                <span>{{ t('home.nav.firstVisit') }}</span>
               </NuxtLink>
             </li>
             <li>
@@ -135,7 +135,10 @@ const displayedServices = computed(() => (footerServices.value || []).slice(0, 5
               <div>
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-blue-100/60">{{ t('footer.address') }}</span>
                 <address class="not-italic text-xs leading-relaxed text-blue-100/90">
-                  {{ general?.contactAddressEn || 'The Gate Plaza Mall, Sheikh Zayed City, Giza Governorate' }}
+                  {{ (locale === 'ar'
+                    ? (general?.contactAddressAr || general?.contactAddressEn)
+                    : (general?.contactAddressEn || general?.contactAddressAr))
+                    || 'The Gate Plaza Mall, Sheikh Zayed City, Giza Governorate' }}
                 </address>
               </div>
             </li>
@@ -181,7 +184,7 @@ const displayedServices = computed(() => (footerServices.value || []).slice(0, 5
 
       <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-center text-xs text-blue-100/70 sm:flex-row sm:text-left">
         <p>&copy; {{ year }} {{ siteDisplayName }}. {{ t('footer.rightsReserved') }}</p>
-        <p class="text-[11px] tracking-wide text-blue-100/60">Mon – Sat · 10:00 – 21:00 · Sheikh Zayed City</p>
+        <p class="text-[11px] tracking-wide text-blue-100/60">{{ t('footer.hoursLine') }}</p>
       </div>
     </div>
   </footer>
