@@ -37,8 +37,17 @@ const userInitials = computed(() => {
     if (!u) return ''
     return u.isSuper ? t('adm.superAdmin') : (u.role === 'STAFF' ? t('adm.roleStaff') : t('adm.roleAdmin'))
   })
-  // Do not print the role twice when the account name already is the role.
-  const showRole = computed(() => !!roleLabel.value && roleLabel.value.trim() !== (data.value?.user.name || '').trim())
+  // Do not print the role twice when the account name already says it
+  // ("Super Admin" as a name plus the admin role label is the same thing twice).
+  const showRole = computed(() => {
+    const u = data.value?.user
+    const role = roleLabel.value.trim().toLowerCase()
+    if (!u || !role) return false
+    const name = (u.name || '').trim().toLowerCase()
+    if (name === role) return false
+    if (/admin/.test(name) && (u.isSuper || u.role === 'ADMIN')) return false
+    return true
+  })
   return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
 })
 </script>
