@@ -992,5 +992,23 @@
     "processing": "Processing",
     "inReview": "In review",
     "superAdmin": "Super admin"
+  },
+  "bkg": {
+    "summary": "Appointment summary",
+    "checkNextDay": "Check next day",
+    "stepConfirm": "Confirm",
+    "stepDetails": "Details",
+    "stepTimeSlot": "Time Slot",
+    "stepTreatment": "Treatment",
+    "fastest": "Fastest available time",
+    "optional": "Optional",
+    "privacy": "Privacy Policy",
+    "terms": "Terms &amp; Conditions",
+    "duration": "Duration",
+    "provider": "Provider",
+    "time": "Time",
+    "date": "Date",
+    "today": "Today",
+    "tomorrow": "Tomorrow"
   }
 }

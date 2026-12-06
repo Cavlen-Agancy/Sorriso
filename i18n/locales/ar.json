@@ -1134,5 +1134,23 @@
     "processing": "قيد التنفيذ",
     "inReview": "قيد المراجعة",
     "superAdmin": "مدير أعلى"
+  },
+  "bkg": {
+    "summary": "ملخص الموعد",
+    "checkNextDay": "شوف اليوم اللي بعده",
+    "stepConfirm": "التأكيد",
+    "stepDetails": "بياناتك",
+    "stepTimeSlot": "الوقت",
+    "stepTreatment": "الخدمة",
+    "fastest": "أقرب وقت متاح",
+    "optional": "اختياري",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "duration": "المدة",
+    "provider": "الطبيب",
+    "time": "الوقت",
+    "date": "التاريخ",
+    "today": "النهارده",
+    "tomorrow": "بكرة"
   }
 }

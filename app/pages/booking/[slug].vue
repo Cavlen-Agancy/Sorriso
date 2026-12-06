@@ -79,10 +79,10 @@ const visibleDays = computed(() => {
     const iso = addDaysToDayStr(minDate.value, offset)
     if (iso > maxDate.value) break
     const d = new Date(`${iso}T12:00:00Z`)
-    const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' }).format(d)
-    const dayNum = new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: 'UTC' }).format(d)
-    const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' }).format(d)
-    const tag = offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : month
+    const weekday = new Intl.DateTimeFormat(intlLocale(locale.value), { weekday: 'short', timeZone: 'UTC' }).format(d)
+    const dayNum = new Intl.DateTimeFormat(intlLocale(locale.value), { day: 'numeric', timeZone: 'UTC' }).format(d)
+    const month = new Intl.DateTimeFormat(intlLocale(locale.value), { month: 'short', timeZone: 'UTC' }).format(d)
+    const tag = offset === 0 ? t('bkg.today') : offset === 1 ? t('bkg.tomorrow') : month
     days.push({ iso, weekday, dayNum, month, tag })
   }
   return days
@@ -202,7 +202,7 @@ function slotDay(iso: string): string {
 const formattedSelectedDate = computed(() => {
   if (!date.value) return ''
   const d = new Date(`${date.value}T12:00:00Z`)
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat(intlLocale(locale.value), {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -332,7 +332,7 @@ async function createBooking() {
           <div class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white shadow-xs">
             <Check class="h-4 w-4" aria-hidden="true" />
           </div>
-          <span class="mt-1.5 text-[11px] font-semibold text-brand-blue dark:text-accent">Treatment</span>
+          <span class="mt-1.5 text-[11px] font-semibold text-brand-blue dark:text-accent">{{ t('bkg.stepTreatment') }}</span>
         </li>
         <li class="relative z-10 flex flex-col items-center text-center">
           <div
@@ -344,7 +344,7 @@ async function createBooking() {
             <Check v-if="selectedStart" class="h-4 w-4" aria-hidden="true" />
             <span v-else>2</span>
           </div>
-          <span class="mt-1.5 text-[11px] font-semibold" :class="selectedStart ? 'text-brand-blue dark:text-accent' : 'text-ink dark:text-white'">Time Slot</span>
+          <span class="mt-1.5 text-[11px] font-semibold" :class="selectedStart ? 'text-brand-blue dark:text-accent' : 'text-ink dark:text-white'">{{ t('bkg.stepTimeSlot') }}</span>
         </li>
         <li class="relative z-10 flex flex-col items-center text-center">
           <div
@@ -358,7 +358,7 @@ async function createBooking() {
             <Check v-if="detailsReady" class="h-4 w-4" aria-hidden="true" />
             <span v-else>3</span>
           </div>
-          <span class="mt-1.5 text-[11px] font-semibold" :class="selectedStart ? 'text-ink dark:text-white' : 'text-ink-muted dark:text-blue-100/70'">Details</span>
+          <span class="mt-1.5 text-[11px] font-semibold" :class="selectedStart ? 'text-ink dark:text-white' : 'text-ink-muted dark:text-blue-100/70'">{{ t('bkg.stepDetails') }}</span>
         </li>
         <li class="relative z-10 flex flex-col items-center text-center">
           <div
@@ -369,7 +369,7 @@ async function createBooking() {
           >
             4
           </div>
-          <span class="mt-1.5 text-[11px] font-semibold" :class="creating ? 'text-ink dark:text-white' : 'text-ink-muted dark:text-blue-100/70'">Confirm</span>
+          <span class="mt-1.5 text-[11px] font-semibold" :class="creating ? 'text-ink dark:text-white' : 'text-ink-muted dark:text-blue-100/70'">{{ t('bkg.stepConfirm') }}</span>
         </li>
       </ol>
 
@@ -409,7 +409,7 @@ async function createBooking() {
           <section class="rounded-2xl border border-line bg-paper p-5 shadow-xs dark:border-white/10 dark:bg-surface sm:p-7">
             <div class="mb-4 flex items-center justify-between gap-2">
               <h2 class="font-heading text-xl font-medium text-ink dark:text-white sm:text-2xl">{{ t('booking.pickStaff') }}</h2>
-              <span class="text-xs font-medium text-ink-muted dark:text-blue-100/75">Optional</span>
+              <span class="text-xs font-medium text-ink-muted dark:text-blue-100/75">{{ t('bkg.optional') }}</span>
             </div>
 
             <p v-if="!staffOptions.length" class="text-xs text-ink-muted dark:text-blue-100/80">{{ t('booking.noStaff') }}</p>
@@ -429,7 +429,7 @@ async function createBooking() {
                 </span>
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-semibold text-ink dark:text-white">{{ t('booking.anyStaff') }}</span>
-                  <span class="block text-[11px] text-ink-muted dark:text-blue-100/75">Fastest available time</span>
+                  <span class="block text-[11px] text-ink-muted dark:text-blue-100/75">{{ t('bkg.fastest') }}</span>
                 </span>
                 <Check v-if="selectedStaff === 'any'" class="h-4 w-4 shrink-0 text-brand-blue dark:text-accent" aria-hidden="true" />
               </button>
@@ -537,7 +537,7 @@ async function createBooking() {
                 class="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-brand-blue px-5 text-xs font-semibold text-brand-blue transition hover:bg-brand-blue/10 dark:border-accent dark:text-accent"
                 @click="goToNextDay"
               >
-                <span>Check next day</span>
+                <span>{{ t('bkg.checkNextDay') }}</span>
                 <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -641,9 +641,9 @@ async function createBooking() {
               />
               <span id="booking-consent-hint" class="text-xs leading-relaxed text-ink-muted dark:text-blue-100/90">
                 {{ t('booking.consentAgree') }}
-                <span class="font-semibold text-brand-blue dark:text-accent">Terms &amp; Conditions</span>
+                <span class="font-semibold text-brand-blue dark:text-accent">{{ t('bkg.terms') }}</span>
                 {{ t('booking.consentAnd') }}
-                <span class="font-semibold text-brand-blue dark:text-accent">Privacy Policy</span>.
+                <span class="font-semibold text-brand-blue dark:text-accent">{{ t('bkg.privacy') }}</span>.
               </span>
             </label>
 
@@ -689,7 +689,7 @@ async function createBooking() {
             </div>
 
             <div class="p-6">
-              <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-blue dark:text-accent">Appointment summary</p>
+              <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-blue dark:text-accent">{{ t('bkg.summary') }}</p>
               <h1 class="mt-2 font-heading text-2xl font-medium leading-tight text-ink dark:text-white">
                 {{ serviceDisplayName }}
               </h1>
@@ -699,19 +699,19 @@ async function createBooking() {
 
               <dl class="mt-5 space-y-3 border-t border-line pt-4 text-xs dark:border-white/10">
                 <div class="flex items-center justify-between gap-3">
-                  <dt class="text-ink-muted dark:text-blue-100/75">Duration</dt>
+                  <dt class="text-ink-muted dark:text-blue-100/75">{{ t('bkg.duration') }}</dt>
                   <dd class="font-semibold tabular-nums text-ink dark:text-white">{{ service.durationMin }} {{ t('services.minutes') }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <dt class="text-ink-muted dark:text-blue-100/75">Provider</dt>
+                  <dt class="text-ink-muted dark:text-blue-100/75">{{ t('bkg.provider') }}</dt>
                   <dd class="truncate font-semibold text-ink dark:text-white">{{ selectedStaffLabel }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <dt class="text-ink-muted dark:text-blue-100/75">Date</dt>
+                  <dt class="text-ink-muted dark:text-blue-100/75">{{ t('bkg.date') }}</dt>
                   <dd class="font-semibold text-ink dark:text-white">{{ formattedSelectedDate }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                  <dt class="text-ink-muted dark:text-blue-100/75">Time</dt>
+                  <dt class="text-ink-muted dark:text-blue-100/75">{{ t('bkg.time') }}</dt>
                   <dd class="font-semibold tabular-nums" :class="selectedStart ? 'text-brand-blue dark:text-accent' : 'text-ink-muted dark:text-blue-100/60'">
                     {{ selectedStart ? slotLabel(selectedStart) : 'Select a slot' }}
                   </dd>
