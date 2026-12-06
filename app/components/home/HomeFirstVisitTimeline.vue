@@ -8,7 +8,7 @@ defineExpose({ progressLineEl })
   <section
     id="first-visit"
     data-theme-band="light"
-    class="relative bg-sorriso-mist py-20 text-sorriso-ink sm:py-28"
+    class="relative bg-sorriso-mist py-16 text-sorriso-ink sm:py-20"
   >
     <div class="relative z-20 mx-auto max-w-6xl px-4 sm:px-6">
       <div class="mx-auto max-w-3xl text-center">

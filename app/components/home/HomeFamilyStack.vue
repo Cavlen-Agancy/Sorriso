@@ -32,7 +32,7 @@ const cardMeta = [
   <section
     id="care"
     data-theme-band="light"
-    class="home-motif-tooth-light relative bg-sorriso-ivory pb-24 pt-20 text-sorriso-ink sm:pb-32 sm:pt-28"
+    class="home-motif-tooth-light relative bg-sorriso-ivory pb-20 pt-16 text-sorriso-ink sm:pb-24 sm:pt-20"
   >
     <div class="relative z-20 mx-auto max-w-6xl px-4 sm:px-6">
       <div class="max-w-3xl">

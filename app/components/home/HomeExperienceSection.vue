@@ -11,7 +11,7 @@ defineExpose({ countEl })
   <section
     id="experience"
     data-theme-band="dark"
-    class="relative overflow-hidden bg-sorriso-navy pb-24 pt-20 text-sorriso-ivory sm:pb-32 sm:pt-28"
+    class="relative overflow-hidden bg-sorriso-navy pb-20 pt-16 text-sorriso-ivory sm:pb-24 sm:pt-20"
   >
     <!-- Soft curved U-wave divider from Ivory into Navy -->
     <div class="pointer-events-none absolute inset-x-0 top-0 -translate-y-px overflow-hidden leading-none" aria-hidden="true">

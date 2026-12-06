@@ -8,7 +8,7 @@ defineExpose({ ratingEl })
   <section
     id="rating"
     data-theme-band="light"
-    class="relative overflow-hidden bg-sorriso-ivory py-20 text-sorriso-ink sm:py-28"
+    class="relative overflow-hidden bg-sorriso-ivory py-16 text-sorriso-ink sm:py-20"
   >
     <div class="relative z-20 mx-auto max-w-6xl px-4 sm:px-6">
       <div class="relative overflow-hidden rounded-[36px] border border-sorriso-navy/10 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(11,31,43,0.14)] sm:p-14">
