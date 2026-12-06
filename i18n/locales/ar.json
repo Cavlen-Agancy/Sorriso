@@ -645,7 +645,10 @@
     "manageLink": "إدارة هذا الحجز أو إلغاؤه",
     "consentAgree": "أوافق على",
     "consentAnd": "و",
-    "consentRequired": "من فضلك وافق على الشروط والأحكام وسياسة الخصوصية."
+    "consentRequired": "من فضلك وافق على الشروط والأحكام وسياسة الخصوصية.",
+    "morning": "صباحًا",
+    "afternoon": "بعد الظهر",
+    "selectSlot": "اختر موعدًا"
   },
   "reminders": {
     "title": "التذكيرات المستحقة",

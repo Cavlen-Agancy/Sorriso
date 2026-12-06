@@ -239,8 +239,8 @@ const groupedSlots = computed(() => {
     else evening.push(s)
   }
   return [
-    { key: 'morning', label: 'Morning', icon: Sunrise, items: morning },
-    { key: 'afternoon', label: 'Afternoon', icon: Sun, items: afternoon },
+    { key: 'morning', label: t('booking.morning'), icon: Sunrise, items: morning },
+    { key: 'afternoon', label: t('booking.afternoon'), icon: Sun, items: afternoon },
     { key: 'evening', label: 'Evening', icon: Sunset, items: evening },
   ].filter(g => g.items.length > 0)
 })
@@ -733,7 +733,7 @@ async function createBooking() {
                 <div class="flex items-center justify-between gap-3">
                   <dt class="text-ink-muted dark:text-blue-100/75">{{ t('bkg.time') }}</dt>
                   <dd class="font-semibold tabular-nums" :class="selectedStart ? 'text-brand-blue dark:text-accent' : 'text-ink-muted dark:text-blue-100/60'">
-                    {{ selectedStart ? slotLabel(selectedStart) : 'Select a slot' }}
+                    {{ selectedStart ? slotLabel(selectedStart) : t('booking.selectSlot') }}
                   </dd>
                 </div>
               </dl>

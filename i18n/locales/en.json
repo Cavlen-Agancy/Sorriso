@@ -503,7 +503,10 @@
     "manageLink": "Manage or cancel this booking",
     "consentAgree": "I accept the",
     "consentAnd": "and the",
-    "consentRequired": "Please accept the Terms & Conditions and the Privacy Policy."
+    "consentRequired": "Please accept the Terms & Conditions and the Privacy Policy.",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "selectSlot": "Select a slot"
   },
   "reminders": {
     "title": "Due Reminders",
