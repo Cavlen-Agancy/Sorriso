@@ -67,6 +67,21 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
         <span>{{ t('ui.backToSite') }}</span>
       </NuxtLink>
 
+      <button
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink transition-colors hover:bg-sand/60 dark:border-white/10 dark:text-white dark:hover:bg-white/10"
+        :aria-label="t('common.toggleTheme')"
+        :aria-pressed="isDark"
+        @click="toggleTheme"
+      >
+        <ClientOnly>
+          <Moon v-if="!isDark" class="h-3.5 w-3.5" aria-hidden="true" />
+          <Sun v-else class="h-3.5 w-3.5 text-white" aria-hidden="true" />
+          <template #fallback>
+            <Moon class="h-3.5 w-3.5" aria-hidden="true" />
+          </template>
+        </ClientOnly>
+      </button>
     </div>
 
     <!-- Login Card -->
