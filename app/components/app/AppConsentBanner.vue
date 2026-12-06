@@ -184,7 +184,7 @@ onUnmounted(() => {
               <X class="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <p id="consent-banner-desc" class="max-h-9 overflow-hidden text-xs leading-relaxed text-ink-muted dark:text-blue-100/80 sm:max-h-none sm:text-sm">
+          <p id="consent-banner-desc" class="hidden text-xs leading-relaxed text-ink-muted dark:text-blue-100/80 sm:block sm:text-sm">
             {{ t('consent.description') }}
           </p>
         </div>
