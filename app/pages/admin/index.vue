@@ -241,7 +241,7 @@ const quickActions = computed(() => [
               <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary dark:bg-neutral-800 dark:text-primary dark:group-hover:bg-primary dark:group-hover:text-on-primary">
                 <component :is="action.icon" class="h-5 w-5" aria-hidden="true" />
               </div>
-              <ArrowUpRight class="h-4 w-4 text-neutral-400 opacity-60 transition group-hover:opacity-100 group-hover:text-primary dark:group-hover:text-primary rtl:rotate-270" aria-hidden="true" />
+
             </div>
 
             <h3 class="font-heading text-sm font-bold text-neutral-900 transition-colors group-hover:text-primary dark:text-neutral-100 dark:group-hover:text-primary">
