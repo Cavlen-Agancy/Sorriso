@@ -31,6 +31,14 @@ async function toggleLocale() {
 
 const userInitials = computed(() => {
   const name = data.value?.user.name || 'Admin'
+
+  const roleLabel = computed(() => {
+    const u = data.value?.user
+    if (!u) return ''
+    return u.isSuper ? t('adm.superAdmin') : (u.role === 'STAFF' ? t('adm.roleStaff') : t('adm.roleAdmin'))
+  })
+  // Do not print the role twice when the account name already is the role.
+  const showRole = computed(() => !!roleLabel.value && roleLabel.value.trim() !== (data.value?.user.name || '').trim())
   return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
 })
 </script>
@@ -96,8 +104,8 @@ const userInitials = computed(() => {
         </div>
         <div class="text-xs leading-tight">
           <p class="font-semibold text-ink dark:text-white">{{ data.user.name }}</p>
-          <p class="text-[10px] text-muted dark:text-neutral-400">
-            {{ data.user.isSuper ? t('adm.superAdmin') : (data.user.role === 'STAFF' ? t('adm.roleStaff') : t('adm.roleAdmin')) }}
+          <p v-if="showRole" class="text-[10px] text-muted dark:text-neutral-400">
+            {{ roleLabel }}
           </p>
         </div>
       </div>
