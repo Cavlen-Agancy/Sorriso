@@ -134,12 +134,12 @@ const quickActions = computed(() => [
     </AdminPageHeader>
 
     <!-- KPI Metric Cards Grid -->
-    <section :aria-label="t('admin.metricsOverview')" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <section :aria-label="t('admin.metricsOverview')" class="flex flex-wrap gap-4">
       <NuxtLink
         v-for="card in cards"
         :key="card.label"
         :to="localePath(card.to)"
-        class="group relative flex flex-col justify-between rounded-lg border bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:bg-neutral-900"
+        class="group relative flex min-w-[220px] flex-1 flex-col justify-between rounded-lg border bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:bg-neutral-900"
         :class="{ 'border-amber-300 dark:border-amber-700/60': card.highlight && card.label.includes('Pending') }"
         :style="{ borderColor: card.highlight ? undefined : 'var(--color-border)' }"
       >
