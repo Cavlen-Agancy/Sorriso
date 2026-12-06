@@ -104,6 +104,19 @@ function onWindowScroll() {
   if (window.scrollY > 24 && !hasScrolled.value) {
     hasScrolled.value = true
   }
+  probeHeaderBand()
+}
+
+// Adaptive header polarity: ask what is actually under the bar instead of
+// trusting scroll triggers, which drift out of sync with the real section.
+function probeHeaderBand() {
+  if (typeof document === 'undefined') return
+  const y = 62
+  const x = Math.round(window.innerWidth / 2)
+  const stack = document.elementsFromPoint(x, y)
+  const under = stack.find(el => !el.closest('header'))
+  const band = under?.closest('[data-theme-band]') as HTMLElement | null
+  isOverLight.value = band?.dataset.themeBand === 'light'
 }
 
 let isUnmounted = false
@@ -113,7 +126,9 @@ onMounted(async () => {
   if (!import.meta.client || !pageRoot.value) return
 
   onWindowScroll()
+  probeHeaderBand()
   window.addEventListener('scroll', onWindowScroll, { passive: true })
+  window.addEventListener('resize', probeHeaderBand, { passive: true })
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -145,20 +160,6 @@ onMounted(async () => {
   }
 
   const ctx = gsap.context(() => {
-    // 1. Adaptive header polarity across dark/light bands
-    const lightBands = gsap.utils.toArray<HTMLElement>('[data-theme-band="light"]')
-    lightBands.forEach((band) => {
-      ScrollTrigger.create({
-        trigger: band,
-        start: 'top 76px',
-        end: 'bottom 76px',
-        onEnter: () => { isOverLight.value = true },
-        onEnterBack: () => { isOverLight.value = true },
-        onLeave: () => { isOverLight.value = false },
-        onLeaveBack: () => { isOverLight.value = false },
-      })
-    })
-
     if (prefersReduced) return
 
     // 2. Hero headline word-by-word masked reveal (80ms stagger, connected Arabic words)
@@ -363,6 +364,7 @@ onBeforeUnmount(() => {
   isOverLight.value = false
   if (import.meta.client) {
     window.removeEventListener('scroll', onWindowScroll)
+    window.removeEventListener('resize', probeHeaderBand)
     window.removeEventListener('keydown', handleDialogKeydown)
   }
   cleanupMotion?.()
