@@ -444,13 +444,13 @@ onBeforeUnmount(() => {
             >
               <span
                 v-if="lineIdx === 3"
-                class="relative inline-flex items-baseline gap-2 text-sorriso-yellow"
+                class="relative inline-flex items-baseline gap-3 text-sorriso-yellow"
               >
                 <span class="word-mask">
                   <span class="word-inner js-hero-word">{{ $t(lineKey) }}</span>
                 </span>
                 <!-- 2 small 4-point sparkles attached to the yellow word like in the logo -->
-                <span class="pointer-events-none inline-flex -translate-y-3 items-start gap-0.5 text-sorriso-yellow" aria-hidden="true">
+                <span class="pointer-events-none inline-flex -translate-y-3.5 -translate-x-1.5 items-start gap-0.5 text-sorriso-yellow" aria-hidden="true">
                   <svg class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" />
                   </svg>
