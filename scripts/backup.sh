@@ -1,76 +1,64 @@
-#!/bin/sh
-# AUDIT P3-10: encrypted PostgreSQL backup with integrity check and retention.
+#!/usr/bin/env bash
+# On-server backup: Postgres dump + the app's volume directories.
+# Called by .github/workflows/backup.yml on the GitHub runner. This script only
+# writes local files and keeps KEEP_DAYS of them: the encryption passphrase and
+# the B2 credentials never reach this server.
 #
-# Required environment:
-#   DATABASE_URL or (PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE)
-#   BACKUP_ENCRYPTION_PASSPHRASE   long, randomly generated secret
-# Optional:
-#   BACKUP_DIR                     default ./backups
-#   BACKUP_RETENTION_DAYS          default 14
-#   BACKUP_OFFSITE_CMD             e.g. 'rclone copy "$1" remote:amir-backups'
-#   BACKUP_PG_BIN                  directory containing pg_dump/pg_restore
-#
-# The script exits non-zero on any failure so cron/systemd can alert.
-set -eu
+# To reuse this for another project change only the CONFIG block below.
+set -euo pipefail
 
-umask 077
+# ---- CONFIG -----------------------------------------------------------------
+APP_DIR="${APP_DIR:-/opt/apps/projects/sorriso}"
+DB_CONTAINER="${DB_CONTAINER:-sorriso_postgres}"
+DB_USER="${DB_USER:-sorriso}"
+DB_NAME="${DB_NAME:-sorriso_db}"
+BACKUP_VOLUMES="${BACKUP_VOLUMES:-sorriso_uploads:uploads sorriso_storage:storage}"
+# -----------------------------------------------------------------------------
 
-DB_URL="${DATABASE_URL:-}"
-if [ -z "$DB_URL" ]; then
-  : "${PGDATABASE:?DATABASE_URL or PGDATABASE is required}"
-fi
+BACKUP_DIR="${BACKUP_DIR:-$APP_DIR/backups}"
+KEEP_DAYS="${KEEP_DAYS:-14}"
+MAX_VOLUME_KB="${MAX_VOLUME_KB:-2097152}"   # 2 GB per volume; bigger is skipped, never surprises the disk
+HELPER_IMAGE="${HELPER_IMAGE:-postgres:16-alpine}"
 
-: "${BACKUP_ENCRYPTION_PASSPHRASE:?BACKUP_ENCRYPTION_PASSPHRASE is required}"
-BACKUP_DIR="${BACKUP_DIR:-./backups}"
-RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-14}"
-PG_BIN="${BACKUP_PG_BIN:-}"
-if [ -n "$PG_BIN" ]; then
-  PG_DUMP="$PG_BIN/pg_dump"
-  PG_RESTORE="$PG_BIN/pg_restore"
-else
-  PG_DUMP="pg_dump"
-  PG_RESTORE="pg_restore"
-fi
-
-STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-DUMP="$BACKUP_DIR/amir-$STAMP.dump"
-CHECKSUM="$DUMP.sha256"
+cd "$APP_DIR"
 mkdir -p "$BACKUP_DIR"
-chmod 700 "$BACKUP_DIR"
 
-TMP="$(mktemp "$BACKUP_DIR/.dump-XXXXXX")"
-cleanup() { rm -f "$TMP" "$TMP.enc"; }
-trap cleanup EXIT INT TERM
+set -a
+# shellcheck disable=SC1091
+. ./.env
+set +a
+: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}"
 
-echo "[backup] dumping database ..."
-if [ -n "$DB_URL" ]; then
-  "$PG_DUMP" --format=custom --no-owner --no-privileges --file="$TMP" "$DB_URL"
-else
-  "$PG_DUMP" --format=custom --no-owner --no-privileges --file="$TMP"
-fi
+STAMP="$(date -u +%Y%m%d-%H%M%S)"
 
-echo "[backup] verifying archive ..."
-"$PG_RESTORE" --list "$TMP" >/dev/null
+# Database dump.
+DB_FILE="$BACKUP_DIR/db-$STAMP.sql.gz"
+docker exec -e PGPASSWORD="$POSTGRES_PASSWORD" "$DB_CONTAINER" \
+  pg_dump -U "$DB_USER" -d "$DB_NAME" --no-owner --no-privileges | gzip > "$DB_FILE"
+gzip -t "$DB_FILE"
+echo "BACKUP_FILE=db-$STAMP.sql.gz"
 
-echo "[backup] encrypting ..."
-# AES-256 with PBKDF2; the passphrase must come from a secret store, never Git.
-openssl enc -aes-256-cbc -pbkdf2 -salt -in "$TMP" -out "$DUMP.enc" -pass env:BACKUP_ENCRYPTION_PASSPHRASE
-rm -f "$TMP"
-trap - EXIT INT TERM
-mv "$DUMP.enc" "$DUMP"
-( cd "$BACKUP_DIR" && sha256sum "$(basename "$DUMP")" > "$(basename "$CHECKSUM")" )
-chmod 600 "$DUMP" "$CHECKSUM"
+# Volume directories.
+for pair in $BACKUP_VOLUMES; do
+  vol="${pair%%:*}"
+  label="${pair##*:}"
+  need_kb="$(docker run --rm --entrypoint du -v "$vol":/d:ro "$HELPER_IMAGE" -sk /d 2>/dev/null | cut -f1 || true)"
+  avail_kb="$(df -Pk "$BACKUP_DIR" | awk 'NR==2{print $4}')"
+  if [ -n "$need_kb" ] && [ "$need_kb" -gt "$MAX_VOLUME_KB" ]; then
+    echo "WARNING: $label volume is ${need_kb}KB, over the ${MAX_VOLUME_KB}KB cap, skipped. Tell the owner." >&2
+    continue
+  fi
+  if [ -n "$need_kb" ] && [ -n "$avail_kb" ] && [ "$((need_kb * 3))" -gt "$avail_kb" ]; then
+    echo "WARNING: not enough free disk for $label (need ~${need_kb}KB x3, have ${avail_kb}KB), skipped." >&2
+    continue
+  fi
+  out="$BACKUP_DIR/$label-$STAMP.tar.gz"
+  docker run --rm --entrypoint tar -v "$vol":/d:ro "$HELPER_IMAGE" -czf - -C /d . > "$out"
+  tar tzf "$out" > /dev/null
+  echo "BACKUP_FILE=$label-$STAMP.tar.gz"
+done
 
-echo "[backup] wrote $DUMP ($(wc -c < "$DUMP") bytes)"
+# Retention: drop local copies older than KEEP_DAYS.
+find "$BACKUP_DIR" -type f \( -name 'db-*.sql.gz' -o -name '*.tar.gz' \) -mtime +"$KEEP_DAYS" -delete
 
-if [ -n "${BACKUP_OFFSITE_CMD:-}" ]; then
-  echo "[backup] copying off-host ..."
-  # shellcheck disable=SC2086
-  sh -c "$BACKUP_OFFSITE_CMD" _ "$DUMP" "$CHECKSUM"
-fi
-
-echo "[backup] pruning local copies older than ${RETENTION_DAYS} days ..."
-find "$BACKUP_DIR" -maxdepth 1 -type f \( -name 'amir-*.dump' -o -name 'amir-*.dump.sha256' \) \
-  -mtime "+$RETENTION_DAYS" -print -delete
-
-echo "[backup] done"
+echo "Backup complete: $STAMP"
