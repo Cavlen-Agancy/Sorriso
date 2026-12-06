@@ -167,14 +167,24 @@ onUnmounted(() => {
       aria-modal="false"
       aria-labelledby="consent-banner-title"
       aria-describedby="consent-banner-desc"
-      class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 p-4 text-ink shadow-lg backdrop-blur-md transition dark:border-white/10 dark:bg-bg/95 dark:text-white sm:p-6"
+      class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ink shadow-lg backdrop-blur-md transition dark:border-white/10 dark:bg-bg/95 dark:text-white sm:p-6"
     >
-      <div class="mx-auto flex max-w-7xl flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-3xl space-y-1.5">
-          <h2 id="consent-banner-title" class="font-display text-lg font-medium tracking-tight text-ink dark:text-white sm:text-xl">
-            {{ t('consent.title') }}
-          </h2>
-          <p id="consent-banner-desc" class="text-xs leading-relaxed text-ink-muted dark:text-blue-100/80 sm:text-sm">
+          <div class="flex items-start justify-between gap-3">
+            <h2 id="consent-banner-title" class="font-display text-lg font-medium tracking-tight text-ink dark:text-white sm:text-xl">
+              {{ t('consent.title') }}
+            </h2>
+            <button
+              type="button"
+              class="-me-1 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-muted transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:text-white"
+              :aria-label="t('common.close')"
+              @click="handleRejectAll"
+            >
+              <X class="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+          <p id="consent-banner-desc" class="max-h-9 overflow-hidden text-xs leading-relaxed text-ink-muted dark:text-blue-100/80 sm:max-h-none sm:text-sm">
             {{ t('consent.description') }}
           </p>
         </div>
