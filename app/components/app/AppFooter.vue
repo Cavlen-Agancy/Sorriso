@@ -135,10 +135,9 @@ const displayedServices = computed(() => (footerServices.value || []).slice(0, 5
               <div>
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-blue-100/60">{{ t('footer.address') }}</span>
                 <address class="not-italic text-xs leading-relaxed text-blue-100/90">
-                  {{ (locale === 'ar'
-                    ? (general?.contactAddressAr || general?.contactAddressEn)
-                    : (general?.contactAddressEn || general?.contactAddressAr))
-                    || 'The Gate Plaza Mall, Sheikh Zayed City, Giza Governorate' }}
+                  {{ locale === 'ar'
+                    ? (general?.contactAddressAr || t('brand.address'))
+                    : (general?.contactAddressEn || general?.contactAddressAr || 'The Gate Plaza Mall, Sheikh Zayed City, Giza Governorate') }}
                 </address>
               </div>
             </li>
