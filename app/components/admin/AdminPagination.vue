@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{ (e: 'change', page: number): void }>()
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 
 const summary = computed(() => {
   if (locale.value === 'ar') {
@@ -46,7 +46,7 @@ function goto(p: number) {
       >
         <ChevronRight v-if="locale === 'ar'" class="h-3.5 w-3.5" aria-hidden="true" />
         <ChevronLeft v-else class="h-3.5 w-3.5" aria-hidden="true" />
-        <span>{{ 'Previous' }}</span>
+        <span>{{ t('ui.previous') }}</span>
       </button>
       <button
         type="button"
@@ -54,7 +54,7 @@ function goto(p: number) {
         :disabled="page >= pages"
         @click="goto(page + 1)"
       >
-        <span>{{ 'Next' }}</span>
+        <span>{{ t('ui.next') }}</span>
         <ChevronLeft v-if="locale === 'ar'" class="h-3.5 w-3.5" aria-hidden="true" />
         <ChevronRight v-else class="h-3.5 w-3.5" aria-hidden="true" />
       </button>

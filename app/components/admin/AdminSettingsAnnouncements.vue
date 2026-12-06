@@ -14,7 +14,7 @@ import {
   X 
 } from 'lucide-vue-next'
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 const toast = useAdminToast()
 const { confirm: confirmDialog } = useAdminConfirm()
 
@@ -203,10 +203,10 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         <div>
           <h2 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
             <Megaphone class="h-4 w-4 text-primary dark:text-primary" aria-hidden="true" />
-            <span>{{ 'Top Announcement Bar' }}</span>
+            <span>{{ t('ui.topAnnouncementBar') }}</span>
           </h2>
           <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-            {{ 'Top-of-page promotional bar for deals, service notices, or shipping announcements.' }}
+            {{ t('ui.annBarDesc') }}
           </p>
         </div>
 
@@ -225,7 +225,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         <label class="flex cursor-pointer items-center justify-between rounded-lg border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-700 dark:bg-bg">
           <div>
             <span class="block text-xs font-bold text-neutral-900 dark:text-white">
-              {{ 'Enable Announcement Bar' }}
+              {{ t('ui.enableAnnBar') }}
             </span>
             <span class="text-[11px] text-neutral-500 dark:text-neutral-400">
               {{ isBarActive ? ('Bar is currently visible') : ('Bar is hidden') }}
@@ -241,7 +241,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         <!-- Background Color Picker -->
         <div class="rounded-lg border border-neutral-200 bg-neutral-50 p-3.5 dark:border-neutral-700 dark:bg-bg">
           <span class="mb-1.5 block text-xs font-bold text-neutral-900 dark:text-white">
-            {{ 'Bar Background Color' }}
+            {{ t('ui.barBgColor') }}
           </span>
           <div class="flex items-center gap-2">
             <label class="relative h-11 w-9 shrink-0 cursor-pointer overflow-hidden rounded-md border border-neutral-300 shadow-xs" :style="{ backgroundColor: barBgColor }">
@@ -258,13 +258,13 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
       <div class="flex items-center justify-between border-b pb-3 mb-4 dark:border-neutral-800">
         <div>
           <h3 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-            <span>{{ 'Announcement Items Carousel' }}</span>
+            <span>{{ t('ui.annCarousel') }}</span>
             <span class="font-mono text-xs font-semibold text-neutral-400">
               ({{ data?.items?.length || 0 }} / 10)
             </span>
           </h3>
           <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-            {{ 'Auto-scrolls every 5 seconds with slide animation.' }}
+            {{ t('ui.annCarouselDesc') }}
           </p>
         </div>
 
@@ -275,7 +275,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           @click="openCreateModal"
         >
           <Plus class="h-4 w-4" aria-hidden="true" />
-          <span>{{ 'Add Item' }}</span>
+          <span>{{ t('ui.addItem') }}</span>
         </button>
       </div>
 
@@ -362,7 +362,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
       </div>
 
       <div v-else class="rounded-lg border border-dashed p-8 text-center text-xs text-neutral-400 dark:border-neutral-700">
-        {{ 'No announcements configured yet.' }}
+        {{ t('ui.noAnnouncements') }}
       </div>
     </div>
 
@@ -395,7 +395,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <!-- Text AR -->
           <label class="block">
             <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              {{ 'Announcement Text (Arabic) *' }}
+              {{ t('ui.annTextAr') }}
             </span>
             <input
               v-model="itemForm.textAr"
@@ -410,7 +410,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <!-- Text EN -->
           <label class="block">
             <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              {{ 'Announcement Text (English)' }}
+              {{ t('ui.annTextEn') }}
             </span>
             <input
               v-model="itemForm.textEn"
@@ -425,25 +425,25 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
             <!-- Type -->
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                {{ 'Announcement Type' }}
+                {{ t('ui.annType') }}
               </span>
               <select v-model="itemForm.type" :class="inputCls">
-                <option value="general">{{ 'General / Info' }}</option>
-                <option value="product">{{ 'Product Offer' }}</option>
-                <option value="service">{{ 'Service Announcement' }}</option>
+                <option value="general">{{ t('ui.annGeneral') }}</option>
+                <option value="product">{{ t('ui.annProduct') }}</option>
+                <option value="service">{{ t('ui.annService') }}</option>
               </select>
             </label>
 
             <!-- Link Type -->
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                {{ 'Link Target' }}
+                {{ t('ui.linkTarget') }}
               </span>
               <select v-model="itemForm.linkType" :class="inputCls">
-                <option value="none">{{ 'No link' }}</option>
-                <option value="product">{{ 'Specific Product' }}</option>
-                <option value="service">{{ 'Specific Service' }}</option>
-                <option value="url">{{ 'Custom URL' }}</option>
+                <option value="none">{{ t('ui.noLink') }}</option>
+                <option value="product">{{ t('ui.specificProduct') }}</option>
+                <option value="service">{{ t('ui.specificService') }}</option>
+                <option value="url">{{ t('ui.customUrl') }}</option>
               </select>
             </label>
           </div>
@@ -452,10 +452,10 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <div v-if="itemForm.linkType === 'product'" class="rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-700 dark:bg-bg">
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                {{ 'Select Product' }}
+                {{ t('ui.selectProduct') }}
               </span>
               <select v-model="itemForm.linkValue" required :class="inputCls">
-                <option value="">{{ 'Select product…' }}</option>
+                <option value="">{{ t('ui.selectProductPh') }}</option>
                 <option v-for="p in data?.products || []" :key="p.id" :value="p.slug">
                   {{ p.nameAr }} ({{ p.nameEn }})
                 </option>
@@ -466,10 +466,10 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <div v-else-if="itemForm.linkType === 'service'" class="rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-700 dark:bg-bg">
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                {{ 'Select Service' }}
+                {{ t('ui.selectService') }}
               </span>
               <select v-model="itemForm.linkValue" required :class="inputCls">
-                <option value="">{{ 'Select service…' }}</option>
+                <option value="">{{ t('ui.selectServicePh') }}</option>
                 <option v-for="s in data?.services || []" :key="s.id" :value="s.id">
                   {{ s.name }}
                 </option>
@@ -480,7 +480,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <div v-else-if="itemForm.linkType === 'url'" class="rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-700 dark:bg-bg">
             <label class="block">
               <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-                {{ 'Target URL' }}
+                {{ t('ui.targetUrl') }}
               </span>
               <input
                 v-model="itemForm.linkValue"
@@ -503,7 +503,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
               class="h-11 rounded-lg border border-neutral-200 px-4 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300"
               @click="modalOpen = false"
             >
-              {{ 'Cancel' }}
+              {{ t('ui.cancel') }}
             </button>
             <button
               type="submit"

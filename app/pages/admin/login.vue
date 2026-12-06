@@ -64,7 +64,7 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
         class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-primary dark:hover:text-white"
       >
         <ArrowLeft class="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
-        <span>Back to Studio</span>
+        <span>{{ t('ui.backToSite') }}</span>
       </NuxtLink>
 
       <div class="flex items-center gap-2">
@@ -92,7 +92,7 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
         <img src="/brand/logo-black-transparent-small.png" alt="Sorriso" width="140" height="46" class="h-11 w-auto object-contain dark:hidden" />
         <img src="/brand/logo-white-transparent-small.png" alt="Sorriso" width="140" height="46" class="h-11 w-auto object-contain hidden dark:block" />
         <h1 class="text-xs font-semibold text-muted uppercase tracking-wider">
-          {{ 'Administration' }}
+          {{ t('ui.administration') }}
         </h1>
       </div>
 
@@ -113,7 +113,7 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
           <!-- Email Field -->
           <label class="block">
             <span class="mb-1.5 block text-xs font-semibold text-ink dark:text-white">
-              {{ 'Email Address' }}
+              {{ t('ui.emailAddress') }}
             </span>
             <div class="relative">
               <Mail class="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
@@ -133,7 +133,7 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
           <!-- Password Field -->
           <label class="block">
             <span class="mb-1.5 block text-xs font-semibold text-ink dark:text-white">
-              {{ 'Password' }}
+              {{ t('ui.password') }}
             </span>
             <div class="relative">
               <Lock class="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />

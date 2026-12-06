@@ -148,7 +148,7 @@ const missingAddressAr = computed(() => !!form.contactAddressEn.trim() && !form.
         </label>
       </div>
       <p class="mt-3 text-[11px] text-neutral-400">
-        {{ 'Empty fields hide their icons publicly. The WhatsApp chat number is managed via the WhatsApp field above.' }}
+        {{ t('ui.contactIconsNote') }}
       </p>
     </div>
 

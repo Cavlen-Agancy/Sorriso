@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { KeyRound, Megaphone, Power } from 'lucide-vue-next'
 
-const { locale } = useI18n()
+const { t, locale } = useI18n()
 const canManageSettings = useAdminCan('settings.meta')
 
 const {
@@ -56,13 +56,13 @@ const configured = computed(() => !!form.pixelId.trim() && hasToken.value)
                 : ('Not configured') }}
             </p>
             <p class="text-[11px] text-neutral-400">
-              {{ 'Requires a saved Pixel ID + access token.' }}
+              {{ t('ui.metaRequires') }}
             </p>
           </div>
         </div>
         <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300">
           <input v-model="form.enabled" type="checkbox" class="h-4 w-4 rounded accent-primary" />
-          <span class="inline-flex items-center gap-1"><Power class="h-3.5 w-3.5" aria-hidden="true" />{{ 'Enable tracking' }}</span>
+          <span class="inline-flex items-center gap-1"><Power class="h-3.5 w-3.5" aria-hidden="true" />{{ t('ui.enableTracking') }}</span>
         </label>
       </div>
     </div>
@@ -72,20 +72,20 @@ const configured = computed(() => !!form.pixelId.trim() && hasToken.value)
       <div class="mb-3 flex items-center gap-2">
         <KeyRound class="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-          {{ 'Meta Pixel & Conversions API' }}
+          {{ t('ui.metaTitle') }}
         </h2>
       </div>
       <p class="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Create the Pixel in Events Manager and paste its ID. Generate the token under Conversions API — it is encrypted on save and never shown again.' }}
+        {{ t('ui.metaDesc') }}
       </p>
 
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="block">
-          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Meta Pixel ID *</span>
+          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ui.metaPixelId') }}</span>
           <input v-model="form.pixelId" type="text" inputmode="numeric" placeholder="123456789012345" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" dir="ltr" />
         </label>
         <label class="block">
-          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Access Token (CAPI)' }}</span>
+          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ui.accessToken') }}</span>
           <input v-model="form.accessToken" type="password" placeholder="••••••••••••••••" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" autocomplete="off" dir="ltr" />
           <span class="mt-1 block text-[11px] text-neutral-400">
             {{ hasToken
@@ -96,10 +96,10 @@ const configured = computed(() => !!form.pixelId.trim() && hasToken.value)
       </div>
 
       <label class="mt-4 block max-w-md">
-        <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Test Event Code (optional)' }}</span>
+        <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ui.testEventCode') }}</span>
         <input v-model="form.testEventCode" type="text" placeholder="TEST12345" :class="settingsInputCls" :style="{ borderColor: 'var(--color-border)' }" dir="ltr" />
         <span class="mt-1 block text-[11px] text-neutral-400">
-          {{ 'From the Test Events tab — setup/debugging only.' }}
+          {{ t('ui.testEventNote') }}
         </span>
       </label>
     </div>
@@ -109,23 +109,23 @@ const configured = computed(() => !!form.pixelId.trim() && hasToken.value)
       <div class="mb-2 flex items-center gap-2">
         <Megaphone class="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-          {{ 'Domain Verification' }}
+          {{ t('ui.domainVerification') }}
         </h2>
       </div>
       <div v-if="siteUrl" class="space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
         <p>
-          {{ 'Verified domain:' }}
+          {{ t('ui.verifiedDomain') }}
           <span class="font-mono font-bold" dir="ltr">{{ siteUrl }}</span>
         </p>
         <p class="leading-relaxed">
-          {{ 'Complete verification in Business Settings → Domains via DNS TXT record (recommended), HTML file upload, or meta tag — note the verification meta tag is tied to your Business Manager, not the Pixel.' }}
+          {{ t('ui.domainVerifyDesc') }}
         </p>
         <p class="leading-relaxed text-neutral-500 dark:text-neutral-400">
-          {{ 'No Business Manager ID or App ID/Secret needed here — those are only for programmatic campaign management (Marketing API), not conversion tracking.' }}
+          {{ t('ui.noBmIdNote') }}
         </p>
       </div>
       <p v-else class="text-xs text-amber-600 dark:text-amber-400">
-        {{ 'Domain not configured — set NUXT_PUBLIC_SITE_URL in .env (e.g. https://example.com), then restart the server.' }}
+        {{ t('ui.domainNotConfigured') }}
       </p>
     </div>
 

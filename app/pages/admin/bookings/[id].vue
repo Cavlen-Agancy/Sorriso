@@ -194,7 +194,7 @@ useHead(() => ({ title: `${t('adminBookings.detailTitle')} | ${t('brand.name')}`
               @click="openCancel"
             >
               <X class="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{{ 'Cancel booking' }}</span>
+              <span>{{ t('ui.cancelBooking') }}</span>
             </button>
           </div>
         </template>
@@ -347,7 +347,7 @@ useHead(() => ({ title: `${t('adminBookings.detailTitle')} | ${t('brand.name')}`
             class="inline-flex h-11 items-center gap-1 rounded bg-primary px-4 text-xs font-bold text-on-primary hover:bg-primary/90 disabled:opacity-50"
             @click="submitAssign"
           >
-            <span>Save</span>
+            <span>{{ t('ui.save') }}</span>
           </button>
         </div>
       </div>
@@ -363,7 +363,7 @@ useHead(() => ({ title: `${t('adminBookings.detailTitle')} | ${t('brand.name')}`
     >
       <div class="w-full max-w-md rounded-lg border bg-white p-6 shadow-xl dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
         <div class="mb-4 flex items-center justify-between border-b pb-3" :style="{ borderColor: 'var(--color-border)' }">
-          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">{{ 'Cancel booking' }}</h3>
+          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">{{ t('ui.cancelBooking') }}</h3>
           <button type="button" class="text-neutral-400 hover:text-neutral-600" @click="cancelOpen = false" :aria-label="t('common.close')">
             <X class="h-4 w-4" aria-hidden="true" />
           </button>

@@ -186,7 +186,7 @@ async function save() {
   <div>
     <div class="mb-4 flex flex-wrap items-center justify-end gap-2">
       <span v-if="dirty" class="me-auto text-xs font-medium text-amber-700 dark:text-amber-300">
-        {{ 'Unsaved changes' }}
+        {{ t('ui.unsavedChanges') }}
       </span>
       <button
         type="button"
@@ -208,10 +208,10 @@ async function save() {
       <div class="flex items-start gap-2">
         <AlertTriangle class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         <div class="min-w-0 flex-1">
-          <p class="font-bold">{{ 'Schedule could not be loaded' }}</p>
+          <p class="font-bold">{{ t('ui.scheduleLoadFailed') }}</p>
           <p class="mt-1 text-xs">{{ loadError }}</p>
           <p class="mt-1 text-xs font-medium">
-            {{ 'Saving is disabled so defaults cannot overwrite real hours.' }}
+            {{ t('ui.scheduleSaveDisabled') }}
           </p>
           <button
             type="button"
@@ -219,14 +219,14 @@ async function save() {
             @click="load"
           >
             <RefreshCw class="h-3.5 w-3.5" aria-hidden="true" />
-            {{ 'Retry' }}
+            {{ t('ui.retry') }}
           </button>
         </div>
       </div>
     </div>
 
     <div v-else-if="loading" role="status" class="rounded-md border border-border bg-surface p-6 text-sm text-muted">
-      {{ 'Loading schedule…' }}
+      {{ t('ui.loadingSchedule') }}
     </div>
 
     <template v-else>
@@ -243,7 +243,7 @@ async function save() {
         v-if="showDiff && changes.length"
         class="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
       >
-        <p class="font-bold">{{ 'Confirm changes' }}</p>
+        <p class="font-bold">{{ t('ui.confirmChanges') }}</p>
         <ul class="mt-2 space-y-1">
           <li v-for="change in changes" :key="change.weekday">
             <span class="font-semibold">{{ change.day }}:</span>
@@ -255,7 +255,7 @@ async function save() {
             {{ saving ? 'Saving…' : 'Save now' }}
           </button>
           <button type="button" class="rounded-md border border-current px-3 py-1.5 font-semibold" :disabled="saving" @click="showDiff = false">
-            {{ 'Cancel' }}
+            {{ t('ui.cancel') }}
           </button>
         </div>
       </div>

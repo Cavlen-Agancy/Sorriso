@@ -253,7 +253,7 @@ const quickActions = computed(() => [
           </div>
 
           <div class="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3 text-xs font-semibold text-primary dark:border-neutral-800/80 dark:text-primary">
-            <span>{{ 'Open action' }}</span>
+            <span>{{ t('ui.openAction') }}</span>
             <ArrowRight class="h-3.5 w-3.5 rtl:rotate-180 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden="true" />
           </div>
         </NuxtLink>

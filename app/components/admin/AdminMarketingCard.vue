@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 import { computed, reactive, ref, watch } from 'vue'
 import { ExternalLink, Loader2, RefreshCw, Save, ShieldCheck, TestTube2 } from 'lucide-vue-next'
 import {
@@ -174,19 +175,19 @@ function reset() {
       </div>
       <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-text">
         <input v-model="form.enabled" type="checkbox" class="h-4 w-4 rounded accent-primary" />
-        {{ 'Enabled' }}
+        {{ t('ui.enabled') }}
       </label>
     </header>
 
     <p v-if="missingLabels.length" class="mt-2 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[10px] font-medium text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
-      {{ 'Missing required fields:' }} {{ missingLabels.join(', ') }}
+      {{ t('ui.missingFields') }} {{ missingLabels.join(', ') }}
     </p>
 
     <div class="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-muted">
-      <span v-if="integration.delivery.browser" class="rounded-full border border-border px-2 py-0.5">{{ 'Browser' }}</span>
-      <span v-if="integration.delivery.server" class="rounded-full border border-border px-2 py-0.5">{{ 'Server' }}</span>
+      <span v-if="integration.delivery.browser" class="rounded-full border border-border px-2 py-0.5">{{ t('ui.browser') }}</span>
+      <span v-if="integration.delivery.server" class="rounded-full border border-border px-2 py-0.5">{{ t('ui.server') }}</span>
       <a :href="integration.docsUrl" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
-        {{ 'Setup guide' }}
+        {{ t('ui.setupGuide') }}
         <ExternalLink class="h-3 w-3" aria-hidden="true" />
       </a>
     </div>
@@ -218,17 +219,17 @@ function reset() {
         />
         <span class="mt-1 block text-[10px] text-muted">{{ f.helpEn }}</span>
         <span v-if="f.secret && integration.hasSecrets[f.key]" class="mt-1 flex items-center gap-2 text-[10px] text-muted">
-          <span>{{ 'Stored encrypted. Leave blank to keep it.' }}</span>
+          <span>{{ t('ui.storedEncrypted') }}</span>
           <label class="inline-flex items-center gap-1">
             <input v-model="form.clearSecrets[f.key]" type="checkbox" class="h-3 w-3 rounded accent-rose-500" />
-            {{ 'Clear' }}
+            {{ t('ui.clear') }}
           </label>
         </span>
       </label>
     </div>
 
     <div class="mt-4 rounded-lg border border-border bg-bg/40 p-3">
-      <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{{ 'Events' }}</p>
+      <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{{ t('ui.events') }}</p>
       <div class="grid gap-2 sm:grid-cols-2">
         <label v-for="event in supportedEvents" :key="event" class="flex items-start gap-2 text-xs text-text">
           <input v-model="form.events[event]" type="checkbox" class="mt-0.5 h-4 w-4 rounded accent-primary" />
@@ -241,9 +242,9 @@ function reset() {
     </div>
 
     <div v-if="integration.lastVerifiedAt || integration.lastError" class="mt-3 space-y-1 text-[10px] text-muted">
-      <p v-if="integration.lastVerifiedAt">{{ 'Last verified' }}: {{ formatDate(integration.lastVerifiedAt) }}</p>
+      <p v-if="integration.lastVerifiedAt">{{ t('ui.lastVerified') }}: {{ formatDate(integration.lastVerifiedAt) }}</p>
       <p v-if="integration.lastError" class="text-rose-600 dark:text-rose-400">
-        {{ 'Last error' }}: {{ integration.lastError }}
+        {{ t('ui.lastError') }}: {{ integration.lastError }}
       </p>
     </div>
 
@@ -269,7 +270,7 @@ function reset() {
       >
         <Loader2 v-if="saving" class="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
         <Save v-else class="h-3.5 w-3.5" aria-hidden="true" />
-        {{ 'Save' }}
+        {{ t('ui.save') }}
       </button>
       <button
         type="button"
@@ -278,7 +279,7 @@ function reset() {
         @click="reset"
       >
         <RefreshCw class="h-3.5 w-3.5" aria-hidden="true" />
-        {{ 'Discard' }}
+        {{ t('ui.discard') }}
       </button>
       <button
         type="button"
@@ -292,14 +293,14 @@ function reset() {
       </button>
     </div>
     <p v-if="dirty" class="mt-2 text-[10px] text-amber-700 dark:text-amber-300">
-      {{ 'Save changes before running verification.' }}
+      {{ t('ui.saveBeforeVerify') }}
     </p>
     <p v-if="!integration.testConnection && integration.testNoteEn" class="mt-2 text-[10px] text-muted">
       {{ integration.testNoteEn }}
     </p>
     <p v-else-if="integration.testConnection" class="mt-2 inline-flex items-center gap-1 text-[10px] text-muted">
       <ShieldCheck class="h-3 w-3" aria-hidden="true" />
-      {{ 'Verification uses the provider API and never sends a conversion.' }}
+      {{ t('ui.verifyNote') }}
     </p>
   </section>
 </template>

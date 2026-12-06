@@ -207,7 +207,7 @@ async function toggle() {
                 v-if="!n.isRead"
                 class="shrink-0 rounded-full bg-primary/20 px-1.5 py-px text-[9px] font-black uppercase tracking-wide text-primary"
               >
-                {{ 'New' }}
+                {{ t('ui.new') }}
               </span>
             </span>
             <span class="mt-0.5 line-clamp-2 block text-[11px] text-neutral-500 dark:text-neutral-400">
@@ -235,7 +235,7 @@ async function toggle() {
           {{ `Showing latest ${items.length} of ${total}` }}
         </span>
         <span v-else class="text-[11px] text-neutral-400 dark:text-neutral-500">
-          {{ 'Latest notifications' }}
+          {{ t('ui.latestNotifications') }}
         </span>
         <NuxtLink
           :to="localePath('/admin/notifications')"

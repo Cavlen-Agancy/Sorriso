@@ -352,7 +352,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
     <!-- Toolbar -->
     <div class="mb-4 flex items-center justify-between gap-3">
       <p class="text-xs text-neutral-500 dark:text-neutral-400">
-        {{ 'Manage administrative staff accounts and granular RBAC permission assignments.' }}
+        {{ t('usr.subtitle') }}
       </p>
       <button
         type="button"
@@ -440,7 +440,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                   class="inline-flex items-center gap-1 rounded-md bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
                 >
                   <Key class="h-3 w-3 text-neutral-400" aria-hidden="true" />
-                  <span>{{ user.permissions.length }} {{ 'permissions' }}</span>
+                  <span>{{ user.permissions.length }} {{ t('ui.permissionsCount') }}</span>
                 </span>
               </td>
 
@@ -559,9 +559,9 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
               :class="inputCls"
               :style="{ borderColor: 'var(--color-border)' }"
             >
-              <option value="STAFF">STAFF</option>
-              <option value="MANAGER">MANAGER</option>
-              <option value="ADMIN">ADMIN</option>
+              <option value="STAFF">{{ t('ui.roleStaff') }}</option>
+              <option value="MANAGER">{{ t('ui.roleManager') }}</option>
+              <option value="ADMIN">{{ t('ui.roleAdmin') }}</option>
             </select>
             <span class="mt-1 block text-[11px] text-neutral-400">
               Role defines default permissions. Checkboxes below add extra grants.
@@ -581,7 +581,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
               <option v-for="jt in JOB_TITLES" :key="jt" :value="jt">{{ jobTitleLabel(jt) }}</option>
             </select>
             <span class="mt-1 block text-xs text-neutral-400">
-              {{ 'Job title is separate from permissions — any permissions can be assigned regardless of title' }}
+              {{ t('ui.jobTitleNote') }}
             </span>
           </label>
 
@@ -629,7 +629,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
               </span>
             </div>
             <p class="mb-2 rounded-md bg-neutral-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-primary dark:bg-neutral-950/40 dark:text-neutral-300">
-              {{ 'Note: permission changes are enforced immediately by the API; the staff member’s sidebar refreshes on their next page navigation — no re-login needed.' }}
+              {{ t('ui.permNote') }}
             </p>
 
             <div class="space-y-2.5">

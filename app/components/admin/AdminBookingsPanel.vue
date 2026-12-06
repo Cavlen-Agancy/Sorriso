@@ -291,7 +291,7 @@ function toggleSelect(id: string) {
             type="search"
             name="search"
             :aria-label="t('adminBookings.search')"
-            placeholder="Search booking #, customer, or phone..."
+            :placeholder="t('bk.searchPlaceholder')"
             class="h-11 w-full rounded-md border bg-white ps-9 pe-3 text-xs placeholder:text-neutral-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 dark:bg-bg"
             :style="{ borderColor: 'var(--color-border)' }"
           />

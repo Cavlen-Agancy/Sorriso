@@ -295,8 +295,8 @@ async function deleteLogo() {
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <span class="rounded-md px-3 py-1.5 text-xs font-bold text-white" :style="{ backgroundColor: form.primaryColor }">Shop</span>
-            <span class="rounded-md px-3 py-1.5 text-xs font-bold text-neutral-950" :style="{ backgroundColor: form.accentColor }">Button</span>
+            <span class="rounded-md px-3 py-1.5 text-xs font-bold text-white" :style="{ backgroundColor: form.primaryColor }">{{ t('ui.btnPreviewPrimary') }}</span>
+            <span class="rounded-md px-3 py-1.5 text-xs font-bold text-neutral-950" :style="{ backgroundColor: form.accentColor }">{{ t('ui.btnPreviewSecondary') }}</span>
           </div>
         </div>
       </div>

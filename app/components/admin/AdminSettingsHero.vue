@@ -214,7 +214,7 @@ async function saveInterval() {
             <span
               v-if="!s.isActive"
               class="absolute inset-x-0 bottom-0 bg-black/60 px-1 py-0.5 text-center text-[10px] font-bold uppercase tracking-wider text-white"
-            >Off</span>
+            >{{ t('ui.off') }}</span>
           </div>
           <div class="min-w-0 flex-1 space-y-2">
             <label class="block">

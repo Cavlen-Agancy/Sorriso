@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { t } = useI18n()
+
 const props = withDefaults(defineProps<{
   status: string
   showDot?: boolean
@@ -6,6 +8,42 @@ const props = withDefaults(defineProps<{
 }>(), {
   showDot: true,
   size: 'md',
+})
+
+const STATUS_KEYS: Record<string, string> = {
+  active: 'active',
+  inactive: 'inactive',
+  pending: 'pending',
+  'pending approval': 'pending',
+  confirmed: 'confirmed',
+  completed: 'completed',
+  done: 'done',
+  cancelled: 'cancelled',
+  canceled: 'cancelled',
+  'no-show': 'noShow',
+  'no show': 'noShow',
+  no_show: 'noShow',
+  noshow: 'noShow',
+  paid: 'paid',
+  refunded: 'refunded',
+  delivered: 'delivered',
+  shipped: 'shipped',
+  new: 'new',
+  reviewed: 'reviewed',
+  contacted: 'contacted',
+  rejected: 'rejected',
+  failed: 'failed',
+  accepted: 'accepted',
+  processing: 'processing',
+  'in review': 'inReview',
+  in_review: 'inReview',
+  super: 'superAdmin',
+  superadmin: 'superAdmin',
+}
+
+const label = computed(() => {
+  const key = STATUS_KEYS[(props.status || '').toLowerCase().trim()]
+  return key ? t('st.' + key) : props.status
 })
 
 const badgeConfig = computed(() => {
@@ -68,6 +106,6 @@ const badgeConfig = computed(() => {
       :class="badgeConfig.dot"
       aria-hidden="true"
     />
-    <span>{{ status }}</span>
+    <span>{{ label }}</span>
   </span>
 </template>

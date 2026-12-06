@@ -269,12 +269,12 @@ async function submitUnavailable() {
 
         <div class="grid gap-3 sm:grid-cols-2 text-xs">
           <div>
-            <p class="text-neutral-500 text-[11px] uppercase tracking-wider mb-0.5">Appointment Time</p>
+            <p class="text-neutral-500 text-[11px] uppercase tracking-wider mb-0.5">{{ t('ui.appointmentTime') }}</p>
             <p class="font-bold tabular-nums text-neutral-800 dark:text-neutral-200" dir="ltr">{{ formatDate(b.startsAt) }}</p>
           </div>
 
           <div>
-            <p class="text-neutral-500 text-[11px] uppercase tracking-wider mb-0.5">Customer</p>
+            <p class="text-neutral-500 text-[11px] uppercase tracking-wider mb-0.5">{{ t('ui.customer') }}</p>
             <p class="font-bold text-neutral-800 dark:text-neutral-200">{{ b.customerName }}</p>
             <div class="mt-0.5 flex items-center gap-2">
               <span class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400" dir="ltr">{{ b.customerPhone }}</span>
@@ -293,7 +293,7 @@ async function submitUnavailable() {
         </div>
 
         <div v-if="b.notes" class="mt-3 rounded bg-neutral-50 p-2 text-xs text-neutral-600 dark:bg-neutral-800/50 dark:text-neutral-300">
-          <span class="font-semibold text-neutral-700 dark:text-neutral-200">Customer note:</span> {{ b.notes }}
+          <span class="font-semibold text-neutral-700 dark:text-neutral-200">{{ t('ui.customerNote') }}</span> {{ b.notes }}
         </div>
 
         <!-- Actions -->
@@ -303,7 +303,7 @@ async function submitUnavailable() {
             class="inline-flex h-11 items-center gap-1 rounded border border-rose-200 px-3 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950/40"
             @click="openCancelSingle(b)"
           >
-            <span>Cancel Appointment</span>
+            <span>{{ t('ui.cancelAppointment') }}</span>
           </button>
 
           <button
@@ -400,7 +400,7 @@ async function submitUnavailable() {
     >
       <div class="w-full max-w-md rounded-lg border bg-white p-6 shadow-xl dark:bg-neutral-900" :style="{ borderColor: 'var(--color-border)' }">
         <div class="mb-4 flex items-center justify-between border-b pb-3" :style="{ borderColor: 'var(--color-border)' }">
-          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">Cancel Appointment</h3>
+          <h3 class="font-heading text-sm font-bold text-neutral-900 dark:text-neutral-100">{{ t('ui.cancelAppointment') }}</h3>
           <button type="button" class="text-neutral-400 hover:text-neutral-600" @click="cancelModalOpen = false" :aria-label="t('common.close')">
             <X class="h-4 w-4" aria-hidden="true" />
           </button>
@@ -411,7 +411,7 @@ async function submitUnavailable() {
         </p>
 
         <label class="block mb-4">
-          <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Cancellation reason (optional)</span>
+          <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ui.cancelReason') }}</span>
           <textarea
             v-model="cancelReason"
             rows="2.5"
@@ -422,14 +422,14 @@ async function submitUnavailable() {
         </label>
 
         <div class="flex justify-end gap-2 border-t pt-3" :style="{ borderColor: 'var(--color-border)' }">
-          <button type="button" class="h-11 rounded px-3 text-xs font-semibold text-neutral-600 hover:bg-neutral-100" @click="cancelModalOpen = false">Keep</button>
+          <button type="button" class="h-11 rounded px-3 text-xs font-semibold text-neutral-600 hover:bg-neutral-100" @click="cancelModalOpen = false">{{ t('ui.keep') }}</button>
           <button
             type="button"
             :disabled="cancellingLoading"
             class="inline-flex h-11 items-center gap-1 rounded bg-rose-600 px-4 text-xs font-bold text-white hover:bg-rose-700 disabled:opacity-50"
             @click="submitStaffCancel"
           >
-            <span>Confirm Cancel</span>
+            <span>{{ t('ui.confirmCancel') }}</span>
           </button>
         </div>
       </div>

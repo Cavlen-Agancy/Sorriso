@@ -112,11 +112,11 @@ const {
         </label>
       </div>
       <p class="mt-3 text-[11px] text-neutral-400">
-        {{ 'All slots are calculated in Berlin time and stored as UTC.' }}
+        {{ t('ui.slotsTzNote') }}
       </p>
       <div class="mt-4 grid gap-4">
         <label class="block">
-          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ 'Customer WhatsApp template (legacy)' }}</span>
+          <span class="mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('ui.customerWaTemplate') }}</span>
           <textarea v-model="form.reassignmentWaDe" rows="2" placeholder="{service} · {date}" :class="settingsTextareaCls" :style="{ borderColor: 'var(--color-border)' }" dir="ltr" />
         </label>
         <label class="block">

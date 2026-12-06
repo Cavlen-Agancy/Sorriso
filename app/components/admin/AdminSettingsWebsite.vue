@@ -37,7 +37,7 @@ const {
       <div class="mb-3 flex items-center gap-2">
         <Megaphone class="h-4 w-4 text-primary" aria-hidden="true" />
         <h2 id="settings-announcements-heading" class="font-heading text-base font-bold text-neutral-900 dark:text-neutral-100">
-          {{ 'Top Announcement Bar' }}
+          {{ t('ui.topAnnouncementBar') }}
         </h2>
       </div>
       <AdminSettingsAnnouncements />
