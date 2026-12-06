@@ -13,6 +13,18 @@ type View = 'day' | 'week' | 'month'
 const view = ref<View>('day')
 const today = todayBerlinISO()
 const dayStr = ref(today)
+const calendarDateLabel = computed(() => {
+  const d = new Date(`${dayStr.value}T12:00:00Z`)
+  if (Number.isNaN(d.getTime())) return dayStr.value
+  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d)
+})
+
+
 const staffFilter = ref('all')
 
 interface CalBooking {
@@ -489,7 +501,19 @@ async function saveManual() {
         <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md border hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:hover:bg-neutral-800 dark:focus-visible:ring-offset-neutral-900" :style="{ borderColor: 'var(--color-border)' }" :aria-label="t('calendar.prev')" @click="step(-1)">
           <ChevronLeft class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         </button>
-        <input v-if="view !== 'month'" v-model="dayStr" type="date" :aria-label="t('calendar.date')" class="h-11 rounded-md border bg-transparent px-2 text-xs" :style="{ borderColor: 'var(--color-border)' }" />
+        <label
+          v-if="view !== 'month'"
+          class="relative flex h-11 cursor-pointer items-center rounded-md border bg-transparent px-2.5 text-xs font-semibold text-neutral-700 dark:text-neutral-200"
+          :style="{ borderColor: 'var(--color-border)' }"
+        >
+          <span class="whitespace-nowrap">{{ calendarDateLabel }}</span>
+          <input
+            v-model="dayStr"
+            type="date"
+            :aria-label="t('calendar.date')"
+            class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          >
+        </label>
         <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md border hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:hover:bg-neutral-800 dark:focus-visible:ring-offset-neutral-900" :style="{ borderColor: 'var(--color-border)' }" :aria-label="t('calendar.next')" @click="step(1)">
           <ChevronRight class="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         </button>
