@@ -940,5 +940,63 @@
     "all": "الكل",
     "unread": "غير مقروء",
     "read": "مقروء"
+  },
+  "usr": {
+    "superAdmin": "مدير أعلى",
+    "fullName": "الاسم الكامل *",
+    "emailAddress": "البريد الإلكتروني *",
+    "role": "الدور *",
+    "password": "كلمة المرور (8 أحرف على الأقل) *",
+    "addUser": "إضافة مستخدم",
+    "adminUser": "مستخدم إداري",
+    "email": "البريد الإلكتروني",
+    "jobTitle": "المسمى الوظيفي",
+    "rolePerms": "الدور والصلاحيات",
+    "lastLogin": "آخر تسجيل دخول",
+    "status": "الحالة",
+    "actions": "إجراءات",
+    "fullAccess": "صلاحية كاملة",
+    "loading": "جارٍ التحميل…",
+    "subtitle": "اضبط بيانات الدخول وصلاحيات الوصول.",
+    "selectTitle": "اختر المسمى…",
+    "activeHint": "الحساب نشط ومسموح له بالدخول",
+    "presets": "إعدادات جاهزة للأدوار:",
+    "assignedPerms": "الصلاحيات الممنوحة",
+    "cancel": "إلغاء",
+    "updated": "تم تحديث المسؤول",
+    "created": "تم إنشاء المسؤول",
+    "saveFailed": "تعذّر الحفظ",
+    "cannotUndo": "لا يمكن التراجع عن هذا الإجراء.",
+    "deleted": "تم حذف المسؤول",
+    "deleteFailed": "تعذّر الحذف",
+    "perm": {
+      "bookingsViewAll": "عرض الكل",
+      "bookingsViewOwn": "عرض الخاصة",
+      "bookingsAssign": "تعيين",
+      "bookingsCancelOwn": "إلغاء الخاص",
+      "bookingsComplete": "إكمال",
+      "servicesManage": "إدارة الخدمات",
+      "scheduleManage": "إدارة المواعيد",
+      "inboxManage": "إدارة الرسائل",
+      "bannersManage": "إدارة البانرات",
+      "settingsBusiness": "العيادة والأعمال",
+      "usersManage": "إدارة المستخدمين",
+      "notificationsView": "عرض الإشعارات"
+    },
+    "job": {
+      "superAdmin": "مدير أعلى",
+      "manager": "مدير",
+      "accountant": "محاسب",
+      "sales": "مبيعات",
+      "socialMedia": "سوشيال ميديا",
+      "provider": "مقدم خدمة",
+      "technical": "فني",
+      "other": "أخرى"
+    },
+    "preset": {
+      "staff": "موظف العيادة (افتراضي)",
+      "manager": "مدير العيادة",
+      "admin": "مسؤول النظام"
+    }
   }
 }

@@ -236,15 +236,15 @@ async function save() {
     await refresh()
     toast.success(
       editing.value
-        ? ('Administrator Updated')
-        : ('Administrator Created'),
+        ? (t('usr.updated'))
+        : (t('usr.created')),
       `Account for "${form.name}" saved.`,
     )
   }
   catch (e: any) {
-    formError.value = e?.data?.message || 'Save failed'
+    formError.value = e?.data?.message || t('usr.saveFailed')
     toast.error(
-      'Save Failed',
+      t('usr.saveFailed'),
       formError.value,
     )
   }
@@ -258,7 +258,7 @@ const { confirm: confirmDialog } = useAdminConfirm()
 async function removeUser(user: AdminUserRow) {
   const ok = await confirmDialog({
     title: `Delete administrator "${user.name}"?`,
-    message: 'This action cannot be undone.',
+    message: t('usr.cannotUndo'),
   })
   if (!ok) return
   deletingId.value = user.id
@@ -266,14 +266,14 @@ async function removeUser(user: AdminUserRow) {
     await $fetch(`/api/admin/users/${user.id}`, { method: 'DELETE' })
     await refresh()
     toast.success(
-      'Administrator Deleted',
+      t('usr.deleted'),
       `Account for "${user.name}" deleted.`,
     )
   }
   catch (e: any) {
     toast.error(
-      'Delete Failed',
-      e?.data?.message || 'Delete failed',
+      t('usr.deleteFailed'),
+      e?.data?.message || t('usr.deleteFailed'),
     )
   }
   finally {
@@ -294,6 +294,40 @@ function formatDate(d: string | null) {
 
 function getUserInitials(name: string) {
   return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
+}
+
+const PERM_KEYS: Record<string, string> = {
+  'bookings.view_all': 'bookingsViewAll',
+  'bookings.view_own': 'bookingsViewOwn',
+  'bookings.assign': 'bookingsAssign',
+  'bookings.cancel_own': 'bookingsCancelOwn',
+  'bookings.complete': 'bookingsComplete',
+  'services.manage': 'servicesManage',
+  'schedule.manage': 'scheduleManage',
+  'inbox.manage': 'inboxManage',
+  'banners.manage': 'bannersManage',
+  'settings.business': 'settingsBusiness',
+  'users.manage': 'usersManage',
+  'notifications.view': 'notificationsView',
+}
+function permLabel(permission: string) {
+  const key = PERM_KEYS[permission]
+  return key ? t('usr.perm.' + key) : permission
+}
+
+const JOB_TITLE_KEYS: Record<string, string> = {
+  'Super Admin': 'superAdmin',
+  'Manager': 'manager',
+  'Accountant': 'accountant',
+  'Sales': 'sales',
+  'Social Media': 'socialMedia',
+  'Provider': 'provider',
+  'Technical': 'technical',
+  'Other': 'other',
+}
+function jobTitleLabel(title: string) {
+  const key = JOB_TITLE_KEYS[title]
+  return key ? t('usr.job.' + key) : title
 }
 
 const groupLabels: Record<string, { en: string, ar: string }> = {
@@ -326,7 +360,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         @click="openCreate"
       >
         <Plus class="h-4 w-4" aria-hidden="true" />
-        <span>{{ 'Add User' }}</span>
+        <span>{{ t('usr.addUser') }}</span>
       </button>
     </div>
 
@@ -336,13 +370,13 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         <table class="w-full min-w-[760px] text-start text-sm">
           <thead class="sticky top-0 z-10">
             <tr class="border-b bg-neutral-50/75 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Admin User' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Email' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Job Title' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Role & Permissions' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Last Login' }}</th>
-              <th scope="col" class="px-4 py-3 text-center">{{ 'Status' }}</th>
-              <th scope="col" class="px-4 py-3 text-end">{{ 'Actions' }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('usr.adminUser') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('usr.email') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('usr.jobTitle') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('usr.rolePerms') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('usr.lastLogin') }}</th>
+              <th scope="col" class="px-4 py-3 text-center">{{ t('usr.status') }}</th>
+              <th scope="col" class="px-4 py-3 text-end">{{ t('usr.actions') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -367,9 +401,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                       <span
                         v-if="user.isSuper"
                         class="rounded-full bg-primary/20 px-2 py-0.2 text-[10px] font-bold tracking-wide text-primary"
-                      >
-                        Super Admin
-                      </span>
+                      >{{ t('usr.superAdmin') }}</span>
                       <span
                         v-else
                         class="rounded-full bg-neutral-100 px-2 py-0.5 text-[10px] font-bold text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
@@ -401,7 +433,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                   class="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary border border-primary/20 dark:bg-primary/10 dark:text-primary dark:border-primary/20"
                 >
                   <Shield class="h-3 w-3 text-primary" aria-hidden="true" />
-                  <span>{{ 'Full Access' }}</span>
+                  <span>{{ t('usr.fullAccess') }}</span>
                 </span>
                 <span
                   v-else
@@ -453,7 +485,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
       </div>
 
       <div v-if="pending && !data?.users?.length" class="p-8 text-center text-xs text-neutral-400">
-        {{ 'Loading…' }}
+        {{ t('usr.loading') }}
       </div>
       <div v-else-if="!data?.users?.length" class="p-8">
         <AdminEmptyState
@@ -484,7 +516,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
               {{ editing ? ('Edit Administrator') : ('Add Administrator') }}
             </h2>
             <p class="text-xs text-neutral-500 dark:text-neutral-400">
-              {{ 'Configure credentials and granular RBAC access rights.' }}
+              {{ t('usr.subtitle') }}
             </p>
           </div>
           <button
@@ -509,18 +541,18 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
         <!-- Form Fields -->
         <div class="space-y-4">
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Full Name *</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('usr.fullName') }}</span>
             <input v-model="form.name" type="text" required placeholder="e.g. Ahmed Ali" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <label v-if="!editing" class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Email Address *</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('usr.emailAddress') }}</span>
             <input v-model="form.email" type="email" required placeholder="you@clinic.com" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <!-- Role -->
           <label class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Role *</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('usr.role') }}</span>
             <select
               v-model="form.role"
               :disabled="!!editing && editing.id === currentUser?.userId"
@@ -542,11 +574,11 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <!-- Job Title (right after email) -->
           <label class="block">
             <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              {{ 'Job Title' }}
+              {{ t('usr.jobTitle') }}
             </span>
             <select v-model="form.title" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }">
-              <option value="">{{ 'Select title…' }}</option>
-              <option v-for="jt in JOB_TITLES" :key="jt" :value="jt">{{ jt }}</option>
+              <option value="">{{ t('usr.selectTitle') }}</option>
+              <option v-for="jt in JOB_TITLES" :key="jt" :value="jt">{{ jobTitleLabel(jt) }}</option>
             </select>
             <span class="mt-1 block text-xs text-neutral-400">
               {{ 'Job title is separate from permissions — any permissions can be assigned regardless of title' }}
@@ -554,14 +586,14 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           </label>
 
           <label v-if="!editing" class="block">
-            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Password (minimum 8 characters) *</span>
+            <span class="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{{ t('usr.password') }}</span>
             <input v-model="form.password" type="password" required minlength="8" placeholder="••••••••" :class="inputCls" :style="{ borderColor: 'var(--color-border)' }" />
           </label>
 
           <div v-if="editing" class="pt-1">
             <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300" :class="{ 'opacity-50 cursor-not-allowed': editing.id === currentUser?.userId }">
               <input v-model="form.isActive" type="checkbox" :disabled="editing.id === currentUser?.userId" class="h-4 w-4 rounded accent-primary" />
-              <span>{{ 'Account active and permitted to login' }}</span>
+              <span>{{ t('usr.activeHint') }}</span>
             </label>
             <span v-if="editing.id === currentUser?.userId" class="text-primary text-[11px] block mt-0.5">
               (You cannot deactivate yourself)
@@ -571,7 +603,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <!-- Role Presets Shortcuts -->
           <div class="border-t pt-4" :style="{ borderColor: 'var(--color-border)' }">
             <span class="mb-2 block text-xs font-bold text-neutral-800 dark:text-neutral-200">
-              {{ 'Role Presets (Quick select):' }}
+              {{ t('usr.presets') }}
             </span>
             <div class="flex flex-wrap gap-2">
               <button
@@ -581,7 +613,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                 class="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 shadow-xs transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-400 dark:hover:text-neutral-300"
                 @click="applyRolePreset(preset)"
               >
-                <span>{{ preset.labelEn}}</span>
+                <span>{{ t('usr.preset.' + preset.id) }}</span>
               </button>
             </div>
           </div>
@@ -590,7 +622,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
           <div class="border-t pt-4" :style="{ borderColor: 'var(--color-border)' }">
             <div class="mb-2 flex items-center justify-between">
               <span class="block text-xs font-bold text-neutral-800 dark:text-neutral-200">
-                {{ 'Assigned Permissions' }}
+                {{ t('usr.assignedPerms') }}
               </span>
               <span class="text-[11px] text-neutral-400">
                 {{ form.permissions.length }} selected
@@ -610,7 +642,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <div class="flex min-w-0 items-center justify-between gap-2 sm:w-44 sm:shrink-0">
                     <span class="truncate text-[11px] font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
-                      {{ groupLabels[res.group] ? (groupLabels[res.group].en) : res.group }}
+                      {{ groupLabels[res.group] ? (locale === 'ar' ? groupLabels[res.group].ar : groupLabels[res.group].en) : res.group }}
                     </span>
                     <button
                       type="button"
@@ -641,7 +673,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
                         @change="togglePermission(a.permission)"
                       />
                       <Check v-if="form.permissions.includes(a.permission)" class="h-3 w-3" aria-hidden="true" />
-                      <span>{{ a.en}}</span>
+                      <span>{{ permLabel(a.permission) }}</span>
                     </label>
                   </div>
                 </div>
@@ -657,7 +689,7 @@ const inputCls = 'h-10 w-full rounded-md border bg-white px-3 text-xs transition
             class="h-11 rounded-md border px-4 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
             @click="showModal = false"
           >
-            {{ 'Cancel' }}
+            {{ t('usr.cancel') }}
           </button>
           <button
             type="button"

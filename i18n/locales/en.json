@@ -798,5 +798,63 @@
     "all": "All",
     "unread": "Unread",
     "read": "Read"
+  },
+  "usr": {
+    "superAdmin": "Super Admin",
+    "fullName": "Full Name *",
+    "emailAddress": "Email Address *",
+    "role": "Role *",
+    "password": "Password (minimum 8 characters) *",
+    "addUser": "Add User",
+    "adminUser": "Admin User",
+    "email": "Email",
+    "jobTitle": "Job Title",
+    "rolePerms": "Role & Permissions",
+    "lastLogin": "Last Login",
+    "status": "Status",
+    "actions": "Actions",
+    "fullAccess": "Full Access",
+    "loading": "Loading…",
+    "subtitle": "Configure credentials and granular RBAC access rights.",
+    "selectTitle": "Select title…",
+    "activeHint": "Account active and permitted to login",
+    "presets": "Role Presets (Quick select):",
+    "assignedPerms": "Assigned Permissions",
+    "cancel": "Cancel",
+    "updated": "Administrator Updated",
+    "created": "Administrator Created",
+    "saveFailed": "Save Failed",
+    "cannotUndo": "This action cannot be undone.",
+    "deleted": "Administrator Deleted",
+    "deleteFailed": "Delete failed",
+    "perm": {
+      "bookingsViewAll": "View All",
+      "bookingsViewOwn": "View Own",
+      "bookingsAssign": "Assign",
+      "bookingsCancelOwn": "Cancel Own",
+      "bookingsComplete": "Complete",
+      "servicesManage": "Manage Services",
+      "scheduleManage": "Manage Schedule",
+      "inboxManage": "Manage Inbox",
+      "bannersManage": "Manage Banners",
+      "settingsBusiness": "Clinic & Business",
+      "usersManage": "Manage Users",
+      "notificationsView": "View Notifications"
+    },
+    "job": {
+      "superAdmin": "Super Admin",
+      "manager": "Manager",
+      "accountant": "Accountant",
+      "sales": "Sales",
+      "socialMedia": "Social Media",
+      "provider": "Provider",
+      "technical": "Technical",
+      "other": "Other"
+    },
+    "preset": {
+      "staff": "Clinic Staff (Default)",
+      "manager": "Clinic Manager",
+      "admin": "Administrator"
+    }
   }
 }
