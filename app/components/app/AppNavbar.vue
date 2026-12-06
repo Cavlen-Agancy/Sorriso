@@ -160,10 +160,10 @@ const showMobileBottomBar = computed(() => {
         </NuxtLink>
 
         <NuxtLink
-          :to="`${localePath('/')}#visit`"
+          :to="`${localePath('/')}#first-visit`"
           class="group flex flex-col items-center whitespace-nowrap py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors duration-150 hover:text-ink dark:text-blue-100 dark:hover:text-white lg:text-[13px]"
         >
-          <span>Visit &amp; Hours</span>
+          <span>{{ t('home.nav.firstVisit') }}</span>
           <svg
             class="mt-0.5 h-1.5 w-6 text-brand-yellow opacity-0 -translate-y-0.5 transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100"
             viewBox="0 0 24 6"
@@ -301,11 +301,11 @@ const showMobileBottomBar = computed(() => {
             </NuxtLink>
 
             <NuxtLink
-              :to="`${localePath('/')}#visit`"
+              :to="`${localePath('/')}#first-visit`"
               class="flex min-h-14 items-center border-b border-line/60 font-heading text-2xl font-medium dark:border-white/10"
               @click="mobileOpen = false"
             >
-              Visit &amp; Hours
+              {{ t('home.nav.firstVisit') }}
             </NuxtLink>
           </div>
 
