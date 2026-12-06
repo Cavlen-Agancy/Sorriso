@@ -152,7 +152,7 @@ async function openActivity(entry: AdminActivityItem) {
           :aria-label="'Filter by type'"
           @change="applyFilters"
         >
-          <option value="">{{ 'All types' }}</option>
+          <option value="">{{ t('act.allTypes') }}</option>
           <option v-for="entityType in entityTypes" :key="entityType" :value="entityType">
             {{ entityTypeLabel(entityType) }}
           </option>
@@ -165,7 +165,7 @@ async function openActivity(entry: AdminActivityItem) {
           :aria-label="'Filter by action'"
           @change="applyFilters"
         >
-          <option value="">{{ 'All actions' }}</option>
+          <option value="">{{ t('act.allActions') }}</option>
           <option v-for="action in actions" :key="action" :value="action">
             {{ actionOptionLabel(action) }}
           </option>
@@ -176,7 +176,7 @@ async function openActivity(entry: AdminActivityItem) {
           class="inline-flex h-11 items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-50 px-3.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
         >
           <Filter class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ 'Filter' }}</span>
+          <span>{{ t('act.filter') }}</span>
         </button>
 
         <button
@@ -186,7 +186,7 @@ async function openActivity(entry: AdminActivityItem) {
           @click="resetFilters"
         >
           <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ 'Reset' }}</span>
+          <span>{{ t('act.reset') }}</span>
         </button>
       </form>
     </div>
@@ -197,10 +197,10 @@ async function openActivity(entry: AdminActivityItem) {
         <table class="w-full min-w-[760px] text-start text-sm">
           <thead class="sticky top-0 z-10">
             <tr class="border-b bg-neutral-50/75 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Activity' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Type' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'User' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Date' }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('act.activity') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('act.type') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('act.user') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('act.date') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">

@@ -856,5 +856,28 @@
       "manager": "Clinic Manager",
       "admin": "Administrator"
     }
+  },
+  "act": {
+    "allTypes": "All types",
+    "allActions": "All actions",
+    "filter": "Filter",
+    "reset": "Reset",
+    "activity": "Activity",
+    "type": "Type",
+    "user": "User",
+    "date": "Date"
+  },
+  "ntf": {
+    "allTypes": "All types",
+    "all": "All",
+    "unread": "Unread",
+    "read": "Read",
+    "filter": "Filter",
+    "reset": "Reset",
+    "notification": "Notification",
+    "type": "Type",
+    "date": "Date",
+    "status": "Status",
+    "new": "New"
   }
 }

@@ -143,7 +143,7 @@ async function markAllRead() {
           :aria-label="'Filter by type'"
           @change="applyFilters"
         >
-          <option value="">{{ 'All types' }}</option>
+          <option value="">{{ t('ntf.allTypes') }}</option>
           <option v-for="(m, key) in TYPE_META" :key="key" :value="key">
             {{ m.en}}
           </option>
@@ -156,9 +156,9 @@ async function markAllRead() {
           :aria-label="'Filter by read state'"
           @change="applyFilters"
         >
-          <option value="">{{ 'All' }}</option>
-          <option value="unread">{{ 'Unread' }}</option>
-          <option value="read">{{ 'Read' }}</option>
+          <option value="">{{ t('ntf.all') }}</option>
+          <option value="unread">{{ t('ntf.unread') }}</option>
+          <option value="read">{{ t('ntf.read') }}</option>
         </select>
 
         <button
@@ -166,7 +166,7 @@ async function markAllRead() {
           class="inline-flex h-11 items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-50 px-3.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
         >
           <Filter class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ 'Filter' }}</span>
+          <span>{{ t('ntf.filter') }}</span>
         </button>
 
         <button
@@ -176,7 +176,7 @@ async function markAllRead() {
           @click="resetFilters"
         >
           <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{{ 'Reset' }}</span>
+          <span>{{ t('ntf.reset') }}</span>
         </button>
       </form>
     </div>
@@ -187,10 +187,10 @@ async function markAllRead() {
         <table class="w-full min-w-[720px] text-start text-sm">
           <thead class="sticky top-0 z-10">
             <tr class="border-b bg-neutral-50/75 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:bg-neutral-800/40 dark:text-neutral-400" :style="{ borderColor: 'var(--color-border)' }">
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Notification' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Type' }}</th>
-              <th scope="col" class="px-4 py-3 text-start">{{ 'Date' }}</th>
-              <th scope="col" class="px-4 py-3 text-center">{{ 'Status' }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('ntf.notification') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('ntf.type') }}</th>
+              <th scope="col" class="px-4 py-3 text-start">{{ t('ntf.date') }}</th>
+              <th scope="col" class="px-4 py-3 text-center">{{ t('ntf.status') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -216,7 +216,7 @@ async function markAllRead() {
                         v-if="!n.isRead"
                         class="shrink-0 rounded-full bg-primary/20 px-1.5 py-px text-[9px] font-black uppercase tracking-wide text-primary"
                       >
-                        {{ 'New' }}
+                        {{ t('ntf.new') }}
                       </span>
                     </p>
                     <p class="mt-0.5 line-clamp-2 text-[11px] text-neutral-500 dark:text-neutral-400">
