@@ -30,7 +30,7 @@ function serviceDisplayName(srv: any): string {
 
 function serviceDescription(srv: any): string {
   if (locale.value === 'en' && srv?.descriptionEn) return srv.descriptionEn
-  return srv?.descriptionEn || srv?.description || ''
+  return srv?.description || srv?.descriptionEn || ''
 }
 
 const { trackViewContent } = useMetaEvents()
@@ -42,13 +42,13 @@ onMounted(() => {
 const siteSeo = await useSiteSeo()
 
 useHead(() => {
-  const pageName = 'Our Services'
+  const pageName = t('services.pageTitle')
   const title = applySeoTitle(
-    siteSeo.value?.titleTemplateEn,
+    siteSeo.value?.titleTemplateAr,
     pageName,
     `${pageName} | ${t('brand.name')}`,
   )
-  const description = 'Modern dentistry and aesthetic dental treatments.'
+  const description = t('services.pageSubtitle')
   return {
     title,
     meta: [

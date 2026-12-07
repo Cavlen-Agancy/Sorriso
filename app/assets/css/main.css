@@ -525,3 +525,12 @@
     transition: none !important;
   }
 }
+
+.lp-service-fallback {
+  background-color: #F6F0E3;
+  background-image:
+    radial-gradient(circle at 26% 22%, rgba(252, 206, 12, 0.22), transparent 58%),
+    radial-gradient(circle at 78% 84%, rgba(36, 108, 149, 0.14), transparent 58%),
+    radial-gradient(rgba(15, 35, 48, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 18px 18px;
+}

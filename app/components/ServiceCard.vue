@@ -31,10 +31,20 @@ const { t } = useI18n()
         class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
         draggable="false"
       />
-      <div v-else class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-brand-blue/65 dark:text-blue-100/70">
-        <div class="flex h-16 w-16 items-center justify-center rounded-full border border-brand-blue/15 bg-paper/80 shadow-xs dark:border-white/10 dark:bg-bg/50">
-          <ServiceSectionIcon :section="props.section" class="h-8 w-8" />
-        </div>
+      <div v-else class="lp-service-fallback absolute inset-0 flex items-center justify-center">
+        <span
+          class="pointer-events-none absolute h-44 w-44 rounded-full border border-dashed border-brand-blue/20"
+          aria-hidden="true"
+        />
+        <span
+          class="pointer-events-none absolute h-28 w-28 rounded-full bg-paper/45"
+          aria-hidden="true"
+        />
+        <span
+          class="relative flex h-20 w-20 items-center justify-center rounded-full bg-paper/95 shadow-[0_18px_36px_-26px_rgba(15,35,48,0.65)] ring-1 ring-brand-blue/10"
+        >
+          <ServiceSectionIcon :section="props.section" class="h-10 w-10 text-brand-blue" />
+        </span>
       </div>
 
       <span
@@ -66,7 +76,7 @@ const { t } = useI18n()
       </p>
 
       <div class="mt-auto flex items-center justify-between border-t border-line/60 pt-3 text-xs font-semibold text-brand-blue dark:border-white/10 dark:text-accent">
-        <span>Book Appointment</span>
+        <span>{{ t('home.nav.bookNow') }}</span>
         <span class="transition-transform duration-150 motion-safe:group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
       </div>
     </div>

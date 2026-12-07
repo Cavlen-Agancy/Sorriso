@@ -48,7 +48,8 @@ const serviceDisplayName = computed(() => {
 
 const serviceDescription = computed(() => {
   const srv: any = service.value
-  return srv?.descriptionEn || srv?.description || ''
+  if (locale.value === 'en' && srv?.descriptionEn) return srv.descriptionEn
+  return srv?.description || srv?.descriptionEn || ''
 })
 
 useHead(() => ({
