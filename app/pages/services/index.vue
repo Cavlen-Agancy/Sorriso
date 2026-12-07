@@ -6,6 +6,8 @@ import {
 } from 'lucide-vue-next'
 import { SERVICE_SECTIONS } from '~~/shared/booking'
 
+definePageMeta({ layout: 'home' })
+
 const { t, te, locale } = useI18n()
 const localePath = useLocalePath()
 
@@ -171,7 +173,7 @@ onBeforeUnmount(() => {
     <!-- Sticky Category Tab Bar -->
     <div
       v-if="tabSections.length"
-      class="sticky z-30 border-b border-line bg-paper/95 backdrop-blur-md dark:border-white/10 dark:bg-bg/95 [top:4rem]"
+      class="sticky z-30 border-b border-line bg-paper/95 backdrop-blur-md dark:border-white/10 dark:bg-bg/95 [top:4.5rem]"
     >
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <nav

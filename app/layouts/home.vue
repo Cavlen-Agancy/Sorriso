@@ -1,4 +1,13 @@
 <script setup lang="ts">
+const { data: marketingPublic } = await useAsyncData('marketing-public-config', () =>
+  $fetch<{ platforms: Record<string, { id: string, events: Record<string, boolean>, options?: Record<string, string> }> }>('/api/marketing/public-config')
+    .then(v => v ?? null)
+    .catch(() => ({ platforms: {} })),
+)
+
+const route = useRoute()
+const isHome = computed(() => route.path === '/')
+
 const isOverLight = ref(false)
 const bookingSheetOpen = ref(false)
 const selectedServiceSlug = ref<string | null>(null)
@@ -25,10 +34,13 @@ provide('homeSelectedServiceSlug', selectedServiceSlug)
 
     <HomeHeader />
 
+    <AppMarketingPixels v-if="!isHome" :platforms="marketingPublic?.platforms || {}" />
+
     <main id="home-main-content">
       <slot />
     </main>
 
     <HomeFooter />
+    <AppConsentBanner v-if="!isHome" />
   </div>
 </template>

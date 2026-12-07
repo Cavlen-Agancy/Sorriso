@@ -1,4 +1,6 @@
 <script setup lang="ts">
+
+definePageMeta({ layout: 'home' })
 import { AlertCircle } from 'lucide-vue-next'
 
 const { t } = useI18n()

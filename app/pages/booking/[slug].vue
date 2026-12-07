@@ -1,4 +1,6 @@
 <script setup lang="ts">
+
+definePageMeta({ layout: 'home' })
 import {
   Calendar,
   Check,

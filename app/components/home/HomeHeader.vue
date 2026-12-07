@@ -7,12 +7,15 @@ const drawerOpen = ref(false)
 const scrolled = ref(false)
 
 const navLinks = [
-  { href: '#services', key: 'home.nav.services' },
-  { href: '#team', key: 'home.nav.team' },
-  { href: '#why', key: 'home.nav.why' },
-  { href: '#first-visit', key: 'home.nav.firstVisit' },
-  { href: '#rating', key: 'home.nav.rating' },
+  { href: '/#services', key: 'home.nav.services' },
+  { href: '/#team', key: 'home.nav.team' },
+  { href: '/#why', key: 'home.nav.why' },
+  { href: '/#first-visit', key: 'home.nav.firstVisit' },
+  { href: '/#rating', key: 'home.nav.rating' },
 ]
+
+const route = useRoute()
+const router = useRouter()
 
 const { data: contact } = await useFetch<{ contactWhatsapp?: string | null }>('/api/settings/contact', {
   key: 'home-header-contact',
@@ -33,8 +36,12 @@ function onScroll() {
 
 function scrollToTarget(href: string) {
   drawerOpen.value = false
-  const el = document.querySelector(href)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const id = href.replace(/^\/?#/, '')
+  if (route.path !== '/') {
+    router.push({ path: '/', hash: `#${id}` })
+    return
+  }
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function handleBookClick() {

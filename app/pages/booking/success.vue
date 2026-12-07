@@ -1,4 +1,6 @@
 <script setup lang="ts">
+
+definePageMeta({ layout: 'home' })
 import { ArrowRight, Check } from 'lucide-vue-next'
 
 const { t, locale } = useI18n()
