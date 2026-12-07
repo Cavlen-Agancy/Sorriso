@@ -15,7 +15,7 @@ provide('homeSelectedServiceSlug', selectedServiceSlug)
 </script>
 
 <template>
-  <div class="home-theme relative min-h-[100dvh] bg-sorriso-ink text-sorriso-ivory" dir="rtl">
+  <div class="home-theme relative min-h-[100dvh] bg-paper text-ink" dir="rtl">
     <a
       href="#home-main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-sorriso-yellow focus:px-5 focus:py-2.5 focus:text-sm focus:font-extrabold focus:text-sorriso-ink focus:shadow-lg"
@@ -23,7 +23,7 @@ provide('homeSelectedServiceSlug', selectedServiceSlug)
       {{ $t('home.nav.skipToContent') }}
     </a>
 
-    <HomeHeader :over-light="isOverLight" />
+    <HomeHeader />
 
     <main id="home-main-content">
       <slot />

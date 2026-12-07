@@ -144,6 +144,145 @@
       "a2": "",
       "q3": "How can I book an appointment?",
       "a3": "Appointments can be booked online via the services page."
+    },
+    "nav": {
+      "services": "Services",
+      "team": "Our doctors",
+      "why": "Why Sorriso",
+      "whatsapp": "WhatsApp us",
+      "bookNow": "Book now",
+      "firstVisit": "Your first visit"
+    },
+    "hero": {
+      "ratingPillCount": "14 Google reviews",
+      "specialistsBadge": "Complete dental care",
+      "imageAlt": "Smiling child at Sorriso Clinics",
+      "subtext": "Complete dental care in one place: from check-ups and cleaning to implants and orthodontics, with modern equipment.",
+      "proofLine": "4.7 on Google · 14 reviews"
+    },
+    "care": {
+      "eyebrow": "Who we care for",
+      "title": "Care shaped around every member of the family",
+      "subtitle": "From a child's first check-up to precise cosmetic and restorative work, every step has its own specialist and its own calm pace.",
+      "cards": [
+        {
+          "tag": "For children",
+          "title": "A first visit without fear",
+          "desc": "We prepare your child step by step, with gentle language and a calm room that makes caring for their teeth feel natural early on.",
+          "cta": "More on kids' dentistry",
+          "imageAlt": "Child laughing outdoors"
+        },
+        {
+          "tag": "For adults",
+          "title": "Precise treatment, lasting results",
+          "desc": "From fillings and root canal treatment to whitening and orthodontics: clear plans and modern equipment that respect your time and comfort.",
+          "cta": "See treatment plans",
+          "imageAlt": "Dentist examining a patient"
+        },
+        {
+          "tag": "For seniors",
+          "title": "Stability and comfort that lasts",
+          "desc": "Specialist care for dental implants and restorations at the highest standard of precision, so you can eat and smile with confidence.",
+          "cta": "More on implants",
+          "imageAlt": "Dentist talking with a patient at the clinic"
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Specialist precision in one place",
+      "subtitle": "No single doctor handles everything: your case is reviewed and followed by the specialist who fits it best, with modern equipment.",
+      "ctaBook": "Book",
+      "empty": "Services will appear here once they are added from the admin panel."
+    },
+    "why": {
+      "eyebrow": "Why Sorriso",
+      "title": "Everything you need under one roof",
+      "subtitle": "One clinic with the specialties, the equipment, and the calm before any procedure.",
+      "items": [
+        {
+          "title": "Complete specialties",
+          "desc": "Implants, orthodontics, root canals, cosmetic and children's dentistry in one place."
+        },
+        {
+          "title": "Modern equipment",
+          "desc": "Modern diagnostic and treatment technology that shortens the session and improves precision."
+        },
+        {
+          "title": "Comfort without tension",
+          "desc": "A clear explanation before every step and a calm pace that keeps you at ease throughout the visit."
+        },
+        {
+          "title": "Follow-up after treatment",
+          "desc": "Our care does not end when the session does: we follow up on WhatsApp until you feel settled."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "The team",
+      "title": "The Sorriso team",
+      "subtitle": "Implants, orthodontics, root canals and children's dentistry in one place.",
+      "linkAll": "Meet the whole team",
+      "photoNote": "Temporary photo",
+      "cards": [
+        {
+          "specialty": "Implant and cosmetic dentistry consultant",
+          "note": "Doctor details coming soon",
+          "imageAlt": "Temporary dentist portrait"
+        },
+        {
+          "specialty": "Orthodontics specialist",
+          "note": "Doctor details coming soon",
+          "imageAlt": "Temporary dentist portrait"
+        },
+        {
+          "specialty": "Children's dentistry specialist",
+          "note": "Doctor details coming soon",
+          "imageAlt": "Temporary dentist portrait"
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "Your first visit",
+      "title": "Three clear steps from the first click",
+      "subtitle": "No surprises and no long waits: every detail of your visit is arranged before you arrive.",
+      "items": [
+        {
+          "num": "01",
+          "title": "Pick the service and the time online",
+          "desc": "Choose the treatment and a time that suits you from the available slots in under a minute."
+        },
+        {
+          "num": "02",
+          "title": "A calm check-up and an accurate diagnosis",
+          "desc": "We listen carefully, examine with modern equipment and give you a clear, simple treatment plan."
+        },
+        {
+          "num": "03",
+          "title": "Comfortable treatment and WhatsApp follow-up",
+          "desc": "We start on time, and after the session we stay in touch on WhatsApp until you feel fully at ease."
+        }
+      ]
+    },
+    "quickBook": {
+      "serviceLabel": "Service",
+      "servicePlaceholder": "Choose a service",
+      "dayLabel": "Date",
+      "dayPlaceholder": "Choose a day",
+      "phoneLabel": "Mobile",
+      "phonePlaceholder": "Mobile number",
+      "submit": "Book your appointment"
+    },
+    "footer": {
+      "quickLinks": "Quick links",
+      "servicesTitle": "Services",
+      "contactTitle": "Contact us",
+      "description": "Smile makers. A complete dental clinic in the heart of Sheikh Zayed.",
+      "rights": "All rights reserved — Sorriso Clinics",
+      "privacy": "Privacy policy",
+      "terms": "Terms",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp"
     }
   },
   "admin": {

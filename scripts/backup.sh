@@ -6,6 +6,8 @@
 #
 # To reuse this for another project change only the CONFIG block below.
 set -euo pipefail
+# Keep dumps and volume archives owner-only, even though the runner is the only reader.
+umask 077
 
 # ---- CONFIG -----------------------------------------------------------------
 APP_DIR="${APP_DIR:-/opt/apps/projects/sorriso}"

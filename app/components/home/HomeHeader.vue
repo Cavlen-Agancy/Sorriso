@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { Menu, X } from 'lucide-vue-next'
-
-const props = withDefaults(defineProps<{
-  overLight?: boolean
-}>(), {
-  overLight: false,
-})
+import { Menu, X, MessageCircle } from 'lucide-vue-next'
 
 const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigger', () => {})
 
@@ -13,28 +7,44 @@ const drawerOpen = ref(false)
 const scrolled = ref(false)
 
 const navLinks = [
-  { href: '#care', key: 'home.nav.care' },
-  { href: '#experience', key: 'home.nav.experience' },
+  { href: '#services', key: 'home.nav.services' },
+  { href: '#team', key: 'home.nav.team' },
+  { href: '#why', key: 'home.nav.why' },
   { href: '#first-visit', key: 'home.nav.firstVisit' },
   { href: '#rating', key: 'home.nav.rating' },
 ]
 
+const { data: contact } = await useFetch<{ contactWhatsapp?: string | null }>('/api/settings/contact', {
+  key: 'home-header-contact',
+  default: () => ({}),
+  lazy: true,
+  server: false,
+})
+
+const whatsappHref = computed(() => {
+  const raw = String(contact.value?.contactWhatsapp || '').replace(/[^0-9]/g, '')
+  if (!raw) return ''
+  return `https://wa.me/${raw.startsWith('20') ? raw : `20${raw.replace(/^0/, '')}`}`
+})
+
 function onScroll() {
-  scrolled.value = window.scrollY > 40
+  scrolled.value = window.scrollY > 12
 }
 
 function scrollToTarget(href: string) {
   drawerOpen.value = false
   const el = document.querySelector(href)
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 function handleBookClick() {
   drawerOpen.value = false
   triggerBooking()
 }
+
+watch(drawerOpen, (open) => {
+  if (typeof document !== 'undefined') document.body.style.overflow = open ? 'hidden' : ''
+})
 
 onMounted(() => {
   onScroll()
@@ -43,61 +53,57 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  if (typeof document !== 'undefined') document.body.style.overflow = ''
 })
 </script>
 
 <template>
   <header
-    class="pointer-events-none fixed inset-x-0 top-0 z-50 transition-all duration-300"
-    :class="[
-      scrolled ? 'px-4 pt-3 sm:px-6 sm:pt-4' : 'px-4 pt-4 sm:px-8 sm:pt-5',
-      scrolled
-        ? props.overLight
-          ? 'bg-gradient-to-b from-sorriso-ivory/95 via-sorriso-ivory/70 to-transparent pb-1'
-          : 'bg-gradient-to-b from-sorriso-navy/95 via-sorriso-navy/70 to-transparent pb-1'
-        : '',
-    ]"
+    class="sticky top-0 z-50 border-b transition-colors duration-200"
+    :class="scrolled ? 'border-line/80 bg-paper/95 backdrop-blur-md' : 'border-transparent bg-paper'"
   >
-    <div
-      class="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-4 transition-all duration-300"
-      :class="scrolled
-        ? props.overLight
-          ? 'rounded-full bg-sorriso-ivory/95 px-5 py-2.5 text-sorriso-ink shadow-[0_12px_30px_-12px_rgba(11,31,43,0.2)] backdrop-blur-xl sm:px-7'
-          : 'rounded-full bg-sorriso-navy/92 px-5 py-2.5 text-sorriso-ivory shadow-[0_12px_30px_-12px_rgba(11,31,43,0.5)] backdrop-blur-xl sm:px-7'
-        : 'rounded-full bg-transparent px-2 py-1.5 text-sorriso-ivory sm:px-3'"
-    >
-      <a
-        href="#hero"
-        class="flex shrink-0 items-center rounded-full py-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sorriso-yellow"
+    <div class="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+      <NuxtLink
+        to="/"
+        class="flex shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
         :aria-label="$t('home.brand.name')"
-        @click.prevent="scrollToTarget('#hero')"
       >
         <img
-          :src="scrolled && props.overLight ? '/brand/logo-black-transparent-small.png' : '/brand/logo-white-transparent-small.png'"
+          src="/brand/logo-black-transparent-small.png"
           :alt="$t('home.brand.name')"
-          class="h-8 w-auto object-contain sm:h-9"
+          class="h-9 w-auto object-contain sm:h-10"
+          width="150"
+          height="40"
         >
-      </a>
+      </NuxtLink>
 
-      <nav class="hidden items-center gap-1 lg:flex" aria-label="التنقل الرئيسي">
+      <nav class="hidden items-center gap-7 lg:flex" :aria-label="$t('home.brand.name')">
         <a
           v-for="item in navLinks"
           :key="item.href"
           :href="item.href"
-          class="rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sorriso-yellow"
-          :class="scrolled && props.overLight
-            ? 'text-sorriso-ink hover:bg-sorriso-navy/5 hover:text-sorriso-blue'
-            : 'text-sorriso-ivory/90 hover:bg-white/10 hover:text-white'"
+          class="text-[15px] font-semibold text-ink/80 transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           @click.prevent="scrollToTarget(item.href)"
         >
           {{ $t(item.key) }}
         </a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
+        <a
+          v-if="whatsappHref"
+          :href="whatsappHref"
+          target="_blank"
+          rel="noopener"
+          class="hidden h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand-blue hover:text-brand-blue sm:inline-flex"
+          :aria-label="$t('home.nav.whatsapp')"
+        >
+          <MessageCircle class="h-5 w-5" aria-hidden="true" />
+        </a>
+
         <button
           type="button"
-          class="inline-flex items-center justify-center rounded-full bg-sorriso-yellow px-5 py-2.5 text-xs font-extrabold text-sorriso-navy shadow-[0_10px_24px_-12px_rgba(11,31,43,0.5)] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-sorriso-yellow px-6 text-sm font-extrabold text-ink shadow-[0_10px_24px_-14px_rgba(15,35,48,0.55)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           @click="handleBookClick"
         >
           {{ $t('home.nav.bookNow') }}
@@ -105,16 +111,13 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sorriso-yellow lg:hidden"
-          :class="scrolled && props.overLight
-            ? 'bg-sorriso-navy/10 text-sorriso-ink hover:bg-sorriso-navy/15'
-            : 'bg-white/10 text-white hover:bg-white/20'"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-brand-blue hover:text-brand-blue lg:hidden"
           :aria-expanded="drawerOpen"
           :aria-label="drawerOpen ? $t('home.nav.closeMenu') : $t('home.nav.openMenu')"
           @click="drawerOpen = !drawerOpen"
         >
-          <X v-if="drawerOpen" class="h-5 w-5" />
-          <Menu v-else class="h-5 w-5" />
+          <X v-if="drawerOpen" class="h-5 w-5" aria-hidden="true" />
+          <Menu v-else class="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -127,31 +130,27 @@ onBeforeUnmount(() => {
       leave-from-class="opacity-100 translate-y-0"
       leave-to-class="opacity-0 -translate-y-2"
     >
-      <div
-        v-if="drawerOpen"
-        class="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-3xl bg-sorriso-navy p-5 text-sorriso-ivory shadow-[0_12px_30px_-12px_rgba(11,31,43,0.5)] lg:hidden"
-      >
-        <div class="flex flex-col gap-1">
+      <div v-if="drawerOpen" class="border-t border-line bg-paper px-5 pb-6 pt-3 lg:hidden">
+        <nav class="flex flex-col" :aria-label="$t('home.brand.name')">
           <a
             v-for="item in navLinks"
             :key="item.href"
             :href="item.href"
-            class="rounded-2xl px-4 py-3 text-base font-bold text-sorriso-ivory transition-colors hover:bg-white/10 hover:text-sorriso-yellow focus-visible:outline focus-visible:outline-2 focus-visible:outline-sorriso-yellow"
+            class="rounded-xl px-3 py-3 text-base font-semibold text-ink transition-colors hover:bg-sand"
             @click.prevent="scrollToTarget(item.href)"
           >
             {{ $t(item.key) }}
           </a>
-        </div>
-
-        <div class="mt-4 border-t border-white/10 pt-4">
-          <button
-            type="button"
-            class="w-full rounded-full bg-sorriso-yellow py-3 text-sm font-black text-sorriso-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-            @click="handleBookClick"
+          <a
+            v-if="whatsappHref"
+            :href="whatsappHref"
+            target="_blank"
+            rel="noopener"
+            class="rounded-xl px-3 py-3 text-base font-semibold text-brand-blue"
           >
-            {{ $t('home.hero.ctaPrimary') }}
-          </button>
-        </div>
+            {{ $t('home.nav.whatsapp') }}
+          </a>
+        </nav>
       </div>
     </Transition>
   </header>
