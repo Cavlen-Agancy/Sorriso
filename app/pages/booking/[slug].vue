@@ -338,7 +338,7 @@ async function createBooking() {
 <template>
   <div class="min-h-[100dvh] bg-paper text-ink dark:bg-bg dark:text-white">
     <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-muted dark:text-blue-100/80" aria-label="Breadcrumb">
+      <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-muted dark:text-blue-100/80" :aria-label="t('bkg.breadcrumb')">
         <NuxtLink :to="localePath('/')" class="transition-colors hover:text-brand-blue dark:hover:text-accent">{{ t('nav.home') }}</NuxtLink>
         <span class="text-ink-muted/50 dark:text-blue-100/40" aria-hidden="true">/</span>
         <NuxtLink :to="localePath('/services')" class="transition-colors hover:text-brand-blue dark:hover:text-accent">{{ t('nav.services') }}</NuxtLink>
@@ -347,7 +347,7 @@ async function createBooking() {
       </nav>
 
       <!-- 4-Step Progress Indicator -->
-      <ol class="relative mx-auto mb-10 grid max-w-xl grid-cols-4 px-2" aria-label="Booking progress">
+      <ol class="relative mx-auto mb-10 grid max-w-xl grid-cols-4 px-2" :aria-label="t('bkg.progress')">
         <div class="absolute left-10 right-10 top-4 -translate-y-1/2 h-[2px] bg-line dark:bg-white/15" aria-hidden="true" />
         <li class="relative z-10 flex flex-col items-center text-center">
           <div class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white shadow-xs">
@@ -510,7 +510,7 @@ async function createBooking() {
               <button
                 type="button"
                 :disabled="!canPrevWeek"
-                aria-label="Previous 7 days"
+                :aria-label="t('bkg.prevWeek')"
                 class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-sand/40 text-ink transition hover:border-brand-blue disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-bg/50 dark:text-white"
                 @click="shiftWindow(-7)"
               >
@@ -537,7 +537,7 @@ async function createBooking() {
               <button
                 type="button"
                 :disabled="!canNextWeek"
-                aria-label="Next 7 days"
+                :aria-label="t('bkg.nextWeek')"
                 class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-sand/40 text-ink transition hover:border-brand-blue disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-bg/50 dark:text-white"
                 @click="shiftWindow(7)"
               >

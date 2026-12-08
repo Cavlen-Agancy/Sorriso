@@ -1178,6 +1178,10 @@
     "assigned": "Assigned"
   },
   "bkg": {
+    "breadcrumb": "Breadcrumb",
+    "progress": "Booking progress",
+    "prevWeek": "Previous 7 days",
+    "nextWeek": "Next 7 days",
     "errNamePhone": "Name and phone are required.",
     "errEmail": "Please enter a valid email address.",
     "errPickSlot": "Please pick a slot first.",
