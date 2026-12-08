@@ -605,7 +605,7 @@ async function createBooking() {
                   name="customerName"
                   autocomplete="name"
                   spellcheck="false"
-                  placeholder="Your full name"
+                  :placeholder="t('bkg.namePlaceholder')"
                   class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
               </label>
@@ -631,7 +631,7 @@ async function createBooking() {
                   name="customerEmail"
                   autocomplete="email"
                   spellcheck="false"
-                  placeholder="name@example.com"
+                  :placeholder="t('bkg.emailPlaceholder')"
                   dir="ltr"
                   class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
@@ -643,7 +643,7 @@ async function createBooking() {
                   v-model="form.note"
                   type="text"
                   name="customerNote"
-                  placeholder="Any symptom or preference"
+                  :placeholder="t('bkg.notesPlaceholder')"
                   class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
               </label>
@@ -664,9 +664,9 @@ async function createBooking() {
               />
               <span id="booking-consent-hint" class="text-xs leading-relaxed text-ink-muted dark:text-blue-100/90">
                 {{ t('booking.consentAgree') }}
-                <span class="font-semibold text-brand-blue dark:text-accent">{{ t('bkg.terms') }}</span>
+                <NuxtLink to="/terms" target="_blank" class="font-semibold text-brand-blue underline underline-offset-2 dark:text-accent">{{ t('bkg.terms') }}</NuxtLink>
                 {{ t('booking.consentAnd') }}
-                <span class="font-semibold text-brand-blue dark:text-accent">{{ t('bkg.privacy') }}</span>.
+                <NuxtLink to="/privacy" target="_blank" class="font-semibold text-brand-blue underline underline-offset-2 dark:text-accent">{{ t('bkg.privacy') }}</NuxtLink>.
               </span>
             </label>
 
@@ -679,7 +679,7 @@ async function createBooking() {
                 class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-yellow px-8 text-sm font-bold text-ink shadow-sm transition hover:bg-yellow-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
                 @click="createBooking"
               >
-                <span>{{ creating ? 'Confirming…' : 'Book Appointment' }}</span>
+                <span>{{ creating ? t('bkg.submitting') : t('bkg.submit') }}</span>
               </button>
 
               <a
@@ -743,7 +743,7 @@ async function createBooking() {
 
               <div class="mt-5 flex items-start gap-2 border-t border-line pt-4 text-xs text-ink-muted dark:border-white/10 dark:text-blue-100/80">
                 <MapPin class="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-blue dark:text-accent" aria-hidden="true" />
-                <span>The Gate Plaza Mall, Sheikh Zayed City</span>
+                <span>{{ t('booking.addressLine') }}</span>
               </div>
 
               <a

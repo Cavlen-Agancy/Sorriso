@@ -103,13 +103,14 @@ const dayOptions = computed(() => {
   })
 })
 
-const selectedDay = useState<string>('home-booking-day', () => todayInZone(DEFAULT_SALON_TIMEZONE))
-const selectedPeriod = useState<'morning' | 'noon' | 'evening'>('home-booking-period', () => 'evening')
+const selectedDay = useState<string>('home-booking-day', () => '')
+const selectedPeriod = useState<'morning' | 'noon' | 'evening' | ''>('home-booking-period', () => '')
 const selectedSlot = useState<string>('home-booking-slot', () => '')
 const customerName = useState<string>('home-booking-name', () => '')
 const customerPhone = useState<string>('home-booking-phone', () => '')
-const acceptConsent = useState<boolean>('home-booking-consent', () => true)
+const acceptConsent = useState<boolean>('home-booking-consent', () => false)
 
+const nearestPicked = ref(false)
 const slotsLoading = ref(false)
 const liveSlots = ref<{ startsAt: string, hour: number, label: string }[]>([])
 const availabilityTimezone = ref(DEFAULT_SALON_TIMEZONE)
@@ -168,6 +169,7 @@ async function fetchAvailability() {
 }
 
 const filteredSlots = computed(() => {
+  if (!selectedPeriod.value) return liveSlots.value
   const inPeriod = liveSlots.value.filter((s) => {
     if (selectedPeriod.value === 'morning') return s.hour < 12
     if (selectedPeriod.value === 'noon') return s.hour >= 12 && s.hour < 17
@@ -177,12 +179,19 @@ const filteredSlots = computed(() => {
 })
 
 function syncSlotToPeriod() {
-  const first = filteredSlots.value[0]
-  if (first && !filteredSlots.value.some(s => s.startsAt === selectedSlot.value)) {
-    selectedSlot.value = first.startsAt
-  } else if (!first) {
+  if (!filteredSlots.value.some(s => s.startsAt === selectedSlot.value)) {
     selectedSlot.value = ''
   }
+}
+
+async function pickNearest() {
+  nearestPicked.value = true
+  if (!selectedDay.value) selectedDay.value = todayInZone(DEFAULT_SALON_TIMEZONE)
+  await fetchAvailability()
+  const first = liveSlots.value[0]
+  if (!first) return
+  selectedPeriod.value = first.hour < 12 ? 'morning' : first.hour < 17 ? 'noon' : 'evening'
+  selectedSlot.value = first.startsAt
 }
 
 watch([selectedService, selectedDay], () => {
@@ -341,6 +350,48 @@ async function handleSubmit() {
   }
 }
 
+const activeServiceDuration = computed(() => {
+  return serviceOptions.value.find(s => s.slug === selectedService.value)?.durationMin ?? 0
+})
+
+const successWhenLabel = computed(() => {
+  const iso = bookingResult.value?.startsAt
+  if (iso) {
+    try {
+      return new Intl.DateTimeFormat('ar-EG', {
+        weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit',
+        timeZone: availabilityTimezone.value,
+      }).format(new Date(iso))
+    } catch { /* fall through */ }
+  }
+  const day = dayCards.value.find(d => d.dateStr === selectedDay.value)
+  const slot = liveSlots.value.find(s => s.startsAt === selectedSlot.value)
+  return [day?.top, day?.bottom, slot?.label].filter(Boolean).join(' · ')
+})
+
+function saveIcs() {
+  if (typeof window === 'undefined' || !bookingResult.value?.startsAt) return
+  const start = new Date(bookingResult.value.startsAt)
+  const end = new Date(start.getTime() + (activeServiceDuration.value || 30) * 60000)
+  const stamp = (d: Date) => `${d.toISOString().replace(/[-:]/g, '').split('.')[0]}Z`
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sorriso Clinics//Booking//AR', 'BEGIN:VEVENT',
+    `UID:${bookingResult.value?.bookingNumber || Date.now()}@sorrisoclinics`,
+    `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
+    `SUMMARY:${bookingResult.value?.serviceLabel || 'Sorriso'} - Sorriso Clinics`,
+    'END:VEVENT', 'END:VCALENDAR',
+  ].join('\r\n')
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `sorriso-${bookingResult.value?.bookingNumber || 'appointment'}.ics`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  URL.revokeObjectURL(url)
+}
+
 function resetBooking() {
   bookingResult.value = null
   errorMessage.value = ''
@@ -388,7 +439,30 @@ function resetBooking() {
           {{ $t('home.booking.successFallbackNote') }}
         </p>
 
+        <dl v-if="bookingResult.mode === 'booking'" class="mt-5 space-y-2 rounded-2xl border border-line bg-paper px-4 py-3.5 text-start">
+          <div class="flex items-start justify-between gap-3">
+            <dt class="shrink-0 text-[12px] font-bold text-ink/50">{{ $t('home.booking.successService') }}</dt>
+            <dd class="text-[13px] font-bold text-ink">{{ bookingResult.serviceLabel }}</dd>
+          </div>
+          <div v-if="successWhenLabel" class="flex items-start justify-between gap-3">
+            <dt class="shrink-0 text-[12px] font-bold text-ink/50">{{ $t('home.booking.successWhen') }}</dt>
+            <dd class="text-[13px] font-bold text-ink">{{ successWhenLabel }}</dd>
+          </div>
+        </dl>
+
+        <p v-if="bookingResult.mode === 'booking'" class="mt-4 text-[13px] font-semibold leading-relaxed text-ink/60">
+          {{ $t('home.booking.successNote') }}
+        </p>
+
         <div class="mt-6 flex flex-col gap-2.5">
+          <button
+            v-if="bookingResult.mode === 'booking' && bookingResult.startsAt"
+            type="button"
+            class="inline-flex h-12 w-full items-center justify-center rounded-full bg-sorriso-yellow px-5 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:shadow-lg"
+            @click="saveIcs"
+          >
+            {{ $t('home.booking.saveIcs') }}
+          </button>
           <a
             v-if="whatsappUrl"
             :href="whatsappUrl"
@@ -456,7 +530,22 @@ function resetBooking() {
               <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">٢</span>
               <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionDay') }} <span class="text-[12px] font-bold text-muted">· {{ monthLabel }}</span></h3>
             </header>
-            <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
+            <button
+              type="button"
+              class="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl border border-dashed px-4 py-3 text-start transition-all duration-200"
+              :class="nearestPicked
+                ? 'border-ink bg-ink text-paper'
+                : 'border-ink/25 bg-sand/40 text-ink hover:border-ink/40 hover:bg-sand'"
+              @click="pickNearest"
+            >
+              <span class="min-w-0">
+                <span class="block text-[14px] font-black leading-tight">{{ $t('home.booking.nearest') }}</span>
+                <span class="mt-0.5 block text-[12px] font-semibold opacity-60">{{ $t('home.booking.nearestHint') }}</span>
+              </span>
+              <Check v-if="nearestPicked" class="h-4 w-4 shrink-0 text-sorriso-yellow" aria-hidden="true" />
+              <Sparkles v-else class="h-4 w-4 shrink-0 opacity-40" aria-hidden="true" />
+            </button>
+            <div class="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-7">
               <button
                 v-for="day in dayCards"
                 :key="day.dateStr"
@@ -465,7 +554,7 @@ function resetBooking() {
                 :class="selectedDay === day.dateStr
                   ? 'border-ink bg-ink text-paper shadow-[0_12px_24px_-18px_rgba(15,35,48,0.8)]'
                   : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-sand/40'"
-                @click="selectedDay = day.dateStr"
+                @click="selectedDay = day.dateStr; nearestPicked = false"
               >
                 <span class="whitespace-nowrap text-[11px] font-bold opacity-70">{{ day.top }}</span>
                 <span class="whitespace-nowrap text-[14px] font-black leading-none">{{ day.bottom }}</span>
@@ -488,7 +577,7 @@ function resetBooking() {
                 :class="selectedPeriod === p.id
                   ? 'bg-paper text-ink shadow-[0_8px_18px_-14px_rgba(15,35,48,0.7)]'
                   : 'text-ink/55 hover:text-ink'"
-                @click="selectedPeriod = p.id"
+                @click="selectedPeriod = p.id; nearestPicked = false"
               >
                 {{ p.label }}
               </button>
@@ -502,7 +591,11 @@ function resetBooking() {
               <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionSlot') }}</h3>
             </header>
 
-            <div v-if="slotsLoading" class="mt-3 flex items-center gap-2 rounded-2xl border border-line bg-sand/40 px-4 py-3.5 text-[14px] text-ink/60">
+            <div v-if="!selectedDay" class="mt-3 rounded-2xl border border-dashed border-line bg-sand/30 px-4 py-3.5 text-[13px] font-semibold text-ink/60">
+              {{ $t('home.booking.pickDayFirst') }}
+            </div>
+
+            <div v-else-if="slotsLoading" class="mt-3 flex items-center gap-2 rounded-2xl border border-line bg-sand/40 px-4 py-3.5 text-[14px] text-ink/60">
               <Loader2 class="h-4 w-4 animate-spin text-brand-blue" aria-hidden="true" />
               <span>{{ $t('home.booking.loadingSlots') }}</span>
             </div>
@@ -516,7 +609,7 @@ function resetBooking() {
                 :class="selectedSlot === slot.startsAt
                   ? 'border-transparent bg-sorriso-yellow text-ink shadow-[0_10px_20px_-16px_rgba(252,206,12,0.9)]'
                   : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25'"
-                @click="selectedSlot = slot.startsAt"
+                @click="selectedSlot = slot.startsAt; nearestPicked = false"
               >
                 {{ slot.label }}
               </button>
@@ -582,7 +675,17 @@ function resetBooking() {
                   type="checkbox"
                   class="mt-0.5 h-4 w-4 shrink-0 rounded border-line accent-[#fcce0c]"
                 >
-                <span>{{ $t('home.booking.consentLabel') }}</span>
+                <span>
+                  {{ $t('home.booking.consentPrefix') }}<NuxtLink
+                    to="/terms"
+                    target="_blank"
+                    class="font-bold text-brand-blue underline underline-offset-2 hover:text-ink"
+                  >{{ $t('home.booking.consentTerms') }}</NuxtLink>{{ $t('home.booking.consentAnd') }}<NuxtLink
+                    to="/privacy"
+                    target="_blank"
+                    class="font-bold text-brand-blue underline underline-offset-2 hover:text-ink"
+                  >{{ $t('home.booking.consentPrivacy') }}</NuxtLink>
+                </span>
               </label>
             </div>
           </section>
@@ -591,6 +694,11 @@ function resetBooking() {
 
       <!-- Sticky footer -->
       <div class="border-t border-line bg-paper px-5 py-4 sm:px-7">
+        <div v-if="selectedService" class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-ink/55">
+          <span v-if="activeServiceDuration">{{ $t('home.booking.summaryDuration', { n: activeServiceDuration }) }}</span>
+          <span v-if="activeServiceDuration" aria-hidden="true">·</span>
+          <span>{{ $t('home.booking.summaryCancel') }}</span>
+        </div>
         <div
           v-if="errorMessage"
           role="alert"

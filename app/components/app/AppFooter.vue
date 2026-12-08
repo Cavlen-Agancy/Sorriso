@@ -148,8 +148,8 @@ const displayedServices = computed(() => (footerServices.value || []).slice(0, 5
               </div>
               <div>
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-blue-100/60">{{ t('footer.phone') }}</span>
-                <a :href="`tel:${general?.contactPhone1 || '01002263800'}`" :aria-label="t('footer.callAria')" dir="ltr" class="font-mono text-sm text-white transition-colors hover:text-brand-yellow">
-                  {{ general?.contactPhone1 || '01002263800' }}
+                <a v-if="general?.contactPhone1" :href="`tel:${general.contactPhone1}`" :aria-label="t('footer.callAria')" dir="ltr" class="font-mono text-sm text-white transition-colors hover:text-brand-yellow">
+                  {{ general.contactPhone1 }}
                 </a>
               </div>
             </li>
@@ -160,8 +160,8 @@ const displayedServices = computed(() => (footerServices.value || []).slice(0, 5
               </div>
               <div>
                 <span class="block text-[11px] font-semibold uppercase tracking-wider text-blue-100/60">WhatsApp</span>
-                <a :href="`https://wa.me/${toWhatsAppIntl(general?.contactWhatsapp || general?.contactPhone1 || '201002263800')}`" target="_blank" rel="noopener noreferrer" :aria-label="t('footer.whatsappAria')" dir="ltr" class="font-mono text-sm text-white transition-colors hover:text-brand-yellow">
-                  {{ general?.contactWhatsapp || '01002263800' }}
+                <a v-if="general?.contactWhatsapp || general?.contactPhone1" :href="`https://wa.me/${toWhatsAppIntl(general?.contactWhatsapp || general?.contactPhone1 || '')}`" target="_blank" rel="noopener noreferrer" :aria-label="t('footer.whatsappAria')" dir="ltr" class="font-mono text-sm text-white transition-colors hover:text-brand-yellow">
+                  {{ general?.contactWhatsapp || general?.contactPhone1 }}
                 </a>
               </div>
             </li>

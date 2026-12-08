@@ -115,7 +115,23 @@
       "sectionDay": "اليوم",
       "sectionPeriod": "الفترة",
       "sectionSlot": "الساعة",
-      "sectionDetails": "بياناتك"
+      "sectionDetails": "بياناتك",
+      "nearest": "أقرب ميعاد متاح",
+      "nearestHint": "هنختارلك أول ميعاد فاضي",
+      "pickDayFirst": "اختار اليوم الأول عشان تشوف المواعيد المتاحة",
+      "consentPrefix": "أوافق على ",
+      "consentTerms": "الشروط والأحكام",
+      "consentAnd": " و",
+      "consentPrivacy": "سياسة الخصوصية",
+      "successNote": "هنأكد الحجز على واتساب خلال ساعة عمل.",
+      "successService": "الخدمة",
+      "successWhen": "الموعد",
+      "successStaff": "الطبيب",
+      "saveIcs": "احفظ الموعد",
+      "callUs": "كلمنا",
+      "summaryDuration": "المدة {n} دقيقة",
+      "summaryCancel": "إلغاء مجاني قبل ٢٤ ساعة",
+      "askPriceWhatsapp": "اسأل عن السعر على واتساب"
     },
     "family": {
       "eyebrow": "لمن نعتني؟",
@@ -787,7 +803,8 @@
     "consentRequired": "من فضلك وافق على الشروط والأحكام وسياسة الخصوصية.",
     "morning": "صباحًا",
     "afternoon": "بعد الظهر",
-    "selectSlot": "اختر موعدًا"
+    "selectSlot": "اختر موعدًا",
+    "addressLine": "ذا جيت بلازا مول، الشيخ زايد، الجيزة"
   },
   "reminders": {
     "title": "التذكيرات المستحقة",
@@ -1304,6 +1321,11 @@
     "time": "الوقت",
     "date": "التاريخ",
     "today": "النهارده",
-    "tomorrow": "بكرة"
+    "tomorrow": "بكرة",
+    "namePlaceholder": "الاسم الكامل",
+    "emailPlaceholder": "name@example.com",
+    "notesPlaceholder": "أي أعراض أو ملاحظات",
+    "submit": "تأكيد الحجز",
+    "submitting": "بيتم التأكيد…"
   }
 }

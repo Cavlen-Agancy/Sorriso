@@ -66,7 +66,19 @@ watch(bookingSheetOpen, async (open) => {
   }
 })
 
+const showMobileBar = ref(false)
+function onPageScroll() {
+  if (typeof window === 'undefined') return
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  showMobileBar.value = max > 0 && window.scrollY / max >= 0.6
+}
+onMounted(() => {
+  onPageScroll()
+  window.addEventListener('scroll', onPageScroll, { passive: true })
+})
+
 onBeforeUnmount(() => {
+  if (import.meta.client) window.removeEventListener('scroll', onPageScroll)
   if (import.meta.client) {
     window.removeEventListener('keydown', handleDialogKeydown)
     document.body.style.overflow = ''
@@ -76,7 +88,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="pageRoot" class="relative overflow-x-clip bg-paper">
+  <div ref="pageRoot" class="relative overflow-x-clip bg-paper pb-16 lg:pb-0">
     <HomeHero />
     <HomeCareRows />
     <HomeServicesGrid />
@@ -87,16 +99,25 @@ onBeforeUnmount(() => {
     <HomeFinalCta />
 
     <!-- MOBILE STICKY BOOKING BAR (< lg) -->
-    <div class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-xl lg:hidden">
+    <Transition
+      enter-active-class="transition duration-300 ease-out"
+      enter-from-class="translate-y-full opacity-0"
+      enter-to-class="translate-y-0 opacity-100"
+      leave-active-class="transition duration-200 ease-in"
+      leave-from-class="translate-y-0 opacity-100"
+      leave-to-class="translate-y-full opacity-0"
+    >
+    <div v-if="showMobileBar" class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-2 backdrop-blur-xl lg:hidden">
       <button
         type="button"
-        class="flex w-full items-center justify-center gap-2 rounded-full bg-sorriso-yellow py-3.5 text-sm font-black text-ink shadow-[0_12px_30px_-14px_rgba(15,35,48,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+        class="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-sorriso-yellow text-sm font-black text-ink shadow-[0_12px_30px_-14px_rgba(15,35,48,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
         @click="triggerBooking()"
       >
         <CalendarCheck class="h-4 w-4" aria-hidden="true" />
         <span>{{ $t('home.nav.bookNow') }}</span>
       </button>
     </div>
+    </Transition>
 
     <!-- ACCESSIBLE BOOKING MODAL / BOTTOM SHEET (All CTAs open this) -->
     <Transition

@@ -289,7 +289,23 @@
       "sectionDay": "Day",
       "sectionPeriod": "Time of day",
       "sectionSlot": "Time",
-      "sectionDetails": "Your details"
+      "sectionDetails": "Your details",
+      "nearest": "Nearest available",
+      "nearestHint": "We'll pick the first free slot",
+      "pickDayFirst": "Pick a day to see available times",
+      "consentPrefix": "I agree to the ",
+      "consentTerms": "terms and conditions",
+      "consentAnd": " and ",
+      "consentPrivacy": "privacy policy",
+      "successNote": "We'll confirm your booking on WhatsApp within one working hour.",
+      "successService": "Service",
+      "successWhen": "Appointment",
+      "successStaff": "Doctor",
+      "saveIcs": "Save appointment",
+      "callUs": "Call us",
+      "summaryDuration": "{n} minutes",
+      "summaryCancel": "Free cancellation up to 24 hours before",
+      "askPriceWhatsapp": "Ask about the price on WhatsApp"
     }
   },
   "admin": {
@@ -658,7 +674,8 @@
     "consentRequired": "Please accept the Terms & Conditions and the Privacy Policy.",
     "morning": "Morning",
     "afternoon": "Afternoon",
-    "selectSlot": "Select a slot"
+    "selectSlot": "Select a slot",
+    "addressLine": "The Gate Plaza Mall, Sheikh Zayed City"
   },
   "reminders": {
     "title": "Due Reminders",
@@ -1175,6 +1192,11 @@
     "time": "Time",
     "date": "Date",
     "today": "Today",
-    "tomorrow": "Tomorrow"
+    "tomorrow": "Tomorrow",
+    "namePlaceholder": "Your full name",
+    "emailPlaceholder": "name@example.com",
+    "notesPlaceholder": "Any symptom or preference",
+    "submit": "Confirm booking",
+    "submitting": "Confirming…"
   }
 }

@@ -31,7 +31,7 @@ const whatsappHref = computed(() => {
 })
 
 function onScroll() {
-  scrolled.value = window.scrollY > 12
+  scrolled.value = window.scrollY > 80
 }
 
 function scrollToTarget(href: string) {
@@ -67,11 +67,13 @@ onBeforeUnmount(() => {
 <template>
   <header
     class="sticky top-0 z-50 border-b transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-    :class="scrolled ? 'border-line/80 bg-paper/92 shadow-[0_10px_30px_-24px_rgba(15,35,48,0.5)] backdrop-blur-md' : 'border-transparent bg-paper'"
+    :class="scrolled
+      ? 'is-scrolled border-line bg-paper shadow-[0_6px_18px_-14px_rgba(15,35,48,0.45)]'
+      : 'border-transparent bg-paper'"
   >
     <div
       class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8"
-      :class="scrolled ? 'h-[60px]' : 'h-[72px]'"
+      :class="scrolled ? 'h-[56px] sm:h-[60px]' : 'h-[64px] sm:h-[72px]'"
     >
       <NuxtLink
         to="/"
@@ -81,7 +83,7 @@ onBeforeUnmount(() => {
         <img
           src="/brand/logo-black-transparent-small.png"
           :alt="$t('home.brand.name')"
-          class="h-9 w-auto object-contain sm:h-10"
+          class="h-8 w-auto object-contain sm:h-10"
           width="150"
           height="40"
         >
