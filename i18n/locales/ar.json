@@ -1323,7 +1323,7 @@
     "today": "النهارده",
     "tomorrow": "بكرة",
     "namePlaceholder": "الاسم الكامل",
-    "emailPlaceholder": "name@example.com",
+    "emailPlaceholder": "name{'@'}example.com",
     "notesPlaceholder": "أي أعراض أو ملاحظات",
     "submit": "تأكيد الحجز",
     "submitting": "بيتم التأكيد…"

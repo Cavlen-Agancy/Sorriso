@@ -1194,7 +1194,7 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "namePlaceholder": "Your full name",
-    "emailPlaceholder": "name@example.com",
+    "emailPlaceholder": "name{'@'}example.com",
     "notesPlaceholder": "Any symptom or preference",
     "submit": "Confirm booking",
     "submitting": "Confirming…"
