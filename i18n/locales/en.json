@@ -305,7 +305,9 @@
       "callUs": "Call us",
       "summaryDuration": "{n} minutes",
       "summaryCancel": "Free cancellation up to 24 hours before",
-      "askPriceWhatsapp": "Ask about the price on WhatsApp"
+      "askPriceWhatsapp": "Ask about the price on WhatsApp",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month"
     }
   },
   "admin": {
@@ -581,7 +583,19 @@
     "dayAriaCount": "Bookings: {count}",
     "loadError": "Could not load the calendar.",
     "retry": "Retry",
-    "monthHint": "Select a day to open its schedule."
+    "monthHint": "Select a day to open its schedule.",
+    "confirmTitle": "Reception confirmation",
+    "confirmedAt": "Confirmed {date}",
+    "notConfirmed": "Not confirmed yet",
+    "confirmBtn": "Confirm booking",
+    "cancelBtn": "Cancel booking",
+    "cancelReason": "Cancellation reason (optional)",
+    "cancelSubmit": "Confirm cancellation",
+    "cancelBack": "Back",
+    "confirmSuccess": "Booking confirmed",
+    "cancelSuccess": "Booking cancelled and the patient was notified",
+    "confirmFailed": "Could not confirm the booking",
+    "cancelFailed": "Could not cancel the booking"
   },
   "mail": {
     "title": "Customer Emails",

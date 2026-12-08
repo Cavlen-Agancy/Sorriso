@@ -131,7 +131,9 @@
       "callUs": "كلمنا",
       "summaryDuration": "المدة {n} دقيقة",
       "summaryCancel": "إلغاء مجاني قبل ٢٤ ساعة",
-      "askPriceWhatsapp": "اسأل عن السعر على واتساب"
+      "askPriceWhatsapp": "اسأل عن السعر على واتساب",
+      "prevMonth": "الشهر السابق",
+      "nextMonth": "الشهر التالي"
     },
     "family": {
       "eyebrow": "لمن نعتني؟",
@@ -710,7 +712,19 @@
     "dayAriaCount": "الحجوزات: {count}",
     "loadError": "تعذّر تحميل التقويم.",
     "retry": "إعادة المحاولة",
-    "monthHint": "اختر يومًا لفتح جدوله."
+    "monthHint": "اختر يومًا لفتح جدوله.",
+    "confirmTitle": "تأكيد الاستقبال",
+    "confirmedAt": "مؤكد {date}",
+    "notConfirmed": "لسه متأكدش",
+    "confirmBtn": "تأكيد الحجز",
+    "cancelBtn": "إلغاء الحجز",
+    "cancelReason": "سبب الإلغاء (اختياري)",
+    "cancelSubmit": "تأكيد الإلغاء",
+    "cancelBack": "رجوع",
+    "confirmSuccess": "تم تسجيل تأكيد الحجز",
+    "cancelSuccess": "تم إلغاء الحجز وتم إبلاغ المريض",
+    "confirmFailed": "تعذّر تأكيد الحجز",
+    "cancelFailed": "تعذّر إلغاء الحجز"
   },
   "mail": {
     "title": "رسائل العملاء",

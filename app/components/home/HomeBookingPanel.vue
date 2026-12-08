@@ -111,6 +111,8 @@ const customerPhone = useState<string>('home-booking-phone', () => '')
 const acceptConsent = useState<boolean>('home-booking-consent', () => false)
 
 const nearestPicked = ref(false)
+const calendarMinDay = computed(() => todayInZone(DEFAULT_SALON_TIMEZONE))
+const calendarMaxDay = computed(() => addDaysToDayStr(calendarMinDay.value, 59))
 const slotsLoading = ref(false)
 const liveSlots = ref<{ startsAt: string, hour: number, label: string }[]>([])
 const availabilityTimezone = ref(DEFAULT_SALON_TIMEZONE)
@@ -545,22 +547,15 @@ function resetBooking() {
               <Check v-if="nearestPicked" class="h-4 w-4 shrink-0 text-sorriso-yellow" aria-hidden="true" />
               <Sparkles v-else class="h-4 w-4 shrink-0 opacity-40" aria-hidden="true" />
             </button>
-            <div class="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-7">
-              <button
-                v-for="day in dayCards"
-                :key="day.dateStr"
-                type="button"
-                class="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border px-1 transition-all duration-200"
-                :class="selectedDay === day.dateStr
-                  ? 'border-ink bg-ink text-paper shadow-[0_12px_24px_-18px_rgba(15,35,48,0.8)]'
-                  : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-sand/40'"
-                @click="selectedDay = day.dateStr; nearestPicked = false"
-              >
-                <span class="whitespace-nowrap text-[11px] font-bold opacity-70">{{ day.top }}</span>
-                <span class="whitespace-nowrap text-[14px] font-black leading-none">{{ day.bottom }}</span>
-              </button>
-            </div>
-          </section>
+            <BookingMonthCalendar
+              v-model="selectedDay"
+              class="mt-2.5"
+              compact
+              :min-day="calendarMinDay"
+              :max-day="calendarMaxDay"
+              @update:model-value="nearestPicked = false"
+            />
+            </section>
 
           <!-- 3 · Period -->
           <section>

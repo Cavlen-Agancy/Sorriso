@@ -373,6 +373,44 @@ async function assignTo(staffId: string) {
   catch (e: any) { toast.error(t('cal.error'), e?.data?.message || t('cal.assignFailed')) }
   finally { assigning.value = false }
 }
+const confirming = ref(false)
+const cancelOpen = ref(false)
+const cancelReason = ref('')
+const cancelling = ref(false)
+
+async function confirmCurrent() {
+  if (!panelId.value) return
+  confirming.value = true
+  try {
+    await $fetch(`/api/admin/bookings/${panelId.value}/confirm`, { method: 'POST' })
+    await Promise.all([refresh(), refreshDetail()])
+    toast.success(t('calendar.confirmSuccess'))
+  } catch (e: any) {
+    toast.error(t('cal.error'), e?.data?.message || t('calendar.confirmFailed'))
+  } finally {
+    confirming.value = false
+  }
+}
+
+async function cancelCurrent() {
+  if (!panelId.value) return
+  cancelling.value = true
+  try {
+    await $fetch(`/api/admin/bookings/${panelId.value}/cancel`, {
+      method: 'POST',
+      body: { reason: cancelReason.value.trim() || null },
+    })
+    cancelOpen.value = false
+    cancelReason.value = ''
+    await Promise.all([refresh(), refreshDetail()])
+    toast.success(t('calendar.cancelSuccess'))
+  } catch (e: any) {
+    toast.error(t('cal.error'), e?.data?.message || t('calendar.cancelFailed'))
+  } finally {
+    cancelling.value = false
+  }
+}
+
 const completing = ref(false)
 async function completeCurrent() {
   completing.value = true
@@ -782,6 +820,64 @@ async function saveManual() {
           >
             {{ t('staffBookings.markCompleted') }}
           </button>
+          <div class="rounded-lg border p-3" :style="{ borderColor: 'var(--color-border)' }">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <p class="font-bold">{{ t('calendar.confirmTitle') }}</p>
+              <span
+                class="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                :class="detailBooking.confirmedAt ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'"
+              >
+                {{ detailBooking.confirmedAt ? t('calendar.confirmedAt', { date: fmtDay(detailBooking.confirmedAt) }) : t('calendar.notConfirmed') }}
+              </span>
+            </div>
+            <div v-if="!cancelOpen" class="flex flex-wrap gap-2">
+              <button
+                v-if="!detailBooking.confirmedAt"
+                type="button"
+                :disabled="confirming"
+                class="h-10 rounded-md bg-emerald-600 px-4 text-xs font-bold text-white disabled:opacity-50"
+                @click="confirmCurrent"
+              >
+                {{ t('calendar.confirmBtn') }}
+              </button>
+              <button
+                type="button"
+                class="h-10 rounded-md border px-4 text-xs font-bold text-red-600 disabled:opacity-50 dark:text-red-400"
+                :style="{ borderColor: 'var(--color-border)' }"
+                @click="cancelOpen = true"
+              >
+                {{ t('calendar.cancelBtn') }}
+              </button>
+            </div>
+            <div v-else class="space-y-2">
+              <input
+                v-model="cancelReason"
+                type="text"
+                :placeholder="t('calendar.cancelReason')"
+                :aria-label="t('calendar.cancelReason')"
+                class="h-10 w-full rounded-md border bg-transparent px-2 text-xs"
+                :style="{ borderColor: 'var(--color-border)' }"
+              >
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  :disabled="cancelling"
+                  class="h-10 rounded-md bg-red-600 px-4 text-xs font-bold text-white disabled:opacity-50"
+                  @click="cancelCurrent"
+                >
+                  {{ t('calendar.cancelSubmit') }}
+                </button>
+                <button
+                  type="button"
+                  class="h-10 rounded-md border px-4 text-xs font-semibold"
+                  :style="{ borderColor: 'var(--color-border)' }"
+                  @click="cancelOpen = false"
+                >
+                  {{ t('calendar.cancelBack') }}
+                </button>
+              </div>
+            </div>
+          </div>
           <p class="text-[11px] text-neutral-400">{{ t('calendar.cancelNote') }}</p>
         </div>
       </div>

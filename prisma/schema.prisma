@@ -139,6 +139,8 @@ model Booking {
   source                  String    @default("ONLINE") // ONLINE | WALK_IN | WHATSAPP | PHONE (Roadmap Phase 5)
   locale                  String    @default("en") // customer message language (Roadmap Phase 7)
   manageToken             String?   @unique // unguessable self-service key for /booking/manage (Roadmap Phase 7/8)
+  confirmedAt             DateTime?
+  confirmedBy             String?
   cancelledAt             DateTime?
   cancelledBy             String? // CUSTOMER | ADMIN | STAFF | SYSTEM (Roadmap Phase 8)
   cancellationReason      String?   @db.Text

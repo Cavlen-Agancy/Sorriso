@@ -506,43 +506,12 @@ async function createBooking() {
               </label>
             </div>
 
-            <div class="mb-6 flex items-center gap-1.5">
-              <button
-                type="button"
-                :disabled="!canPrevWeek"
-                aria-label="Previous 7 days"
-                class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-sand/40 text-ink transition hover:border-brand-blue disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-bg/50 dark:text-white"
-                @click="shiftWindow(-7)"
-              >
-                <ChevronLeft class="h-4 w-4" aria-hidden="true" />
-              </button>
-
-              <div class="grid flex-1 grid-cols-4 gap-1.5 sm:grid-cols-7">
-                <button
-                  v-for="day in visibleDays"
-                  :key="day.iso"
-                  type="button"
-                  class="flex min-h-[64px] flex-col items-center justify-center rounded-xl border px-1.5 py-2 text-center transition active:scale-[0.97]"
-                  :class="date === day.iso
-                    ? 'border-brand-blue bg-brand-blue text-white shadow-xs dark:border-accent dark:bg-accent dark:text-ink'
-                    : 'border-line bg-sand/30 text-ink hover:border-brand-blue dark:border-white/10 dark:bg-bg/40 dark:text-white dark:hover:border-accent'"
-                  @click="date = day.iso"
-                >
-                  <span class="text-[10px] font-semibold uppercase tracking-wider opacity-80">{{ day.weekday }}</span>
-                  <span class="mt-0.5 text-base font-bold tabular-nums leading-none">{{ day.dayNum }}</span>
-                  <span class="mt-1 text-[10px] opacity-75">{{ day.tag }}</span>
-                </button>
-              </div>
-
-              <button
-                type="button"
-                :disabled="!canNextWeek"
-                aria-label="Next 7 days"
-                class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-sand/40 text-ink transition hover:border-brand-blue disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-bg/50 dark:text-white"
-                @click="shiftWindow(7)"
-              >
-                <ChevronRight class="h-4 w-4" aria-hidden="true" />
-              </button>
+            <div class="mb-6">
+              <BookingMonthCalendar
+                v-model="date"
+                :min-day="minDate"
+                :max-day="maxDate"
+              />
             </div>
 
             <div v-if="slotsPending" role="status" class="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
