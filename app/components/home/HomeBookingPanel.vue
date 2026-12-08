@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, CheckCircle2, Loader2, Sparkles, X, AlertCircle } from 'lucide-vue-next'
+import { Check, CheckCircle2, ChevronDown, Loader2, Sparkles, X, AlertCircle } from 'lucide-vue-next'
 import { DEFAULT_SALON_TIMEZONE, addDaysToDayStr, formatTimeInZone, todayInZone } from '~/utils/format'
 
 interface ApiService {
@@ -195,10 +195,31 @@ watch(selectedPeriod, () => {
   syncSlotToPeriod()
 })
 
+const serviceList = ref<HTMLElement | null>(null)
+const serviceListScrollable = ref(false)
+const serviceListAtEnd = ref(false)
+
+function updateServiceListScroll() {
+  const el = serviceList.value
+  if (!el) return
+  serviceListScrollable.value = el.scrollHeight - el.clientHeight > 4
+  serviceListAtEnd.value = el.scrollTop + el.clientHeight >= el.scrollHeight - 6
+}
+
 onMounted(() => {
   if (hasLiveServices.value && liveSlots.value.length === 0) {
     fetchAvailability()
   }
+  updateServiceListScroll()
+  window.addEventListener('resize', updateServiceListScroll)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateServiceListScroll)
+})
+
+watch(serviceOptions, () => {
+  nextTick(updateServiceListScroll)
 })
 
 const periods = computed(() => [
@@ -398,7 +419,12 @@ function resetBooking() {
               <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">١</span>
               <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionService') }}</h3>
             </header>
-            <div class="home-no-scrollbar mt-3 grid max-h-[196px] gap-2 overflow-y-auto pe-1 sm:max-h-none sm:grid-cols-2 sm:overflow-visible sm:pe-0">
+            <div class="relative mt-3">
+            <div
+              ref="serviceList"
+              class="home-no-scrollbar grid max-h-[196px] gap-2 overflow-y-auto pe-1 sm:max-h-none sm:grid-cols-2 sm:overflow-visible sm:pe-0"
+              @scroll="updateServiceListScroll"
+            >
               <button
                 v-for="srv in serviceOptions"
                 :key="srv.slug"
@@ -412,6 +438,15 @@ function resetBooking() {
                 <span class="min-w-0 flex-1 leading-snug">{{ srv.label }}</span>
                 <Check v-if="selectedService === srv.slug" class="h-4 w-4 shrink-0 text-sorriso-yellow" aria-hidden="true" />
               </button>
+            </div>
+            <div
+              v-show="serviceListScrollable && !serviceListAtEnd"
+              class="pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center bg-gradient-to-t from-paper via-paper/80 to-transparent pb-0.5 sm:hidden"
+            >
+              <span class="flex h-6 w-6 items-center justify-center rounded-full border border-line bg-paper text-ink shadow-sm">
+                <ChevronDown class="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </div>
             </div>
           </section>
 
