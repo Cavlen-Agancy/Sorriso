@@ -769,6 +769,7 @@
     "saveFailed": "فشل الحفظ."
   },
   "booking": {
+    "evening": "مساءً",
     "title": "احجز موعدًا",
     "pickSlot": "اختر التاريخ والوقت",
     "yourDetails": "بياناتك",
@@ -1306,6 +1307,15 @@
     "assigned": "مُعيّن"
   },
   "bkg": {
+    "breadcrumb": "مسار التنقل",
+    "progress": "خطوات الحجز",
+    "prevWeek": "الأسبوع السابق",
+    "nextWeek": "الأسبوع التالي",
+    "errNamePhone": "الاسم ورقم الموبايل مطلوبين.",
+    "errEmail": "اكتب بريد إلكتروني صحيح.",
+    "errPickSlot": "اختار ميعاد الأول.",
+    "errLoadSlots": "تعذّر تحميل المواعيد. جرّب تحديث الصفحة.",
+    "waMessage": "أهلاً! عايز أحجز \"{service}\".",
     "summary": "ملخص الموعد",
     "checkNextDay": "شوف اليوم اللي بعده",
     "stepConfirm": "التأكيد",
@@ -1323,7 +1333,7 @@
     "today": "النهارده",
     "tomorrow": "بكرة",
     "namePlaceholder": "الاسم الكامل",
-    "emailPlaceholder": "name@example.com",
+    "emailPlaceholder": "name{'@'}example.com",
     "notesPlaceholder": "أي أعراض أو ملاحظات",
     "submit": "تأكيد الحجز",
     "submitting": "بيتم التأكيد…"

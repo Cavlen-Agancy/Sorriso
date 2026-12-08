@@ -640,6 +640,7 @@
     "saveFailed": "Save failed."
   },
   "booking": {
+    "evening": "Evening",
     "title": "Book Appointment",
     "pickSlot": "Choose Date & Time",
     "yourDetails": "Your Details",
@@ -1177,6 +1178,15 @@
     "assigned": "Assigned"
   },
   "bkg": {
+    "breadcrumb": "Breadcrumb",
+    "progress": "Booking progress",
+    "prevWeek": "Previous 7 days",
+    "nextWeek": "Next 7 days",
+    "errNamePhone": "Name and phone are required.",
+    "errEmail": "Please enter a valid email address.",
+    "errPickSlot": "Please pick a slot first.",
+    "errLoadSlots": "Could not load the available slots. Please refresh the page.",
+    "waMessage": "Hello! I would like to book \"{service}\".",
     "summary": "Appointment summary",
     "checkNextDay": "Check next day",
     "stepConfirm": "Confirm",
@@ -1194,7 +1204,7 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "namePlaceholder": "Your full name",
-    "emailPlaceholder": "name@example.com",
+    "emailPlaceholder": "name{'@'}example.com",
     "notesPlaceholder": "Any symptom or preference",
     "submit": "Confirm booking",
     "submitting": "Confirming…"

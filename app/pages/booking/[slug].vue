@@ -128,7 +128,7 @@ const waBookUrl = computed(() => {
   const raw = toWhatsAppIntl(contact.value?.contactWhatsapp || '')
   if (!raw) return ''
   const name = serviceDisplayName.value || service.value?.name || ''
-  const msg = `Hello! I'd like to book "${name}".`
+  const msg = t('bkg.waMessage', { service: name })
   return `https://wa.me/${raw}?text=${encodeURIComponent(msg)}`
 })
 
@@ -162,7 +162,7 @@ async function loadSlots() {
   }
   catch (e: any) {
     slots.value = []
-    formError.value = e?.data?.message || e?.data?.statusMessage || 'Failed to load slots'
+    formError.value = e?.data?.message || e?.data?.statusMessage || t('bkg.errLoadSlots')
   }
   finally {
     slotsPending.value = false
@@ -244,7 +244,7 @@ const groupedSlots = computed(() => {
   return [
     { key: 'morning', label: t('booking.morning'), icon: Sunrise, items: morning },
     { key: 'afternoon', label: t('booking.afternoon'), icon: Sun, items: afternoon },
-    { key: 'evening', label: 'Evening', icon: Sunset, items: evening },
+    { key: 'evening', label: t('booking.evening'), icon: Sunset, items: evening },
   ].filter(g => g.items.length > 0)
 })
 
@@ -274,15 +274,15 @@ function makeIdempotencyKey(): string {
 async function createBooking() {
   formError.value = ''
   if (!form.name.trim() || !form.phone.trim()) {
-    formError.value = 'Name and phone are required.'
+    formError.value = t('bkg.errNamePhone')
     return
   }
   if (form.email.trim() && !EMAIL_RE.test(form.email.trim())) {
-    formError.value = 'Please enter a valid email address.'
+    formError.value = t('bkg.errEmail')
     return
   }
   if (!selectedStart.value) {
-    formError.value = 'Please pick a slot first.'
+    formError.value = t('bkg.errPickSlot')
     return
   }
   if (!form.acceptTerms) {
@@ -338,7 +338,7 @@ async function createBooking() {
 <template>
   <div class="min-h-[100dvh] bg-paper text-ink dark:bg-bg dark:text-white">
     <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-      <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-muted dark:text-blue-100/80" aria-label="Breadcrumb">
+      <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-ink-muted dark:text-blue-100/80" :aria-label="t('bkg.breadcrumb')">
         <NuxtLink :to="localePath('/')" class="transition-colors hover:text-brand-blue dark:hover:text-accent">{{ t('nav.home') }}</NuxtLink>
         <span class="text-ink-muted/50 dark:text-blue-100/40" aria-hidden="true">/</span>
         <NuxtLink :to="localePath('/services')" class="transition-colors hover:text-brand-blue dark:hover:text-accent">{{ t('nav.services') }}</NuxtLink>
@@ -347,7 +347,7 @@ async function createBooking() {
       </nav>
 
       <!-- 4-Step Progress Indicator -->
-      <ol class="relative mx-auto mb-10 grid max-w-xl grid-cols-4 px-2" aria-label="Booking progress">
+      <ol class="relative mx-auto mb-10 grid max-w-xl grid-cols-4 px-2" :aria-label="t('bkg.progress')">
         <div class="absolute left-10 right-10 top-4 -translate-y-1/2 h-[2px] bg-line dark:bg-white/15" aria-hidden="true" />
         <li class="relative z-10 flex flex-col items-center text-center">
           <div class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-blue text-xs font-bold text-white shadow-xs">
@@ -510,7 +510,7 @@ async function createBooking() {
               <button
                 type="button"
                 :disabled="!canPrevWeek"
-                aria-label="Previous 7 days"
+                :aria-label="t('bkg.prevWeek')"
                 class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-sand/40 text-ink transition hover:border-brand-blue disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-bg/50 dark:text-white"
                 @click="shiftWindow(-7)"
               >
@@ -537,7 +537,7 @@ async function createBooking() {
               <button
                 type="button"
                 :disabled="!canNextWeek"
-                aria-label="Next 7 days"
+                :aria-label="t('bkg.nextWeek')"
                 class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-sand/40 text-ink transition hover:border-brand-blue disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:bg-bg/50 dark:text-white"
                 @click="shiftWindow(7)"
               >
@@ -605,7 +605,7 @@ async function createBooking() {
                   name="customerName"
                   autocomplete="name"
                   spellcheck="false"
-                  placeholder="Your full name"
+                  :placeholder="t('bkg.namePlaceholder')"
                   class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
               </label>
@@ -631,7 +631,7 @@ async function createBooking() {
                   name="customerEmail"
                   autocomplete="email"
                   spellcheck="false"
-                  placeholder="name@example.com"
+                  :placeholder="t('bkg.emailPlaceholder')"
                   dir="ltr"
                   class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
@@ -643,7 +643,7 @@ async function createBooking() {
                   v-model="form.note"
                   type="text"
                   name="customerNote"
-                  placeholder="Any symptom or preference"
+                  :placeholder="t('bkg.notesPlaceholder')"
                   class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
               </label>
@@ -664,9 +664,9 @@ async function createBooking() {
               />
               <span id="booking-consent-hint" class="text-xs leading-relaxed text-ink-muted dark:text-blue-100/90">
                 {{ t('booking.consentAgree') }}
-                <span class="font-semibold text-brand-blue dark:text-accent">{{ t('bkg.terms') }}</span>
+                <NuxtLink :to="localePath('/terms')" target="_blank" class="font-semibold text-brand-blue underline underline-offset-2 dark:text-accent">{{ t('bkg.terms') }}</NuxtLink>
                 {{ t('booking.consentAnd') }}
-                <span class="font-semibold text-brand-blue dark:text-accent">{{ t('bkg.privacy') }}</span>.
+                <NuxtLink :to="localePath('/privacy')" target="_blank" class="font-semibold text-brand-blue underline underline-offset-2 dark:text-accent">{{ t('bkg.privacy') }}</NuxtLink>.
               </span>
             </label>
 
@@ -679,7 +679,7 @@ async function createBooking() {
                 class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-yellow px-8 text-sm font-bold text-ink shadow-sm transition hover:bg-yellow-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
                 @click="createBooking"
               >
-                <span>{{ creating ? 'Confirming…' : 'Book Appointment' }}</span>
+                <span>{{ creating ? t('bkg.submitting') : t('bkg.submit') }}</span>
               </button>
 
               <a
@@ -743,7 +743,7 @@ async function createBooking() {
 
               <div class="mt-5 flex items-start gap-2 border-t border-line pt-4 text-xs text-ink-muted dark:border-white/10 dark:text-blue-100/80">
                 <MapPin class="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-blue dark:text-accent" aria-hidden="true" />
-                <span>The Gate Plaza Mall, Sheikh Zayed City</span>
+                <span>{{ t('booking.addressLine') }}</span>
               </div>
 
               <a
