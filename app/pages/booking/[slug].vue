@@ -128,7 +128,7 @@ const waBookUrl = computed(() => {
   const raw = toWhatsAppIntl(contact.value?.contactWhatsapp || '')
   if (!raw) return ''
   const name = serviceDisplayName.value || service.value?.name || ''
-  const msg = `Hello! I'd like to book "${name}".`
+  const msg = t('bkg.waMessage', { service: name })
   return `https://wa.me/${raw}?text=${encodeURIComponent(msg)}`
 })
 
@@ -162,7 +162,7 @@ async function loadSlots() {
   }
   catch (e: any) {
     slots.value = []
-    formError.value = e?.data?.message || e?.data?.statusMessage || 'Failed to load slots'
+    formError.value = e?.data?.message || e?.data?.statusMessage || t('bkg.errLoadSlots')
   }
   finally {
     slotsPending.value = false
@@ -244,7 +244,7 @@ const groupedSlots = computed(() => {
   return [
     { key: 'morning', label: t('booking.morning'), icon: Sunrise, items: morning },
     { key: 'afternoon', label: t('booking.afternoon'), icon: Sun, items: afternoon },
-    { key: 'evening', label: 'Evening', icon: Sunset, items: evening },
+    { key: 'evening', label: t('booking.evening'), icon: Sunset, items: evening },
   ].filter(g => g.items.length > 0)
 })
 
@@ -274,15 +274,15 @@ function makeIdempotencyKey(): string {
 async function createBooking() {
   formError.value = ''
   if (!form.name.trim() || !form.phone.trim()) {
-    formError.value = 'Name and phone are required.'
+    formError.value = t('bkg.errNamePhone')
     return
   }
   if (form.email.trim() && !EMAIL_RE.test(form.email.trim())) {
-    formError.value = 'Please enter a valid email address.'
+    formError.value = t('bkg.errEmail')
     return
   }
   if (!selectedStart.value) {
-    formError.value = 'Please pick a slot first.'
+    formError.value = t('bkg.errPickSlot')
     return
   }
   if (!form.acceptTerms) {

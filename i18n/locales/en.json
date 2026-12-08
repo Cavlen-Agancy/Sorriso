@@ -640,6 +640,7 @@
     "saveFailed": "Save failed."
   },
   "booking": {
+    "evening": "Evening",
     "title": "Book Appointment",
     "pickSlot": "Choose Date & Time",
     "yourDetails": "Your Details",
@@ -1177,6 +1178,11 @@
     "assigned": "Assigned"
   },
   "bkg": {
+    "errNamePhone": "Name and phone are required.",
+    "errEmail": "Please enter a valid email address.",
+    "errPickSlot": "Please pick a slot first.",
+    "errLoadSlots": "Could not load the available slots. Please refresh the page.",
+    "waMessage": "Hello! I would like to book \"{service}\".",
     "summary": "Appointment summary",
     "checkNextDay": "Check next day",
     "stepConfirm": "Confirm",
