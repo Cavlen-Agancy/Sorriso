@@ -50,7 +50,7 @@
       "imageAlt": "طفل مبتسم في عيادة سوريسو"
     },
     "booking": {
-      "badge": "حجز أونلاين",
+      "badge": "احجز أونلاين",
       "title": "اختار ميعادك في دقيقة",
       "serviceLabel": "نوع الخدمة",
       "dayLabel": "اليوم المناسب",
@@ -593,6 +593,12 @@
   },
   "services": {
     "sectionCount": "{n} خدمات",
+    "emptyNoMatchTitle": "لا توجد خدمات مطابقة",
+    "emptyNoMatchBody": "جرّب كلمة بحث أخرى أو أعد ضبط البحث لعرض جميع الخدمات.",
+    "emptyNoneTitle": "ستظهر الخدمات هنا قريبًا",
+    "emptyNoneBody": "لم تُضف خدمات بعد. تحقق لاحقًا أو تواصل مع العيادة.",
+    "viewAll": "عرض جميع الخدمات",
+    "matchesCount": "{n} نتيجة",
     "eyebrow": "خدماتنا",
     "pageTitle": "خدماتنا",
     "pageTitleAccent": "",

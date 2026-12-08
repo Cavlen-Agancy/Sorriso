@@ -327,10 +327,17 @@
 .home-theme h6,
 .home-theme p,
 .home-theme span,
+.home-theme div,
 .home-theme a,
 .home-theme button,
 .home-theme input,
-.home-theme label {
+.home-theme label,
+.home-theme li,
+.home-theme strong,
+.home-theme b,
+.home-theme small,
+.home-theme td,
+.home-theme th {
   font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   letter-spacing: 0 !important;
 }

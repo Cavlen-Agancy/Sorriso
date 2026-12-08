@@ -9,6 +9,7 @@ const props = defineProps<{
   durationMin: number
   needsDurationReview: boolean
   to: string | Record<string, unknown>
+  wide?: boolean
 }>()
 
 const { t } = useI18n()
@@ -19,7 +20,10 @@ const { t } = useI18n()
     :to="to"
     class="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper transition-all duration-200 hover:border-brand-blue hover:shadow-lg card-hover-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue dark:border-white/10 dark:bg-surface dark:hover:border-accent dark:focus-visible:ring-accent"
   >
-    <div class="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-sand dark:bg-blue-900/60">
+    <div
+      class="relative w-full shrink-0 overflow-hidden bg-sand dark:bg-blue-900/60"
+      :class="props.wide ? 'aspect-[16/9]' : 'aspect-[4/5]'"
+    >
       <img
         v-if="props.cover"
         :src="props.cover"

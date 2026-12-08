@@ -65,6 +65,13 @@ const { data: services } = await useAsyncData('services-list', () =>
 
 const searchQuery = ref('')
 
+function gridClass(count: number): string {
+  if (count <= 1) return 'grid-cols-1 max-w-[420px]'
+  if (count === 2) return 'grid-cols-1 sm:grid-cols-2'
+  if (count === 3) return 'grid-cols-2 md:grid-cols-3'
+  return 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
+}
+
 function sectionTitle(section: string): string {
   const key = `serviceSections.${section}`
   try {
@@ -198,7 +205,7 @@ onBeforeUnmount(() => {
         </nav>
 
         <span v-if="searchQuery.trim()" class="hidden shrink-0 text-xs font-medium text-ink-muted dark:text-blue-100/80 sm:inline">
-          {{ totalMatches }} matching
+          {{ t('services.matchesCount', { n: totalMatches }) }}
         </span>
       </div>
     </div>
@@ -208,13 +215,15 @@ onBeforeUnmount(() => {
       <div v-if="hasResults" class="space-y-14">
         <template v-for="group in grouped" :key="group.section">
           <section v-if="group.items.length" :id="group.section" :aria-label="group.section" class="scroll-mt-36">
-            <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3 dark:border-white/10">
+            <div class="mb-6 border-b border-line pb-3 dark:border-white/10">
               <h2 class="font-heading text-3xl font-medium text-ink text-balance dark:text-white sm:text-4xl">
                 {{ sectionTitle(group.section) }}
               </h2>
-              <span class="text-xs font-medium text-ink-muted dark:text-blue-100/75">{{ t('services.sectionCount', { n: group.items.length }) }}</span>
+              <span class="mt-1.5 inline-flex items-center rounded-full bg-sand px-2.5 py-0.5 text-[12px] font-semibold text-ink-muted dark:bg-surface dark:text-blue-100/75">
+                {{ t('services.sectionCount', { n: group.items.length }) }}
+              </span>
             </div>
-            <div class="grid grid-cols-2 gap-3.5 auto-rows-fr items-stretch md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+            <div class="grid auto-rows-fr items-stretch gap-3.5 md:gap-5" :class="gridClass(group.items.length)">
               <ServiceCard
                 v-for="srv in group.items"
                 :key="srv.id"
@@ -225,6 +234,7 @@ onBeforeUnmount(() => {
                 :duration-min="Number(srv.durationMin || 0)"
                 :needs-duration-review="srv.needsDurationReview !== false"
                 :to="localePath(`/booking/${srv.slug}`)"
+                :wide="group.items.length <= 2"
               />
             </div>
           </section>
@@ -240,12 +250,10 @@ onBeforeUnmount(() => {
           <Search class="h-7 w-7" aria-hidden="true" />
         </div>
         <h3 class="font-heading text-2xl font-medium text-ink dark:text-white sm:text-3xl">
-          {{ services?.length ? 'No matching treatments found' : 'No treatments listed yet' }}
+          {{ services?.length ? t('services.emptyNoMatchTitle') : t('services.emptyNoneTitle') }}
         </h3>
         <p class="mx-auto mt-2 max-w-sm text-sm text-ink-muted dark:text-blue-100/80">
-          {{ services?.length
-            ? 'Try searching with a different keyword or reset the search to browse all treatments.'
-            : 'Treatments will appear here once they are added. Please check back later or call the clinic.' }}
+          {{ services?.length ? t('services.emptyNoMatchBody') : t('services.emptyNoneBody') }}
         </p>
         <button
           v-if="services?.length"
@@ -254,7 +262,7 @@ onBeforeUnmount(() => {
           @click="clearFilters"
         >
           <RotateCcw class="h-4 w-4" aria-hidden="true" />
-          <span>View All Treatments</span>
+          <span>{{ t('services.viewAll') }}</span>
         </button>
       </div>
     </section>

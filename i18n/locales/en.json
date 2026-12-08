@@ -464,6 +464,12 @@
   },
   "services": {
     "sectionCount": "{n} services",
+    "emptyNoMatchTitle": "No matching treatments found",
+    "emptyNoMatchBody": "Try searching with a different keyword or reset the search to browse all treatments.",
+    "emptyNoneTitle": "No treatments listed yet",
+    "emptyNoneBody": "Treatments will appear here once they are added. Please check back later or call the clinic.",
+    "viewAll": "View all treatments",
+    "matchesCount": "{n} matching",
     "eyebrow": "Our services",
     "pageTitle": "Our",
     "pageTitleAccent": "Services",

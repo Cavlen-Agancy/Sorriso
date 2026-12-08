@@ -331,7 +331,7 @@ function resetBooking() {
     <!-- Header -->
     <div class="flex items-start justify-between gap-4 border-b border-line px-5 pb-4 pt-5 sm:px-7">
       <div class="min-w-0">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-sorriso-yellow/25 px-3 py-1 text-[12px] font-extrabold text-ink">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-sorriso-yellow/25 px-3 py-1.5 text-[13px] font-bold leading-none text-ink">
           <Sparkles class="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
           {{ $t('home.booking.badge') }}
         </span>
@@ -398,7 +398,7 @@ function resetBooking() {
               <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">١</span>
               <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionService') }}</h3>
             </header>
-            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+            <div class="home-no-scrollbar mt-3 grid max-h-[196px] gap-2 overflow-y-auto pe-1 sm:max-h-none sm:grid-cols-2 sm:overflow-visible sm:pe-0">
               <button
                 v-for="srv in serviceOptions"
                 :key="srv.slug"
@@ -421,19 +421,19 @@ function resetBooking() {
               <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">٢</span>
               <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionDay') }} <span class="text-[12px] font-bold text-muted">· {{ monthLabel }}</span></h3>
             </header>
-            <div class="home-no-scrollbar -mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
+            <div class="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7">
               <button
                 v-for="day in dayCards"
                 :key="day.dateStr"
                 type="button"
-                class="flex h-16 min-w-[92px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl border px-2 transition-all duration-200"
+                class="flex h-16 flex-col items-center justify-center gap-1 rounded-2xl border px-1 transition-all duration-200"
                 :class="selectedDay === day.dateStr
                   ? 'border-ink bg-ink text-paper shadow-[0_12px_24px_-18px_rgba(15,35,48,0.8)]'
                   : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-sand/40'"
                 @click="selectedDay = day.dateStr"
               >
-                <span class="whitespace-nowrap text-[10px] font-bold opacity-70">{{ day.top }}</span>
-                <span class="whitespace-nowrap text-[12px] font-black">{{ day.bottom }}</span>
+                <span class="whitespace-nowrap text-[11px] font-bold opacity-70">{{ day.top }}</span>
+                <span class="whitespace-nowrap text-[14px] font-black leading-none">{{ day.bottom }}</span>
               </button>
             </div>
           </section>
