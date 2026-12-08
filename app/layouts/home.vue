@@ -8,6 +8,9 @@ const { data: marketingPublic } = await useAsyncData('marketing-public-config', 
 const route = useRoute()
 const isHome = computed(() => route.path === '/')
 
+const layoutRoot = ref<HTMLElement | null>(null)
+useScrollReveal(layoutRoot)
+
 const isOverLight = ref(false)
 const bookingSheetOpen = ref(false)
 const selectedServiceSlug = ref<string | null>(null)
@@ -24,7 +27,7 @@ provide('homeSelectedServiceSlug', selectedServiceSlug)
 </script>
 
 <template>
-  <div class="home-theme relative min-h-[100dvh] bg-paper text-ink" dir="rtl">
+  <div ref="layoutRoot" class="home-theme relative min-h-[100dvh] bg-paper text-ink" dir="rtl">
     <a
       href="#home-main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-sorriso-yellow focus:px-5 focus:py-2.5 focus:text-sm focus:font-extrabold focus:text-sorriso-ink focus:shadow-lg"

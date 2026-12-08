@@ -109,7 +109,7 @@ onBeforeUnmount(() => {
     >
       <div
         v-if="bookingSheetOpen"
-        class="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 backdrop-blur-sm lg:items-center lg:p-6"
+        class="fixed inset-0 z-50 flex items-stretch justify-center bg-ink/45 backdrop-blur-[3px] sm:items-center sm:p-6"
         @click.self="bookingSheetOpen = false"
       >
         <div
@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="home-booking-dialog-title"
-          class="max-h-[92dvh] w-full overflow-y-auto rounded-t-[2rem] bg-paper p-2 lg:max-w-lg lg:rounded-[2rem]"
+          class="flex h-[100dvh] w-full flex-col overflow-hidden bg-paper sm:h-auto sm:max-h-[92dvh] sm:max-w-[560px] sm:rounded-[28px] sm:shadow-[0_40px_90px_-45px_rgba(15,35,48,0.65)]"
         >
           <HomeBookingPanel in-sheet />
         </div>

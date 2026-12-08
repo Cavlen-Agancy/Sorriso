@@ -9,7 +9,7 @@ function scrollToServices() {
 </script>
 
 <template>
-  <section class="lp-hero-pattern relative overflow-hidden bg-sand" aria-labelledby="home-hero-heading">
+  <section class="lp-hero-pattern relative overflow-hidden bg-sand lg:flex lg:min-h-[calc(100dvh-72px)] lg:items-center" aria-labelledby="home-hero-heading">
     <div class="mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:py-16">
       <!-- Copy -->
       <div class="relative z-10 lg:col-span-6 lg:pe-6">
@@ -61,14 +61,14 @@ function scrollToServices() {
 
       <!-- Portrait -->
       <div class="relative z-10 flex justify-center lg:col-span-6">
-        <div class="relative w-full max-w-[430px]">
+        <div class="lp-float relative w-full max-w-[430px]">
           <!-- dashed orbit -->
           <div
             class="pointer-events-none absolute inset-0 scale-[1.14] rounded-full border border-dashed border-ink/15"
             aria-hidden="true"
           />
 
-          <div class="relative aspect-square w-full overflow-hidden rounded-full shadow-[0_30px_60px_-30px_rgba(15,35,48,0.45)]">
+          <div class="lp-fade-up relative aspect-square w-full overflow-hidden rounded-full shadow-[0_30px_60px_-30px_rgba(15,35,48,0.45)]" style="animation-delay:140ms">
             <!-- REPLACE: temporary Pexels photo. Swap for a real clinic/patient photo. -->
             <img
               src="/images/landing/hero-child.jpg"

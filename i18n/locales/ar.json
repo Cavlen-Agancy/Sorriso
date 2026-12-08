@@ -110,7 +110,12 @@
           "slug": "routine-checkup",
           "label": "كشف ومتابعة دورية"
         }
-      ]
+      ],
+      "sectionService": "الخدمة",
+      "sectionDay": "اليوم",
+      "sectionPeriod": "الفترة",
+      "sectionSlot": "الساعة",
+      "sectionDetails": "بياناتك"
     },
     "family": {
       "eyebrow": "لمن نعتني؟",

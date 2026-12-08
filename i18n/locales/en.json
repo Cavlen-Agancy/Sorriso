@@ -283,6 +283,13 @@
       "terms": "Terms",
       "phone": "Phone",
       "whatsapp": "WhatsApp"
+    },
+    "booking": {
+      "sectionService": "Service",
+      "sectionDay": "Day",
+      "sectionPeriod": "Time of day",
+      "sectionSlot": "Time",
+      "sectionDetails": "Your details"
     }
   },
   "admin": {

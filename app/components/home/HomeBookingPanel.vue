@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Calendar, CheckCircle2, Clock, Loader2, Sparkles, X, AlertCircle } from 'lucide-vue-next'
+import { Check, CheckCircle2, Loader2, Sparkles, X, AlertCircle } from 'lucide-vue-next'
 import { DEFAULT_SALON_TIMEZONE, addDaysToDayStr, formatTimeInZone, todayInZone } from '~/utils/format'
 
 interface ApiService {
@@ -212,6 +212,29 @@ function isValidEgyptianPhone(raw: string): boolean {
   return /^(\+?20)?0?1[0125][0-9]{8}$/.test(clean) || /^\+?[0-9][0-9\s\-/]{5,19}$/.test(raw.trim())
 }
 
+const dayCards = computed(() => {
+  const baseDay = todayInZone(DEFAULT_SALON_TIMEZONE)
+  const weekdayFmt = new Intl.DateTimeFormat('ar-EG', { weekday: 'short', timeZone: DEFAULT_SALON_TIMEZONE })
+  return Array.from({ length: 7 }, (_, i) => {
+    const dateStr = addDaysToDayStr(baseDay, i)
+    const date = new Date(`${dateStr}T12:00:00Z`)
+    return {
+      dateStr,
+      top: i === 0 ? t('home.booking.today') : i === 1 ? t('home.booking.tomorrow') : weekdayFmt.format(date),
+      bottom: new Intl.NumberFormat('ar-EG').format(Number(dateStr.slice(-2))),
+    }
+  })
+})
+
+const monthLabel = computed(() => {
+  const baseDay = todayInZone(DEFAULT_SALON_TIMEZONE)
+  return new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric', timeZone: DEFAULT_SALON_TIMEZONE })
+    .format(new Date(`${baseDay}T12:00:00Z`))
+})
+
+const phoneTouched = ref(false)
+const phoneValid = computed(() => isValidEgyptianPhone(customerPhone.value.trim()))
+
 const canUseDirectBooking = computed(() => hasLiveServices.value && filteredSlots.value.length > 0)
 
 const activeServiceLabel = computed(() => {
@@ -304,226 +327,261 @@ function resetBooking() {
 </script>
 
 <template>
-  <div
-    class="relative rounded-[2rem] bg-sorriso-navy p-5 text-sorriso-ivory shadow-[0_12px_30px_-12px_rgba(11,31,43,0.5)] sm:p-6"
-  >
-    <div class="mb-4 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-sorriso-yellow/15 px-3 py-1 text-xs font-extrabold text-sorriso-yellow">
-          <Sparkles class="h-3.5 w-3.5" />
+  <div class="flex h-full flex-col bg-paper text-ink sm:h-auto sm:rounded-[28px]">
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-line px-5 pb-4 pt-5 sm:px-7">
+      <div class="min-w-0">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-sorriso-yellow/25 px-3 py-1 text-[12px] font-extrabold text-ink">
+          <Sparkles class="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
           {{ $t('home.booking.badge') }}
         </span>
+        <h2 id="home-booking-dialog-title" class="mt-2.5 text-xl font-black leading-snug text-ink sm:text-2xl">
+          {{ $t('home.booking.title') }}
+        </h2>
       </div>
 
       <button
         type="button"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sorriso-ivory transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sorriso-yellow"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink/25 hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
         :aria-label="$t('home.nav.closeMenu')"
         @click="sheetOpen = false"
       >
-        <X class="h-4 w-4" />
+        <X class="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
 
-    <h2 id="home-booking-dialog-title" class="text-lg font-extrabold text-white sm:text-xl">
-      {{ $t('home.booking.title') }}
-    </h2>
+    <!-- Success view -->
+    <div v-if="bookingResult" class="flex-1 overflow-y-auto px-5 py-6 sm:px-7">
+      <div class="rounded-3xl border border-line bg-sand/50 p-6 text-center">
+        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sorriso-yellow">
+          <CheckCircle2 class="h-7 w-7 text-ink" aria-hidden="true" />
+        </span>
+        <h3 class="mt-4 text-lg font-black text-ink">
+          {{ $t('home.booking.successTitle') }}
+        </h3>
+        <p v-if="bookingResult.mode === 'booking' && bookingResult.bookingNumber" class="mt-2 text-sm text-ink/60">
+          {{ $t('home.booking.successBookingRef') }}
+          <span class="font-black text-ink">{{ bookingResult.bookingNumber }}</span>
+        </p>
+        <p v-else class="mt-2 text-sm leading-relaxed text-ink/60">
+          {{ $t('home.booking.successFallbackNote') }}
+        </p>
 
-    <!-- Success View -->
-    <div v-if="bookingResult" class="mt-5 rounded-2xl border border-sorriso-yellow/30 bg-sorriso-ink/70 p-5 text-center">
-      <CheckCircle2 class="mx-auto h-10 w-10 text-sorriso-yellow" />
-      <h3 class="mt-3 text-lg font-extrabold text-white">
-        {{ $t('home.booking.successTitle') }}
-      </h3>
-      <p v-if="bookingResult.mode === 'booking' && bookingResult.bookingNumber" class="mt-2 text-sm text-sorriso-mist">
-        {{ $t('home.booking.successBookingRef') }}
-        <span class="font-extrabold text-sorriso-yellow">{{ bookingResult.bookingNumber }}</span>
-      </p>
-      <p v-else class="mt-2 text-sm leading-relaxed text-sorriso-mist/90">
-        {{ $t('home.booking.successFallbackNote') }}
-      </p>
+        <div class="mt-6 flex flex-col gap-2.5">
+          <a
+            v-if="whatsappUrl"
+            :href="whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-12 w-full items-center justify-center rounded-full bg-sorriso-yellow px-5 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:shadow-lg"
+          >
+            {{ $t('home.booking.whatsappButton') }}
+          </a>
+          <button
+            type="button"
+            class="inline-flex h-12 w-full items-center justify-center rounded-full border border-line px-5 text-sm font-bold text-ink transition hover:border-ink/25 hover:bg-sand"
+            @click="resetBooking"
+          >
+            {{ $t('home.booking.bookAnother') }}
+          </button>
+        </div>
+      </div>
+    </div>
 
-      <div class="mt-4 flex flex-col gap-2">
-        <a
-          v-if="whatsappUrl"
-          :href="whatsappUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex w-full items-center justify-center rounded-full bg-sorriso-yellow px-5 py-2.5 text-sm font-black text-sorriso-ink"
+    <!-- Booking form -->
+    <form v-else class="flex min-h-0 flex-1 flex-col" @submit.prevent="handleSubmit">
+      <div class="flex-1 overflow-y-auto px-5 py-6 sm:max-h-[calc(100dvh-16rem)] sm:px-7">
+        <div class="space-y-8">
+          <!-- 1 · Service -->
+          <section>
+            <header class="flex items-center gap-2.5">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">١</span>
+              <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionService') }}</h3>
+            </header>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2">
+              <button
+                v-for="srv in serviceOptions"
+                :key="srv.slug"
+                type="button"
+                class="flex items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-start text-[14px] font-bold transition-all duration-200"
+                :class="selectedService === srv.slug
+                  ? 'border-ink bg-ink text-paper shadow-[0_12px_24px_-18px_rgba(15,35,48,0.8)]'
+                  : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-sand/40'"
+                @click="selectedService = srv.slug"
+              >
+                <span class="min-w-0 flex-1 leading-snug">{{ srv.label }}</span>
+                <Check v-if="selectedService === srv.slug" class="h-4 w-4 shrink-0 text-sorriso-yellow" aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+
+          <!-- 2 · Day -->
+          <section>
+            <header class="flex items-center gap-2.5">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">٢</span>
+              <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionDay') }} <span class="text-[12px] font-bold text-muted">· {{ monthLabel }}</span></h3>
+            </header>
+            <div class="home-no-scrollbar -mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
+              <button
+                v-for="day in dayCards"
+                :key="day.dateStr"
+                type="button"
+                class="flex h-16 min-w-[92px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl border px-2 transition-all duration-200"
+                :class="selectedDay === day.dateStr
+                  ? 'border-ink bg-ink text-paper shadow-[0_12px_24px_-18px_rgba(15,35,48,0.8)]'
+                  : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25 hover:bg-sand/40'"
+                @click="selectedDay = day.dateStr"
+              >
+                <span class="whitespace-nowrap text-[10px] font-bold opacity-70">{{ day.top }}</span>
+                <span class="whitespace-nowrap text-[12px] font-black">{{ day.bottom }}</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 3 · Period -->
+          <section>
+            <header class="flex items-center gap-2.5">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">٣</span>
+              <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionPeriod') }}</h3>
+            </header>
+            <div class="mt-3 grid grid-cols-3 gap-1.5 rounded-2xl bg-sand p-1.5">
+              <button
+                v-for="p in periods"
+                :key="p.id"
+                type="button"
+                class="h-11 rounded-xl text-[14px] font-bold transition-all duration-200"
+                :class="selectedPeriod === p.id
+                  ? 'bg-paper text-ink shadow-[0_8px_18px_-14px_rgba(15,35,48,0.7)]'
+                  : 'text-ink/55 hover:text-ink'"
+                @click="selectedPeriod = p.id"
+              >
+                {{ p.label }}
+              </button>
+            </div>
+          </section>
+
+          <!-- 4 · Time -->
+          <section>
+            <header class="flex items-center gap-2.5">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">٤</span>
+              <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionSlot') }}</h3>
+            </header>
+
+            <div v-if="slotsLoading" class="mt-3 flex items-center gap-2 rounded-2xl border border-line bg-sand/40 px-4 py-3.5 text-[14px] text-ink/60">
+              <Loader2 class="h-4 w-4 animate-spin text-brand-blue" aria-hidden="true" />
+              <span>{{ $t('home.booking.loadingSlots') }}</span>
+            </div>
+
+            <div v-else-if="hasLiveServices && filteredSlots.length > 0" class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+              <button
+                v-for="slot in filteredSlots.slice(0, 12)"
+                :key="slot.startsAt"
+                type="button"
+                class="h-11 rounded-xl border text-[14px] font-bold tabular-nums transition-all duration-200"
+                :class="selectedSlot === slot.startsAt
+                  ? 'border-transparent bg-sorriso-yellow text-ink shadow-[0_10px_20px_-16px_rgba(252,206,12,0.9)]'
+                  : 'border-line bg-paper text-ink hover:-translate-y-0.5 hover:border-ink/25'"
+                @click="selectedSlot = slot.startsAt"
+              >
+                {{ slot.label }}
+              </button>
+            </div>
+
+            <p v-else-if="hasLiveServices && !slotsLoading" class="mt-3 rounded-2xl border border-line bg-sand/40 px-4 py-3.5 text-[14px] leading-relaxed text-ink/60">
+              {{ $t('home.booking.noSlots') }}
+            </p>
+          </section>
+
+          <!-- 5 · Details -->
+          <section>
+            <header class="flex items-center gap-2.5">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] font-black text-paper">٥</span>
+              <h3 class="text-[15px] font-extrabold text-ink">{{ $t('home.booking.sectionDetails') }}</h3>
+            </header>
+
+            <div class="mt-3 space-y-4">
+              <div>
+                <label for="home-booking-name" class="mb-1.5 block text-[13px] font-bold text-ink/70">
+                  {{ $t('home.booking.nameLabel') }}
+                </label>
+                <input
+                  id="home-booking-name"
+                  v-model="customerName"
+                  name="customerName"
+                  type="text"
+                  autocomplete="name"
+                  :placeholder="$t('home.booking.namePlaceholder')"
+                  class="h-12 w-full rounded-xl border border-line bg-paper px-4 text-[15px] text-ink transition-colors placeholder:text-ink/35 focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-blue/10"
+                >
+              </div>
+
+              <div>
+                <label for="home-booking-phone" class="mb-1.5 block text-[13px] font-bold text-ink/70">
+                  {{ $t('home.booking.phoneLabel') }}
+                </label>
+                <div class="flex" dir="ltr">
+                  <span class="flex h-12 items-center rounded-s-xl border border-e-0 border-line bg-sand px-3.5 text-[14px] font-black text-ink/70">+20</span>
+                  <input
+                    id="home-booking-phone"
+                    v-model="customerPhone"
+                    name="customerPhone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    :placeholder="$t('home.booking.phonePlaceholder')"
+                    class="h-12 w-full rounded-e-xl border border-line bg-paper px-4 text-[15px] tabular-nums text-ink transition-colors placeholder:text-ink/35 focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-blue/10"
+                    @blur="phoneTouched = true"
+                  >
+                </div>
+                <p
+                  v-if="phoneTouched && customerPhone.trim() && !phoneValid"
+                  class="mt-1.5 text-[13px] font-semibold text-red-600"
+                >
+                  {{ $t('home.booking.errors.phoneInvalid') }}
+                </p>
+              </div>
+
+              <label class="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed text-ink/65">
+                <input
+                  v-model="acceptConsent"
+                  type="checkbox"
+                  class="mt-0.5 h-4 w-4 shrink-0 rounded border-line accent-[#fcce0c]"
+                >
+                <span>{{ $t('home.booking.consentLabel') }}</span>
+              </label>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Sticky footer -->
+      <div class="border-t border-line bg-paper px-5 py-4 sm:px-7">
+        <div
+          v-if="errorMessage"
+          role="alert"
+          class="mb-3 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700"
         >
-          {{ $t('home.booking.whatsappButton') }}
-        </a>
+          <AlertCircle class="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{{ errorMessage }}</span>
+        </div>
+
         <button
-          type="button"
-          class="inline-flex w-full items-center justify-center rounded-full border border-white/20 px-5 py-2.5 text-xs font-bold text-sorriso-ivory hover:bg-white/10"
-          @click="resetBooking"
+          type="submit"
+          :disabled="submitting"
+          class="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-sorriso-yellow px-6 text-[15px] font-black text-ink shadow-[0_18px_34px_-20px_rgba(15,35,48,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_40px_-20px_rgba(15,35,48,0.75)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:translate-y-0 disabled:opacity-60"
         >
-          {{ $t('home.booking.bookAnother') }}
+          <Loader2 v-if="submitting" class="h-4 w-4 animate-spin" aria-hidden="true" />
+          <span>
+            {{
+              submitting
+                ? $t('home.booking.submitLoading')
+                : canUseDirectBooking
+                  ? $t('home.booking.submitIdle')
+                  : $t('home.booking.submitFallback')
+            }}
+          </span>
         </button>
       </div>
-    </div>
-
-    <!-- Booking Form -->
-    <form v-else class="mt-4 space-y-4" @submit.prevent="handleSubmit">
-      <!-- 1. Service Chips -->
-      <div>
-        <span class="mb-2 block text-xs font-bold text-sorriso-mist/85">
-          {{ $t('home.booking.serviceLabel') }}
-        </span>
-        <div class="flex flex-wrap gap-1.5">
-          <button
-            v-for="srv in serviceOptions"
-            :key="srv.slug"
-            type="button"
-            class="rounded-full px-3 py-1.5 text-xs font-bold transition-all duration-150"
-            :class="selectedService === srv.slug
-              ? 'bg-sorriso-yellow text-sorriso-ink shadow-sm'
-              : 'bg-white/10 text-sorriso-ivory/90 hover:bg-white/15'"
-            @click="selectedService = srv.slug"
-          >
-            {{ srv.label }}
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. Next 7 Days -->
-      <div>
-        <span class="mb-2 flex items-center gap-1.5 text-xs font-bold text-sorriso-mist/85">
-          <Calendar class="h-3.5 w-3.5 text-sorriso-yellow" />
-          {{ $t('home.booking.dayLabel') }}
-        </span>
-        <div class="home-no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
-          <button
-            v-for="day in dayOptions"
-            :key="day.dateStr"
-            type="button"
-            class="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold transition-all duration-150"
-            :class="selectedDay === day.dateStr
-              ? 'bg-sorriso-blue text-white ring-1 ring-sorriso-yellow/70'
-              : 'bg-white/10 text-sorriso-ivory/85 hover:bg-white/15'"
-            @click="selectedDay = day.dateStr"
-          >
-            {{ day.label }}
-          </button>
-        </div>
-      </div>
-
-      <!-- 3. Time of Day & Available Slots -->
-      <div>
-        <span class="mb-2 flex items-center gap-1.5 text-xs font-bold text-sorriso-mist/85">
-          <Clock class="h-3.5 w-3.5 text-sorriso-yellow" />
-          {{ $t('home.booking.periodLabel') }}
-        </span>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button
-            v-for="p in periods"
-            :key="p.id"
-            type="button"
-            class="rounded-full py-1.5 text-xs font-bold transition-all duration-150"
-            :class="selectedPeriod === p.id
-              ? 'bg-white text-sorriso-ink'
-              : 'bg-white/10 text-sorriso-ivory/85 hover:bg-white/15'"
-            @click="selectedPeriod = p.id"
-          >
-            {{ p.label }}
-          </button>
-        </div>
-
-        <div v-if="slotsLoading" class="mt-2.5 flex items-center gap-2 text-xs text-sorriso-mist/80">
-          <Loader2 class="h-3.5 w-3.5 animate-spin text-sorriso-yellow" />
-          <span>{{ $t('home.booking.loadingSlots') }}</span>
-        </div>
-
-        <div v-else-if="hasLiveServices && filteredSlots.length > 0" class="mt-2.5">
-          <span class="mb-1.5 block text-[11px] font-semibold text-sorriso-mist/75">
-            {{ $t('home.booking.slotLabel') }}
-          </span>
-          <div class="flex flex-wrap gap-1.5">
-            <button
-              v-for="slot in filteredSlots.slice(0, 6)"
-              :key="slot.startsAt"
-              type="button"
-              class="rounded-full px-3 py-1 text-xs font-bold transition-colors"
-              :class="selectedSlot === slot.startsAt
-                ? 'bg-sorriso-yellow text-sorriso-ink'
-                : 'bg-sorriso-ink/60 text-sorriso-mist hover:bg-sorriso-ink'"
-              @click="selectedSlot = slot.startsAt"
-            >
-              {{ slot.label }}
-            </button>
-          </div>
-        </div>
-
-        <p v-else-if="hasLiveServices && !slotsLoading" class="mt-2 text-[11px] leading-relaxed text-sorriso-mist/75">
-          {{ $t('home.booking.noSlots') }}
-        </p>
-      </div>
-
-      <!-- 4. Name & Egyptian Mobile -->
-      <div class="grid gap-2.5 sm:grid-cols-2">
-        <div>
-          <label class="mb-1 block text-xs font-bold text-sorriso-mist/85">
-            {{ $t('home.booking.nameLabel') }}
-          </label>
-          <input
-            v-model="customerName"
-            name="customerName"
-            type="text"
-            autocomplete="name"
-            :placeholder="$t('home.booking.namePlaceholder')"
-            class="w-full rounded-2xl border border-white/15 bg-sorriso-ink/70 px-3.5 py-2.5 text-sm text-white placeholder:text-sorriso-mist/45 focus:border-sorriso-yellow focus:outline-none"
-          >
-        </div>
-        <div>
-          <label class="mb-1 block text-xs font-bold text-sorriso-mist/85">
-            {{ $t('home.booking.phoneLabel') }}
-          </label>
-          <input
-            v-model="customerPhone"
-            name="customerPhone"
-            type="tel"
-            dir="ltr"
-            autocomplete="tel"
-            :placeholder="$t('home.booking.phonePlaceholder')"
-            class="w-full rounded-2xl border border-white/15 bg-sorriso-ink/70 px-3.5 py-2.5 text-right text-sm text-white placeholder:text-sorriso-mist/45 focus:border-sorriso-yellow focus:outline-none"
-          >
-        </div>
-      </div>
-
-      <label class="flex cursor-pointer items-center gap-2 text-xs text-sorriso-mist/85">
-        <input
-          v-model="acceptConsent"
-          type="checkbox"
-          class="h-4 w-4 rounded border-white/25 bg-sorriso-ink text-sorriso-yellow accent-[#fcce0c]"
-        >
-        <span>{{ $t('home.booking.consentLabel') }}</span>
-      </label>
-
-      <div
-        v-if="errorMessage"
-        role="alert"
-        class="flex items-start gap-2 rounded-2xl border border-red-400/40 bg-red-950/50 px-3.5 py-2.5 text-xs text-red-100"
-      >
-        <AlertCircle class="mt-0.5 h-4 w-4 shrink-0 text-red-300" />
-        <span>{{ errorMessage }}</span>
-      </div>
-
-      <button
-        type="submit"
-        :disabled="submitting"
-        class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-sorriso-yellow px-6 text-sm font-black text-sorriso-navy shadow-[0_12px_30px_-12px_rgba(11,31,43,0.5)] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
-      >
-        <Loader2 v-if="submitting" class="h-4 w-4 animate-spin" />
-        <span>
-          {{
-            submitting
-              ? $t('home.booking.submitLoading')
-              : canUseDirectBooking
-                ? $t('home.booking.submitIdle')
-                : $t('home.booking.submitFallback')
-          }}
-        </span>
-      </button>
     </form>
   </div>
 </template>

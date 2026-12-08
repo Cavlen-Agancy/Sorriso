@@ -27,6 +27,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
+  },
+
   runtimeConfig: {
     // Server-only. Min 32 chars; enforced in server/utils/auth.ts.
     sessionPassword: '',

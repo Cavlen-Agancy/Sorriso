@@ -66,10 +66,13 @@ onBeforeUnmount(() => {
 
 <template>
   <header
-    class="sticky top-0 z-50 border-b transition-colors duration-200"
-    :class="scrolled ? 'border-line/80 bg-paper/95 backdrop-blur-md' : 'border-transparent bg-paper'"
+    class="sticky top-0 z-50 border-b transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    :class="scrolled ? 'border-line/80 bg-paper/92 shadow-[0_10px_30px_-24px_rgba(15,35,48,0.5)] backdrop-blur-md' : 'border-transparent bg-paper'"
   >
-    <div class="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-8">
+    <div
+      class="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8"
+      :class="scrolled ? 'h-[60px]' : 'h-[72px]'"
+    >
       <NuxtLink
         to="/"
         class="flex shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
@@ -89,7 +92,7 @@ onBeforeUnmount(() => {
           v-for="item in navLinks"
           :key="item.href"
           :href="item.href"
-          class="text-[15px] font-semibold text-ink/80 transition-colors hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+          class="lp-nav-link relative text-[15px] font-semibold text-ink/80 transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           @click.prevent="scrollToTarget(item.href)"
         >
           {{ $t(item.key) }}
@@ -110,7 +113,7 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
-          class="inline-flex h-11 items-center justify-center rounded-full bg-sorriso-yellow px-6 text-sm font-extrabold text-ink shadow-[0_10px_24px_-14px_rgba(15,35,48,0.55)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          class="inline-flex h-11 items-center justify-center rounded-full bg-sorriso-yellow px-6 text-sm font-extrabold text-ink shadow-[0_10px_24px_-14px_rgba(15,35,48,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-yellow hover:shadow-[0_16px_28px_-16px_rgba(15,35,48,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
           @click="handleBookClick"
         >
           {{ $t('home.nav.bookNow') }}
