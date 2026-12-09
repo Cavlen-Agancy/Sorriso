@@ -23,7 +23,9 @@ ENV NODE_ENV=production
 # Create the non-root user and writable dirs first, then copy files with the
 # right ownership. This avoids a recursive chown over node_modules, which
 # duplicated the whole layer and was very slow.
-RUN addgroup -S appuser && adduser -S appuser -G appuser \
+# ffmpeg/ffprobe: every uploaded home video is re-encoded before it is served.
+RUN apk add --no-cache ffmpeg \
+  && addgroup -S appuser && adduser -S appuser -G appuser \
   && mkdir -p /app/storage /app/public/uploads \
   && chown appuser:appuser /app /app/storage /app/public/uploads
 COPY --chown=appuser:appuser --from=build /app/.output ./.output

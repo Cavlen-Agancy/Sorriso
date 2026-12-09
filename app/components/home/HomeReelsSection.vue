@@ -11,7 +11,13 @@ const reels = computed(() => data.value?.reels ?? [])
 const active = ref(0)
 const paused = ref(false)
 const reduceMotion = ref(false)
-const videoEls = ref<HTMLVideoElement[]>([])
+
+// Only the reel in front is a <video>, and nothing mounts until the section is
+// close to the viewport. Three clips downloading for a carousel the visitor may
+// never reach was most of what made this page heavy.
+const sectionEl = ref<HTMLElement | null>(null)
+const inView = ref(false)
+let observer: IntersectionObserver | null = null
 let timer: ReturnType<typeof setInterval> | null = null
 
 const activeIndex = computed(() => (reels.value.length ? Math.min(active.value, reels.value.length - 1) : 0))
@@ -43,21 +49,20 @@ function slideStyle(index: number) {
 async function syncVideos() {
   if (!import.meta.client) return
   await nextTick()
-  videoEls.value.forEach((el, index) => {
-    if (!el) return
-    if (index === activeIndex.value && !reduceMotion.value) {
-      el.play().catch(() => {})
+  const el = sectionEl.value?.querySelector<HTMLVideoElement>('video') ?? null
+  if (!el) return
+  if (inView.value && !reduceMotion.value && !paused.value) {
+    el.play().catch(() => {})
+  }
+  else {
+    el.pause()
+    try {
+      el.currentTime = 0
     }
-    else {
-      el.pause()
-      try {
-        el.currentTime = 0
-      }
-      catch {
-        // Metadata not ready yet; nothing to rewind.
-      }
+    catch {
+      // Metadata not ready yet; nothing to rewind.
     }
-  })
+  }
 }
 
 function restartTimer() {
@@ -105,6 +110,16 @@ function onVisibility() {
 
 onMounted(() => {
   reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (sectionEl.value && typeof IntersectionObserver !== 'undefined') {
+    observer = new IntersectionObserver((entries) => {
+      inView.value = !!entries[0]?.isIntersecting
+      void syncVideos()
+    }, { rootMargin: '200px' })
+    observer.observe(sectionEl.value)
+  }
+  else {
+    inView.value = true
+  }
   void syncVideos()
   restartTimer()
   document.addEventListener('visibilitychange', onVisibility)
@@ -113,6 +128,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (timer) clearInterval(timer)
   timer = null
+  observer?.disconnect()
+  observer = null
   document.removeEventListener('visibilitychange', onVisibility)
 })
 
@@ -127,6 +144,7 @@ watch(reels, () => {
   <section
     v-if="reels.length"
     id="reels"
+    ref="sectionEl"
     class="relative overflow-hidden bg-[#123A52] py-16 text-paper sm:py-24"
     aria-labelledby="home-reels-heading"
   >
@@ -180,16 +198,24 @@ watch(reels, () => {
           @click="index !== activeIndex && goTo(index)"
         >
           <video
-            ref="videoEls"
+            v-if="inView && index === activeIndex"
             :src="reel.videoPath"
             :poster="reel.posterPath || undefined"
             class="h-full w-full object-cover"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             tabindex="-1"
           />
+          <img
+            v-else-if="reel.posterPath"
+            :src="reel.posterPath"
+            alt=""
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          >
 
           <div
             v-if="index === activeIndex"

@@ -4,9 +4,9 @@ import { ChevronLeft } from 'lucide-vue-next'
 const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigger', () => {})
 
 const rows = [
-  { key: 0, image: '/images/landing/care-kids.jpg', bg: 'bg-paper', flip: false, service: 'kids-dentistry' },
-  { key: 1, image: '/images/landing/care-adults.jpg', bg: 'bg-sand', flip: true, service: 'dental-filling' },
-  { key: 2, image: '/images/landing/care-seniors.jpg', bg: 'bg-sand', flip: false, service: 'dental-checkup' },
+  { key: 0, image: '/images/landing/care-kids.webp', bg: 'bg-paper', flip: false, service: 'kids-dentistry' },
+  { key: 1, image: '/images/landing/care-adults.webp', bg: 'bg-sand', flip: true, service: 'dental-filling' },
+  { key: 2, image: '/images/landing/care-seniors.webp', bg: 'bg-sand', flip: false, service: 'dental-checkup' },
 ]
 </script>
 
@@ -43,8 +43,9 @@ const rows = [
             :alt="$t(`home.care.cards.${row.key}.imageAlt`)"
             class="h-full w-full object-cover"
             loading="lazy"
+            decoding="async"
             width="1400"
-            height="1050"
+            height="720"
           >
         </div>
 

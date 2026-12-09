@@ -1,9 +1,9 @@
 <script setup lang="ts">
 
 const images = [
-  '/images/landing/team-1.jpg',
-  '/images/landing/team-2.jpg',
-  '/images/landing/team-3.jpg',
+  '/images/landing/team-1.webp',
+  '/images/landing/team-2.webp',
+  '/images/landing/team-3.webp',
 ]
 </script>
 
@@ -39,7 +39,8 @@ const images = [
               :src="images[idx]"
               :alt="$t(`home.team.cards.${idx}.imageAlt`)"
               class="aspect-[4/3] w-full object-cover"
-              loading="eager"
+              loading="lazy"
+              decoding="async"
               width="900"
               height="675"
             >

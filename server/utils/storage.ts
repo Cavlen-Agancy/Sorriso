@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto'
-import { mkdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, rm, stat, writeFile } from 'node:fs/promises'
 import { join, resolve, sep } from 'node:path'
 import sharp from 'sharp'
+import { HERO_PROFILE, REEL_PROFILE, extractPosterFrame, probeVideo, transcodeVideo, type VideoInfo } from './video'
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp'])
@@ -341,13 +342,27 @@ export async function getFileStream(relativePath: string): Promise<{ stream: fsS
 
 // ─── Home page video (hero film + reels) ────────────────────────
 // Videos are validated by their container magic bytes (never the client MIME
-// type or the file name) and stored under the public `home-video` scope.
+// type or the file name), the original is kept outside the public scopes, and
+// the published file is always a re-encoded H.264 MP4 with a poster frame.
 
-export const MAX_HOME_VIDEO_BYTES = 50 * 1024 * 1024
+export const MAX_HOME_VIDEO_BYTES = 150 * 1024 * 1024
 export const MAX_REEL_POSTER_BYTES = 5 * 1024 * 1024
+
+export interface SavedHomeVideo {
+  videoPath: string
+  posterPath: string | null
+  originalPath: string
+  before: VideoInfo & { bytes: number }
+  after: VideoInfo & { bytes: number }
+}
 
 export function homeVideoDir(): string {
   return join(storageRoot(), 'home-video')
+}
+
+/** Uploaded originals live outside every public scope: kept, never served. */
+function homeVideoOriginalsDir(): string {
+  return join(storageRoot(), 'media-originals', 'home-video')
 }
 
 /** Container sniffing: mp4/mov (ftyp), webm (EBML) or ogg. */
@@ -361,30 +376,88 @@ function videoExtFromBytes(data: Buffer): string | null {
 export function assertHomeVideo(data: Buffer): string {
   if (!data.length) throw createError({ statusCode: 400, statusMessage: 'Empty file' })
   if (data.length > MAX_HOME_VIDEO_BYTES) {
-    throw createError({ statusCode: 400, statusMessage: 'Video exceeds 50MB limit' })
+    throw createError({
+      statusCode: 400,
+      statusMessage: `Video exceeds ${Math.round(MAX_HOME_VIDEO_BYTES / (1024 * 1024))}MB limit`,
+    })
   }
   const ext = videoExtFromBytes(data)
   if (!ext) throw createError({ statusCode: 400, statusMessage: 'Only MP4, WebM or Ogg video files are allowed' })
   return ext
 }
 
-/** Store a hero/reel video as-is (no transcode) under home-video/. */
-export async function saveHomeVideo(data: Buffer, prefix = 'video'): Promise<string> {
+// One transcode at a time: a second upload waits its turn instead of running a
+// second ffmpeg next to the first and exhausting the container's memory.
+let transcodeQueue: Promise<unknown> = Promise.resolve()
+
+function enqueue<T>(job: () => Promise<T>): Promise<T> {
+  const run = transcodeQueue.then(job, job)
+  transcodeQueue = run.catch(() => undefined)
+  return run
+}
+
+/**
+ * Save a hero/reel video: keep the original, publish a compressed MP4 and a
+ * poster. Returns the before/after numbers so the caller can log them.
+ */
+export async function saveHomeVideo(
+  data: Buffer,
+  prefix: 'hero' | 'reel',
+  posterData?: Buffer | null,
+): Promise<SavedHomeVideo> {
   const ext = assertHomeVideo(data)
+  const profile = prefix === 'hero' ? HERO_PROFILE : REEL_PROFILE
+  const stamp = `${prefix}-${Date.now()}-${randomUUID().slice(0, 8)}`
+
+  const originals = homeVideoOriginalsDir()
+  await mkdir(originals, { recursive: true })
+  const originalPath = join(originals, `${stamp}.${ext}`)
+  await writeFile(originalPath, data)
+
   const dir = homeVideoDir()
   await mkdir(dir, { recursive: true })
-  const filename = `${prefix}-${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`
-  await writeFile(join(dir, filename), data)
-  return `/uploads/home-video/${filename}`
+  const target = join(dir, `${stamp}.mp4`)
+
+  let after: VideoInfo
+  try {
+    after = await enqueue(() => transcodeVideo(originalPath, target, profile))
+  }
+  catch (error) {
+    await rm(target, { force: true })
+    throw error
+  }
+
+  const publishedBytes = (await stat(target)).size
+  const before: VideoInfo & { bytes: number } = {
+    ...(await probeVideo(originalPath)),
+    bytes: data.length,
+  }
+
+  let posterPath: string | null = null
+  if (posterData?.length) {
+    posterPath = await saveReelPoster(posterData, prefix === 'hero' ? 1400 : 1080)
+  }
+  else {
+    const frame = await extractPosterFrame(target).catch(() => null)
+    if (frame) posterPath = await saveReelPoster(frame, prefix === 'hero' ? 1400 : 1080)
+  }
+
+  return {
+    videoPath: `/uploads/home-video/${stamp}.mp4`,
+    posterPath,
+    originalPath,
+    before,
+    after: { ...after, bytes: publishedBytes },
+  }
 }
 
 /** Optional poster frame for a reel: validated + re-encoded to WebP. */
-export async function saveReelPoster(data: Buffer): Promise<string> {
+export async function saveReelPoster(data: Buffer, maxWidth = 1080): Promise<string> {
   await assertRasterImage(data, MAX_REEL_POSTER_BYTES)
   const dir = homeVideoDir()
   await mkdir(dir, { recursive: true })
   const filename = `reel-poster-${Date.now()}-${randomUUID().slice(0, 8)}.webp`
-  const buffer = await sharp(data).rotate().resize({ width: 1080, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer()
+  const buffer = await sharp(data).rotate().resize({ width: maxWidth, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer()
   await writeFile(join(dir, filename), buffer)
   return `/uploads/home-video/${filename}`
 }

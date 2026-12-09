@@ -2,7 +2,7 @@ import { defineEventHandler, readMultipartFormData, createError } from 'h3'
 import { requirePermission } from '../../../utils/auth'
 import { upsertSiteSettings, getSiteSettings } from '../../../utils/site-settings'
 import { logAudit } from '../../../utils/audit'
-import { deleteHomeMediaFile, saveHomeVideo, saveReelPoster } from '../../../utils/storage'
+import { deleteHomeMediaFile, saveHomeVideo } from '../../../utils/storage'
 
 // Upload (or replace) the home hero film. An optional poster frame is stored
 // alongside it; the previous files are removed only after the new ones are
@@ -16,8 +16,11 @@ export default defineEventHandler(async (event) => {
   if (!videoPart) throw createError({ statusCode: 400, statusMessage: 'No video provided' })
 
   const before = await getSiteSettings()
-  const videoPath = await saveHomeVideo(videoPart.data, 'hero')
-  const posterPath = posterPart ? await saveReelPoster(posterPart.data) : before?.heroVideoPosterPath ?? null
+  // The original is kept out of the public scopes; what ships is a compressed
+  // H.264 MP4 plus a poster frame.
+  const saved = await saveHomeVideo(videoPart.data, 'hero', posterPart?.data ?? null)
+  const videoPath = saved.videoPath
+  const posterPath = saved.posterPath ?? before?.heroVideoPosterPath ?? null
 
   await upsertSiteSettings({ heroVideoPath: videoPath, heroVideoPosterPath: posterPath })
 
@@ -33,7 +36,7 @@ export default defineEventHandler(async (event) => {
     entityId: 'hero-video',
     entityName: videoPath,
     action: 'media',
-    details: 'Home hero video uploaded',
+    details: `Home hero video uploaded (${Math.round(saved.before.bytes / 1024)}KB ${saved.before.width}x${saved.before.height} -> ${Math.round(saved.after.bytes / 1024)}KB ${saved.after.width}x${saved.after.height})`,
     user: actor,
   })
 

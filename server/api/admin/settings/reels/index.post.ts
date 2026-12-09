@@ -2,7 +2,7 @@ import { defineEventHandler, readMultipartFormData, createError } from 'h3'
 import { requirePermission } from '../../../../utils/auth'
 import { prisma } from '../../../../utils/prisma'
 import { logAudit } from '../../../../utils/audit'
-import { saveHomeVideo, saveReelPoster } from '../../../../utils/storage'
+import { saveHomeVideo } from '../../../../utils/storage'
 import { MAX_REELS, cleanTitle } from '../../../../utils/home-media'
 
 // Add one reel: a short vertical video with an optional poster and captions.
@@ -23,8 +23,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: `Maximum ${MAX_REELS} reels allowed` })
   }
 
-  const videoPath = await saveHomeVideo(videoPart.data, 'reel')
-  const posterPath = posterPart ? await saveReelPoster(posterPart.data) : null
+  const saved = await saveHomeVideo(videoPart.data, 'reel', posterPart?.data ?? null)
+  const videoPath = saved.videoPath
+  const posterPath = saved.posterPath
   const maxSort = await prisma.homeReel.aggregate({ _max: { sortOrder: true } })
 
   const reel = await prisma.homeReel.create({
@@ -42,7 +43,7 @@ export default defineEventHandler(async (event) => {
     entityId: reel.id,
     entityName: videoPath,
     action: 'created',
-    details: 'Home reel uploaded',
+    details: `Home reel uploaded (${Math.round(saved.before.bytes / 1024)}KB ${saved.before.width}x${saved.before.height} -> ${Math.round(saved.after.bytes / 1024)}KB ${saved.after.width}x${saved.after.height})`,
     user: actor,
   })
 
