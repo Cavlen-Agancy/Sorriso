@@ -488,7 +488,8 @@ function resetBooking() {
     <!-- Booking form -->
     <form v-else class="flex min-h-0 flex-1 flex-col" @submit.prevent="handleSubmit">
       <div class="flex-1 overflow-y-auto px-5 py-6 sm:max-h-[calc(100dvh-16rem)] sm:px-7">
-        <div class="space-y-8">
+        <div class="space-y-8 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:space-y-0">
+          <div class="space-y-8">
           <!-- 1 · Service -->
           <section>
             <header class="flex items-center gap-2.5">
@@ -564,6 +565,8 @@ function resetBooking() {
             </div>
           </section>
 
+          </div>
+          <div class="space-y-8">
           <!-- 3 · Period -->
           <section>
             <header class="flex items-center gap-2.5">
@@ -706,6 +709,7 @@ function resetBooking() {
               </label>
             </div>
           </section>
+          </div>
         </div>
       </div>
 

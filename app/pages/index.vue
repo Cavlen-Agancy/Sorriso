@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="home-booking-dialog-title"
-          class="flex h-[100dvh] w-full flex-col overflow-hidden bg-paper sm:h-auto sm:max-h-[92dvh] sm:max-w-[560px] sm:rounded-[28px] sm:shadow-[0_40px_90px_-45px_rgba(15,35,48,0.65)]"
+          class="flex h-[100dvh] w-full flex-col overflow-hidden bg-paper sm:h-auto sm:max-h-[92dvh] sm:max-w-[560px] lg:max-w-[1080px] sm:rounded-[28px] sm:shadow-[0_40px_90px_-45px_rgba(15,35,48,0.65)]"
         >
           <HomeBookingPanel in-sheet />
         </div>
