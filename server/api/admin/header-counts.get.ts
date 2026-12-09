@@ -1,5 +1,5 @@
-import { requireAuth } from '../../../utils/auth'
-import { NOTIFICATION_PERMISSION } from '../../../utils/admin-notifications'
+import { requireAuth } from '../../utils/auth'
+import { NOTIFICATION_PERMISSION } from '../../utils/admin-notifications'
 
 // Lightweight badge endpoint for the admin header.
 //
