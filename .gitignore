@@ -17,3 +17,4 @@ dist
 *.log
 npm-debug.log*
 .DS_Store
+storage/home-video/
