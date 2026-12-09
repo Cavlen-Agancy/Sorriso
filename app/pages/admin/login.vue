@@ -9,6 +9,12 @@ const email = ref('')
 const password = ref('')
 const pending = ref(false)
 const errorMessage = ref('')
+// The form must never submit natively before Vue hydrates: a native submit
+// would put the password in the URL (and in proxy logs / browser history).
+const hydrated = ref(false)
+onMounted(() => {
+  hydrated.value = true
+})
 
 const isDark = computed(() => colorMode.value === 'dark')
 
@@ -96,6 +102,7 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
 
       <form
         class="rounded-md sm:rounded-lg border border-line bg-paper p-6 sm:p-8 shadow-sm dark:bg-surface"
+        method="post"
         @submit.prevent="login"
       >
         <!-- Error Alert -->
@@ -152,7 +159,7 @@ useHead(() => ({ title: `Admin Login | ${t('brand.name')}` }))
         <!-- Submit Button -->
         <button
           type="submit"
-          :disabled="pending"
+          :disabled="pending || !hydrated"
           :aria-busy="pending"
           class="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary text-xs font-bold tracking-wide uppercase text-white transition-colors hover:bg-blue-700 active:scale-[0.99] shadow-sm disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
