@@ -1,15 +1,30 @@
 // Shared header data for the admin shell.
 //
-// Groups the three small client-only header fetches (notifications, activity,
-// inbox unread) into a single parallel request group so an admin page load
-// does 1 request group (+ /api/fcm-config from useAdminPush) instead of 4
-// sequential round-trips. Results are cached in useState across route
-// navigations within the same session.
+// Two levels, on purpose:
+//
+//  - `counts` is the badge number only (one tiny request). It loads once per
+//    session so the bells can show their badge without pulling the lists.
+//  - `data` holds the rows. It loads when the user opens a bell, not on every
+//    page load, so an admin page load no longer waits behind three list
+//    requests. Results are cached in useState across route navigations.
 export const useAdminHeader = () => {
   const data = useState('admin-header', () => null as
     | { notifs: any; activity: any; inbox: any }
     | null)
   const started = useState('admin-header-started', () => false)
+  const counts = useState('admin-header-counts', () => null as
+    | { notifications: number }
+    | null)
+
+  const loadCounts = async () => {
+    if (counts.value) return
+    try {
+      counts.value = await $fetch<{ notifications: number }>('/api/admin/header-counts')
+    }
+    catch (err) {
+      console.warn('[admin-header] Failed to load header counts:', err)
+    }
+  }
 
   const load = async () => {
     if (started.value || data.value) return
@@ -21,6 +36,9 @@ export const useAdminHeader = () => {
         $fetch('/api/admin/inbox', { params: { page: 1, limit: 1 } }),
       ])
       data.value = { notifs, activity, inbox }
+      // Keep the badge in step with the rows we just read.
+      const unread = (notifs as any)?.unreadCount
+      if (typeof unread === 'number') counts.value = { notifications: unread }
     }
     catch (err) {
       console.warn('[admin-header] Failed to load header data:', err)
@@ -35,21 +53,11 @@ export const useAdminHeader = () => {
     started.value = false
   }
 
-  // Trigger the load once on the client; guarded by `started`/`data` so
-  // multiple components sharing this composable fetch only once.
-  //
-  // Deferred until the page has finished loading (plus a short idle gap) so
-  // these three header fetches never compete with the page's own data
-  // requests during first paint. The bells render their empty state until
-  // then; nothing on the page depends on this data to be usable.
+  // Only the badge is loaded up front; the lists wait for the user to open a
+  // bell. Guarded by `counts` so several bells share one request.
   if (import.meta.client) {
-    const kick = () => { load() }
-    const schedule = () => {
-      setTimeout(kick, 800)
-    }
-    if (document.readyState === 'complete') schedule()
-    else window.addEventListener('load', schedule, { once: true })
+    loadCounts()
   }
 
-  return { data, load, invalidate }
+  return { data, counts, load, loadCounts, invalidate }
 }

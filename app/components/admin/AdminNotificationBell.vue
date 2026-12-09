@@ -23,18 +23,20 @@ const open = ref(false)
 // lives on the dedicated /admin/notifications page.
 const limit = 7
 // Shared header data (notifications + activity + inbox fetched in one group).
-const { data: headerData, invalidate, load } = useAdminHeader()
+const { data: headerData, counts, invalidate, load } = useAdminHeader()
 
 let poller: ReturnType<typeof setInterval> | null = null
 onMounted(() => {
-  poller = setInterval(() => { if (document.hidden) return; invalidate(); load() }, 60000)
+  // Only refresh rows the user has already opened; the badge comes from
+  // the lightweight counts request and does not need the lists.
+  poller = setInterval(() => { if (document.hidden || !headerData.value) return; invalidate(); load() }, 60000)
 })
 onUnmounted(() => {
   if (poller) clearInterval(poller)
 })
 
 const items = computed(() => headerData.value?.notifs?.notifications || [])
-const unreadCount = computed(() => headerData.value?.notifs?.unreadCount || 0)
+const unreadCount = computed(() => counts.value?.notifications ?? headerData.value?.notifs?.unreadCount ?? 0)
 const total = computed(() => headerData.value?.notifs?.total || 0)
 const pages = computed(() => headerData.value?.notifs?.pages || 1)
 

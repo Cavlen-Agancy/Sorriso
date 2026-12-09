@@ -26,7 +26,8 @@ const open = ref(false)
 
 let poller: ReturnType<typeof setInterval> | null = null
 onMounted(() => {
-  poller = setInterval(() => { if (document.hidden) return; invalidate(); load() }, 60000)
+  // Only refresh rows the user has already opened.
+  poller = setInterval(() => { if (document.hidden || !headerData.value) return; invalidate(); load() }, 60000)
 })
 onUnmounted(() => {
   if (poller) clearInterval(poller)
