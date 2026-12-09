@@ -37,8 +37,18 @@ export const useAdminHeader = () => {
 
   // Trigger the load once on the client; guarded by `started`/`data` so
   // multiple components sharing this composable fetch only once.
+  //
+  // Deferred until the page has finished loading (plus a short idle gap) so
+  // these three header fetches never compete with the page's own data
+  // requests during first paint. The bells render their empty state until
+  // then; nothing on the page depends on this data to be usable.
   if (import.meta.client) {
-    load()
+    const kick = () => { load() }
+    const schedule = () => {
+      setTimeout(kick, 800)
+    }
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
   }
 
   return { data, load, invalidate }
