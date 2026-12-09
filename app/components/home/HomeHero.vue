@@ -9,33 +9,11 @@ const { data: media } = await useHomeMedia()
 const heroVideoPath = computed(() => media.value?.heroVideoPath || '')
 const heroVideoPoster = computed(() => media.value?.heroVideoPosterPath || '/images/landing/hero-child.jpg')
 
-// A vertical clip keeps its whole frame inside a portrait rectangle; a wide one
-// fills a wider rectangle. Decided from the uploaded file itself.
-const heroVideoEl = ref<HTMLVideoElement | null>(null)
-const heroVideoIsPortrait = ref(false)
-const heroVideoRatio = ref(0)
-function syncHeroVideoOrientation() {
-  const el = heroVideoEl.value
-  if (!el?.videoWidth || !el?.videoHeight) return
-  heroVideoIsPortrait.value = el.videoHeight > el.videoWidth
-  heroVideoRatio.value = el.videoWidth / el.videoHeight
-}
-// The frame takes the clip's own ratio, so nothing is cropped and no letterbox
-// bars show. Portrait clips are capped by height, wide ones by the column width.
-const heroFrameStyle = computed(() => {
-  if (!heroVideoRatio.value) return { aspectRatio: '4 / 5' }
-  return heroVideoIsPortrait.value
-    ? { aspectRatio: String(heroVideoRatio.value), height: 'min(70vh, 620px)' }
-    : { aspectRatio: String(heroVideoRatio.value) }
-})
-onMounted(() => {
-  syncHeroVideoOrientation()
-  nextTick(syncHeroVideoOrientation)
-})
-watch(heroVideoPath, () => {
-  heroVideoIsPortrait.value = false
-  nextTick(syncHeroVideoOrientation)
-})
+// The film always sits in a wide frame: 16:9 on tablets and desktops, and a
+// slightly taller 16:10 on phones so the band is not a sliver. Whatever the
+// clip's own shape, it fills the frame edge to edge and is centred, so a clip
+// shot for phones is cropped at the top and bottom instead of turning the
+// frame tall. No letterbox bars, no stretching.
 
 function scrollToServices() {
   document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -96,26 +74,22 @@ function scrollToServices() {
       <!-- Media: the admin film sits in a rounded rectangle; without one the
            portrait keeps its circle and orbit. -->
       <div class="relative z-10 flex justify-center lg:col-span-6">
-        <div v-if="heroVideoPath" class="lp-float relative w-full max-w-[520px]">
+        <div v-if="heroVideoPath" class="lp-float relative w-full max-w-[560px]">
           <div
-            class="lp-fade-up relative overflow-hidden rounded-[26px] border border-ink/10 bg-ink shadow-[0_30px_60px_-30px_rgba(15,35,48,0.45)] sm:rounded-[30px]"
-            :class="heroVideoIsPortrait ? 'w-auto max-w-full' : 'w-full'"
-            :style="{ ...heroFrameStyle, animationDelay: '140ms' }"
+            class="lp-fade-up relative aspect-[16/10] w-full overflow-hidden rounded-[26px] border border-ink/10 bg-ink shadow-[0_30px_60px_-30px_rgba(15,35,48,0.45)] sm:aspect-video sm:rounded-[30px]"
+            style="animation-delay: 140ms"
           >
             <video
-              ref="heroVideoEl"
               :key="heroVideoPath"
               :src="heroVideoPath"
               :poster="heroVideoPoster"
-              class="h-full w-full object-cover"
+              class="h-full w-full object-cover object-center"
               autoplay
               muted
               loop
               playsinline
               preload="metadata"
               :aria-label="$t('home.hero.videoAlt')"
-              @loadedmetadata="syncHeroVideoOrientation"
-              @loadeddata="syncHeroVideoOrientation"
             />
           </div>
 
