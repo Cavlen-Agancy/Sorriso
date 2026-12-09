@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft } from 'lucide-vue-next'
+import { ChevronLeft, Volume2, VolumeX } from 'lucide-vue-next'
 
 const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigger', () => {})
 
@@ -22,6 +22,10 @@ useHead(() => ({
 // clip's own shape, it fills the frame edge to edge and is centred, so a clip
 // shot for phones is cropped at the top and bottom instead of turning the
 // frame tall. No letterbox bars, no stretching.
+
+// Browsers only autoplay muted video, so the film starts muted and the
+// visitor turns sound on with one tap.
+const heroMuted = ref(true)
 
 function scrollToServices() {
   document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -93,12 +97,22 @@ function scrollToServices() {
               :poster="heroVideoPoster"
               class="h-full w-full object-cover object-center"
               autoplay
-              muted
+              :muted="heroMuted"
               loop
               playsinline
               preload="none"
               :aria-label="$t('home.hero.videoAlt')"
             />
+            <button
+              v-if="heroVideoPath"
+              type="button"
+              class="absolute bottom-3 end-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              :aria-label="heroMuted ? $t('home.hero.soundOn') : $t('home.hero.soundOff')"
+              @click="heroMuted = !heroMuted"
+            >
+              <VolumeX v-if="heroMuted" class="h-5 w-5" aria-hidden="true" />
+              <Volume2 v-else class="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
 
         </div>

@@ -49,7 +49,9 @@
       "ratingPillCount": "١٤ تقييم على جوجل",
       "specialistsBadge": "خدمات أسنان متكاملة",
       "imageAlt": "طفل مبتسم في عيادة سوريسو",
-      "videoAlt": "من جوه عيادات سوريسو"
+      "videoAlt": "من جوه عيادات سوريسو",
+      "soundOn": "تشغيل الصوت",
+      "soundOff": "كتم الصوت"
     },
     "booking": {
       "badge": "احجز أونلاين",

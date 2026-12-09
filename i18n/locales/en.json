@@ -177,6 +177,8 @@
       "ctaServices": "See our services",
       "mediaPlaceholder": "Clinic video or photo",
       "videoAlt": "Inside Sorriso Clinics",
+      "soundOn": "Turn sound on",
+      "soundOff": "Mute",
       "marqueeItems": [
         "Dental implants",
         "Orthodontics",

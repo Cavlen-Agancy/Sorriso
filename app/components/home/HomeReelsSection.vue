@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight, Play } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, Play, Volume2, VolumeX } from 'lucide-vue-next'
 
 const REEL_INTERVAL_MS = 7000
 
@@ -17,6 +17,8 @@ const reduceMotion = ref(false)
 // never reach was most of what made this page heavy.
 const sectionEl = ref<HTMLElement | null>(null)
 const inView = ref(false)
+// Reels start muted (browsers block unmuted autoplay); one tap turns sound on.
+const reelMuted = ref(true)
 let observer: IntersectionObserver | null = null
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -202,7 +204,7 @@ watch(reels, () => {
             :src="reel.videoPath"
             :poster="reel.posterPath || undefined"
             class="h-full w-full object-cover"
-            muted
+            :muted="reelMuted"
             loop
             playsinline
             preload="none"
@@ -216,6 +218,17 @@ watch(reels, () => {
             loading="lazy"
             decoding="async"
           >
+
+          <button
+            v-if="index === activeIndex && inView"
+            type="button"
+            class="absolute end-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            :aria-label="reelMuted ? $t('home.hero.soundOn') : $t('home.hero.soundOff')"
+            @click.stop="reelMuted = !reelMuted"
+          >
+            <VolumeX v-if="reelMuted" class="h-5 w-5" aria-hidden="true" />
+            <Volume2 v-else class="h-5 w-5" aria-hidden="true" />
+          </button>
 
           <div
             v-if="index === activeIndex"

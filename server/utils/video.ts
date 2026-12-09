@@ -1,8 +1,7 @@
 // Server-side video work for the home page media (hero film + reels).
 //
 // Uploads are never published as they arrive. Every clip is normalised to an
-// H.264 MP4 that fits its slot, stripped of audio (the home page plays all
-// clips muted) and paired with a poster frame, so a 200MB phone recording
+// H.264 MP4 that fits its slot, keeping its audio (AAC 128k stereo) and paired with a poster frame, so a 200MB phone recording
 // cannot end up being downloaded by every visitor at full size.
 
 import { execFile } from 'node:child_process'
@@ -117,7 +116,7 @@ function bitrateFor(profile: VideoProfile, width: number, height: number, fps: n
 }
 
 /**
- * Re-encode to H.264/AAC-free MP4 that fits inside the profile box.
+ * Re-encode to H.264 + AAC MP4 that fits inside the profile box.
  * Returns what the published file actually is, for the audit trail.
  */
 export async function transcodeVideo(
@@ -149,7 +148,7 @@ export async function transcodeVideo(
         '-loglevel', 'error',
         '-i', input,
         '-map', '0:v:0',
-        '-an',
+        '-map', '0:a:0?',
         '-vf', scale,
         '-c:v', 'libx264',
         '-profile:v', 'high',
@@ -158,6 +157,9 @@ export async function transcodeVideo(
         '-maxrate', `${kbps}k`,
         '-bufsize', `${kbps * 2}k`,
         '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac',
+        '-b:a', '128k',
+        '-ac', '2',
         '-movflags', '+faststart',
         '-f', 'mp4',
         output,
