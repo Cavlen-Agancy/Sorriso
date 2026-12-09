@@ -401,7 +401,7 @@ function resetBooking() {
 </script>
 
 <template>
-  <div class="flex h-full flex-col bg-paper text-ink sm:h-auto sm:rounded-[28px]">
+  <div class="flex h-full min-h-0 flex-1 flex-col bg-paper text-ink sm:h-auto sm:rounded-[28px]">
     <!-- Header -->
     <div class="flex items-start justify-between gap-4 border-b border-line px-5 pb-4 pt-5 sm:px-7">
       <div class="min-w-0">
@@ -487,7 +487,7 @@ function resetBooking() {
 
     <!-- Booking form -->
     <form v-else class="flex min-h-0 flex-1 flex-col" @submit.prevent="handleSubmit">
-      <div class="flex-1 overflow-y-auto px-5 py-6 sm:max-h-[calc(100dvh-16rem)] sm:px-7">
+      <div class="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-7">
         <div class="space-y-8 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:space-y-0">
           <div class="space-y-8">
           <!-- 1 · Service -->
@@ -714,7 +714,7 @@ function resetBooking() {
       </div>
 
       <!-- Sticky footer -->
-      <div class="border-t border-line bg-paper px-5 py-4 sm:px-7">
+      <div class="shrink-0 border-t border-line bg-paper px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4 sm:px-7">
         <div v-if="selectedService" class="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-semibold text-ink/55">
           <span v-if="activeServiceDuration">{{ $t('home.booking.summaryDuration', { n: activeServiceDuration }) }}</span>
           <span v-if="activeServiceDuration" aria-hidden="true">·</span>
