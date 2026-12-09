@@ -7,6 +7,8 @@ const { data: marketingPublic } = await useAsyncData('marketing-public-config', 
 
 const route = useRoute()
 const isHome = computed(() => route.path === '/')
+const { locale } = useI18n()
+const direction = computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr'))
 
 const layoutRoot = ref<HTMLElement | null>(null)
 useScrollReveal(layoutRoot)
@@ -27,7 +29,7 @@ provide('homeSelectedServiceSlug', selectedServiceSlug)
 </script>
 
 <template>
-  <div ref="layoutRoot" class="home-theme relative min-h-[100dvh] bg-paper text-ink" dir="rtl">
+  <div ref="layoutRoot" class="home-theme relative min-h-[100dvh] bg-paper text-ink" :dir="direction">
     <a
       href="#home-main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-sorriso-yellow focus:px-5 focus:py-2.5 focus:text-sm focus:font-extrabold focus:text-sorriso-ink focus:shadow-lg"

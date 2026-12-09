@@ -370,6 +370,23 @@ model HeroSlide {
   @@index([isActive, sortOrder])
 }
 
+// ─── Homepage reels ────────────────────────────────────────────
+// Short vertical videos shown in the home page reels carousel: the front reel
+// plays, the two behind it are blurred. Managed from the admin media panel.
+model HomeReel {
+  id         String   @id @default(cuid())
+  videoPath  String
+  posterPath String?
+  titleAr    String?
+  titleEn    String?
+  sortOrder  Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
 // ─── Top announcement carousel items ───────────────────────────
 
 model AnnouncementItem {
@@ -403,6 +420,10 @@ model SiteSettings {
   faviconPath          String?
   heroImagePath        String?
   heroSlideIntervalSec Int     @default(6)
+  // Homepage hero media: an optional looping video shown instead of the hero
+  // image, with an optional poster frame (falls back to heroImagePath).
+  heroVideoPath        String?
+  heroVideoPosterPath  String?
 
   primaryDarkColor String @default("#1C2940")
   primaryColor     String @default("#1C2940")

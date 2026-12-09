@@ -1,7 +1,24 @@
 <script setup lang="ts">
-import { Menu, X, MessageCircle } from 'lucide-vue-next'
+import { Menu, X, MessageCircle, Languages } from 'lucide-vue-next'
 
 const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigger', () => {})
+
+// Arabic ⇄ English switch for the whole public site. The choice is stored in
+// the same cookie the admin header uses, so it survives reloads and pages.
+const { locale, setLocale } = useI18n()
+const localeCookie = useCookie<string | null>('sorriso-locale', {
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: 'lax',
+  path: '/',
+})
+const nextLocale = computed(() => (locale.value === 'ar' ? 'en' : 'ar'))
+const nextLocaleLabel = computed(() => (nextLocale.value === 'en' ? 'English' : 'العربية'))
+
+async function toggleLocale() {
+  localeCookie.value = nextLocale.value
+  await setLocale(nextLocale.value)
+  drawerOpen.value = false
+}
 
 const drawerOpen = ref(false)
 const scrolled = ref(false)
@@ -102,6 +119,17 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          class="inline-flex h-11 items-center gap-1.5 rounded-full border border-line px-3.5 text-[13px] font-bold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+          :aria-label="`${$t('home.nav.switchLanguage')}: ${nextLocaleLabel}`"
+          :lang="nextLocale"
+          @click="toggleLocale"
+        >
+          <Languages class="h-4 w-4" aria-hidden="true" />
+          <span>{{ nextLocaleLabel }}</span>
+        </button>
+
         <a
           v-if="whatsappHref"
           :href="whatsappHref"
@@ -162,6 +190,16 @@ onBeforeUnmount(() => {
           >
             {{ $t('home.nav.whatsapp') }}
           </a>
+          <button
+            type="button"
+            class="mt-1 flex items-center gap-2 rounded-xl px-3 py-3 text-base font-semibold text-ink transition-colors hover:bg-sand"
+            :aria-label="`${$t('home.nav.switchLanguage')}: ${nextLocaleLabel}`"
+            :lang="nextLocale"
+            @click="toggleLocale"
+          >
+            <Languages class="h-4 w-4" aria-hidden="true" />
+            <span>{{ nextLocaleLabel }}</span>
+          </button>
         </nav>
       </div>
     </Transition>

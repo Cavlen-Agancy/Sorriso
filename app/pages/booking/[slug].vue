@@ -639,12 +639,13 @@ async function createBooking() {
 
               <label class="block">
                 <span class="mb-1.5 block text-xs font-semibold text-ink dark:text-blue-100">{{ t('booking.note') }}</span>
-                <input
+                <textarea
                   v-model="form.note"
-                  type="text"
                   name="customerNote"
+                  rows="3"
+                  maxlength="1000"
                   :placeholder="t('bkg.notesPlaceholder')"
-                  class="h-11 w-full rounded-xl border border-line bg-sand/30 px-3.5 text-sm text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
+                  class="w-full resize-none rounded-xl border border-line bg-sand/30 px-3.5 py-3 text-sm leading-relaxed text-ink transition-colors placeholder:text-ink-muted/60 focus:border-brand-blue focus:bg-paper focus:outline-none focus:ring-2 focus:ring-brand-blue/20 dark:border-white/15 dark:bg-bg/60 dark:text-white dark:placeholder:text-blue-100/45 dark:focus:border-accent"
                 />
               </label>
             </div>

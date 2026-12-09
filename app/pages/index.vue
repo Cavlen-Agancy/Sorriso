@@ -5,8 +5,7 @@ definePageMeta({
   layout: 'home',
 })
 
-const { t, setLocale } = useI18n()
-await setLocale('ar')
+const { t } = useI18n()
 
 useSeoMeta({
   title: () => t('home.meta.title'),
@@ -83,13 +82,13 @@ onBeforeUnmount(() => {
     window.removeEventListener('keydown', handleDialogKeydown)
     document.body.style.overflow = ''
   }
-  setLocale('ar')
 })
 </script>
 
 <template>
   <div ref="pageRoot" class="relative overflow-x-clip bg-paper pb-16 lg:pb-0">
     <HomeHero />
+    <HomeReelsSection />
     <HomeCareRows />
     <HomeServicesGrid />
     <HomeWhySection />

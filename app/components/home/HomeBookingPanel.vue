@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<{
   inSheet: false,
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 // Map common English service names to friendly Egyptian Arabic labels when /api/services returns EN names
 const AR_SERVICE_NAME_MAP: Record<string, string> = {
@@ -58,7 +58,7 @@ const serviceOptions = computed(() => {
   if (!servicesError.value && apiServices.value && apiServices.value.length > 0) {
     return apiServices.value.slice(0, 6).map(item => ({
       slug: item.slug,
-      label: AR_SERVICE_NAME_MAP[item.slug] || item.name || item.nameEn || item.slug,
+      label: (locale.value === 'ar' ? (AR_SERVICE_NAME_MAP[item.slug] || item.name) : (item.nameEn || item.name)) || item.slug,
       isLive: true,
     }))
   }
@@ -86,7 +86,7 @@ watch(externalServiceSlug, (slug) => {
 
 const dayOptions = computed(() => {
   const baseDay = todayInZone(DEFAULT_SALON_TIMEZONE)
-  const formatter = new Intl.DateTimeFormat('ar-EG', {
+  const formatter = new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -108,6 +108,7 @@ const selectedPeriod = useState<'morning' | 'noon' | 'evening' | ''>('home-booki
 const selectedSlot = useState<string>('home-booking-slot', () => '')
 const customerName = useState<string>('home-booking-name', () => '')
 const customerPhone = useState<string>('home-booking-phone', () => '')
+const customerNote = useState<string>('home-booking-note', () => '')
 const acceptConsent = useState<boolean>('home-booking-consent', () => false)
 
 const nearestPicked = ref(false)
@@ -157,7 +158,7 @@ async function fetchAvailability() {
       .map(s => ({
         startsAt: s.startsAt,
         hour: getHourInTimezone(s.startsAt, tz),
-        label: formatTimeInZone(s.startsAt, tz, 'ar-EG'),
+        label: formatTimeInZone(s.startsAt, tz, locale.value === 'ar' ? 'ar-EG' : 'en-GB'),
       }))
     syncSlotToPeriod()
   } catch {
@@ -244,21 +245,21 @@ function isValidEgyptianPhone(raw: string): boolean {
 
 const dayCards = computed(() => {
   const baseDay = todayInZone(DEFAULT_SALON_TIMEZONE)
-  const weekdayFmt = new Intl.DateTimeFormat('ar-EG', { weekday: 'short', timeZone: DEFAULT_SALON_TIMEZONE })
+  const weekdayFmt = new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', timeZone: DEFAULT_SALON_TIMEZONE })
   return Array.from({ length: 7 }, (_, i) => {
     const dateStr = addDaysToDayStr(baseDay, i)
     const date = new Date(`${dateStr}T12:00:00Z`)
     return {
       dateStr,
       top: i === 0 ? t('home.booking.today') : i === 1 ? t('home.booking.tomorrow') : weekdayFmt.format(date),
-      bottom: new Intl.NumberFormat('ar-EG').format(Number(dateStr.slice(-2))),
+      bottom: new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB').format(Number(dateStr.slice(-2))),
     }
   })
 })
 
 const monthLabel = computed(() => {
   const baseDay = todayInZone(DEFAULT_SALON_TIMEZONE)
-  return new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric', timeZone: DEFAULT_SALON_TIMEZONE })
+  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric', timeZone: DEFAULT_SALON_TIMEZONE })
     .format(new Date(`${baseDay}T12:00:00Z`))
 })
 
@@ -313,7 +314,8 @@ async function handleSubmit() {
           customerName: trimmedName,
           customerPhone: trimmedPhone,
           startsAt: selectedSlot.value,
-          locale: 'ar',
+          locale: locale.value,
+          note: customerNote.value.trim() || undefined,
           acceptTerms: true,
           acceptPrivacy: true,
           whatsappReminder: true,
@@ -358,7 +360,7 @@ const successWhenLabel = computed(() => {
   const iso = bookingResult.value?.startsAt
   if (iso) {
     try {
-      return new Intl.DateTimeFormat('ar-EG', {
+      return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
         weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit',
         timeZone: availabilityTimezone.value,
       }).format(new Date(iso))
@@ -667,6 +669,21 @@ function resetBooking() {
                 >
                   {{ $t('home.booking.errors.phoneInvalid') }}
                 </p>
+              </div>
+
+              <div>
+                <label for="home-booking-note" class="mb-1.5 block text-[13px] font-bold text-ink/70">
+                  {{ $t('home.booking.noteLabel') }}
+                </label>
+                <textarea
+                  id="home-booking-note"
+                  v-model="customerNote"
+                  name="customerNote"
+                  rows="2"
+                  maxlength="1000"
+                  :placeholder="$t('home.booking.notePlaceholder')"
+                  class="w-full resize-none rounded-xl border border-line bg-paper px-4 py-3 text-[15px] leading-relaxed text-ink transition-colors placeholder:text-ink/35 focus:border-brand-blue focus:outline-none focus:ring-4 focus:ring-brand-blue/10"
+                />
               </div>
 
               <label class="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed text-ink/65">

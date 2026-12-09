@@ -3,6 +3,12 @@ import { ChevronLeft, Star } from 'lucide-vue-next'
 
 const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigger', () => {})
 
+// Shared with the reels section (one request for the whole home page).
+const { data: media } = await useHomeMedia()
+
+const heroVideoPath = computed(() => media.value?.heroVideoPath || '')
+const heroVideoPoster = computed(() => media.value?.heroVideoPosterPath || '/images/landing/hero-child.jpg')
+
 function scrollToServices() {
   document.getElementById('services')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -69,8 +75,22 @@ function scrollToServices() {
           />
 
           <div class="lp-fade-up relative aspect-square w-full overflow-hidden rounded-full shadow-[0_30px_60px_-30px_rgba(15,35,48,0.45)]" style="animation-delay:140ms">
-            <!-- REPLACE: temporary Pexels photo. Swap for a real clinic/patient photo. -->
+            <!-- Admin-managed hero film; falls back to the portrait image. -->
+            <video
+              v-if="heroVideoPath"
+              :key="heroVideoPath"
+              :src="heroVideoPath"
+              :poster="heroVideoPoster"
+              class="h-full w-full object-cover"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              :aria-label="$t('home.hero.videoAlt')"
+            />
             <img
+              v-else
               src="/images/landing/hero-child.jpg"
               :alt="$t('home.hero.imageAlt')"
               class="h-full w-full object-cover"

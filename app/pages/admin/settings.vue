@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   Building2,
+  Clapperboard,
   Globe,
   Mail,
   Newspaper,
@@ -24,7 +25,7 @@ const settingsDirty = useSettingsDirtyFlag()
 const canBusiness = useAdminCan('settings.business')
 const canBanners = useAdminCan('banners.manage')
 
-type TabKey = 'general' | 'contact' | 'seo' | 'store' | 'booking' | 'mail' | 'website' | 'account'
+type TabKey = 'general' | 'contact' | 'seo' | 'store' | 'booking' | 'mail' | 'media' | 'website' | 'account'
 
 type SettingsPermission = 'settings.business' | 'banners.manage'
 
@@ -48,6 +49,7 @@ const ALL_TABS = computed<SettingsTab[]>(() => [
   { id: 'store', label: t('admin.settingsTabStore'), icon: Store, permissions: ['settings.business'] },
   { id: 'booking', label: t('salon.title'), icon: Building2, permissions: ['settings.business'] },
   { id: 'mail', label: t('mail.title'), icon: Mail, permissions: ['settings.business'] },
+  { id: 'media', label: t('admin.settingsTabMedia'), icon: Clapperboard, permissions: ['settings.business'] },
   { id: 'website', label: t('admin.websiteSettings'), icon: Newspaper, permissions: ['banners.manage', 'settings.business'] },
   { id: 'account', label: t('admin.account'), icon: ShieldCheck, separatorBefore: true },
 ].filter(tab => !tab.permissions || tab.permissions.some(p => permissionGranted.value[p])))
@@ -139,6 +141,9 @@ async function switchTab(id: string) {
       </div>
       <div v-else-if="activeTab === 'mail'" id="settings-panel-mail" role="tabpanel" aria-labelledby="settings-tab-mail">
         <AdminSettingsMail />
+      </div>
+      <div v-else-if="activeTab === 'media'" id="settings-panel-media" role="tabpanel" aria-labelledby="settings-tab-media">
+        <AdminSettingsMedia />
       </div>
       <div v-else-if="activeTab === 'website'" id="settings-panel-website" role="tabpanel" aria-labelledby="settings-tab-website">
         <AdminSettingsWebsite />

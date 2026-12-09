@@ -338,3 +338,63 @@ export async function getFileStream(relativePath: string): Promise<{ stream: fsS
     size: stat.size
   }
 }
+
+// ─── Home page video (hero film + reels) ────────────────────────
+// Videos are validated by their container magic bytes (never the client MIME
+// type or the file name) and stored under the public `home-video` scope.
+
+export const MAX_HOME_VIDEO_BYTES = 50 * 1024 * 1024
+export const MAX_REEL_POSTER_BYTES = 5 * 1024 * 1024
+
+export function homeVideoDir(): string {
+  return join(storageRoot(), 'home-video')
+}
+
+/** Container sniffing: mp4/mov (ftyp), webm (EBML) or ogg. */
+function videoExtFromBytes(data: Buffer): string | null {
+  if (data.length > 12 && data.subarray(4, 8).toString('latin1') === 'ftyp') return 'mp4'
+  if (data.length > 4 && data[0] === 0x1a && data[1] === 0x45 && data[2] === 0xdf && data[3] === 0xa3) return 'webm'
+  if (data.length > 4 && data.subarray(0, 4).toString('latin1') === 'OggS') return 'ogg'
+  return null
+}
+
+export function assertHomeVideo(data: Buffer): string {
+  if (!data.length) throw createError({ statusCode: 400, statusMessage: 'Empty file' })
+  if (data.length > MAX_HOME_VIDEO_BYTES) {
+    throw createError({ statusCode: 400, statusMessage: 'Video exceeds 50MB limit' })
+  }
+  const ext = videoExtFromBytes(data)
+  if (!ext) throw createError({ statusCode: 400, statusMessage: 'Only MP4, WebM or Ogg video files are allowed' })
+  return ext
+}
+
+/** Store a hero/reel video as-is (no transcode) under home-video/. */
+export async function saveHomeVideo(data: Buffer, prefix = 'video'): Promise<string> {
+  const ext = assertHomeVideo(data)
+  const dir = homeVideoDir()
+  await mkdir(dir, { recursive: true })
+  const filename = `${prefix}-${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`
+  await writeFile(join(dir, filename), data)
+  return `/uploads/home-video/${filename}`
+}
+
+/** Optional poster frame for a reel: validated + re-encoded to WebP. */
+export async function saveReelPoster(data: Buffer): Promise<string> {
+  await assertRasterImage(data, MAX_REEL_POSTER_BYTES)
+  const dir = homeVideoDir()
+  await mkdir(dir, { recursive: true })
+  const filename = `reel-poster-${Date.now()}-${randomUUID().slice(0, 8)}.webp`
+  const buffer = await sharp(data).rotate().resize({ width: 1080, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer()
+  await writeFile(join(dir, filename), buffer)
+  return `/uploads/home-video/${filename}`
+}
+
+/** Best-effort delete of a home video / poster, confined to home-video/. */
+export async function deleteHomeMediaFile(filePath?: string | null): Promise<void> {
+  if (!filePath) return
+  const parts = filePath.replace(/^\/uploads\//, '').split('/')
+  const full = resolveUploadPath(parts)
+  if (!full) return
+  if (!full.startsWith(homeVideoDir() + sep)) return
+  await rm(full, { force: true })
+}

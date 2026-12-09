@@ -151,14 +151,40 @@
       "why": "Why Sorriso",
       "whatsapp": "WhatsApp us",
       "bookNow": "Book now",
-      "firstVisit": "Your first visit"
+      "firstVisit": "Your first visit",
+      "skipToContent": "Skip to content",
+      "care": "Services",
+      "experience": "The Sorriso experience",
+      "rating": "Reviews",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "switchLanguage": "Switch language"
     },
     "hero": {
       "ratingPillCount": "14 Google reviews",
       "specialistsBadge": "Complete dental care",
       "imageAlt": "Smiling child at Sorriso Clinics",
       "subtext": "Complete dental care in one place: from check-ups and cleaning to implants and orthodontics, with modern equipment.",
-      "proofLine": "4.7 on Google · 14 reviews"
+      "proofLine": "4.7 on Google · 14 reviews",
+      "eyebrow": "Sorriso Clinics · Sheikh Zayed",
+      "headlineLines": [
+        "Your smile",
+        "deserves",
+        "the hands of",
+        "smile makers"
+      ],
+      "ctaPrimary": "Book your appointment online",
+      "ctaServices": "See our services",
+      "mediaPlaceholder": "Clinic video or photo",
+      "videoAlt": "Inside Sorriso Clinics",
+      "marqueeItems": [
+        "Dental implants",
+        "Orthodontics",
+        "Children's dentistry",
+        "Teeth whitening",
+        "Fillings and root canals",
+        "WhatsApp follow-up after treatment"
+      ]
     },
     "care": {
       "eyebrow": "Who we care for",
@@ -282,9 +308,74 @@
       "privacy": "Privacy policy",
       "terms": "Terms",
       "phone": "Phone",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "phoneLabel": "Phone",
+      "hoursLabel": "Opening hours"
     },
     "booking": {
+      "badge": "Book online",
+      "title": "Pick your time in a minute",
+      "serviceLabel": "Service",
+      "dayLabel": "Day",
+      "periodLabel": "Time of day",
+      "slotLabel": "Available time",
+      "nameLabel": "Full name",
+      "namePlaceholder": "e.g. Sarah Mahmoud",
+      "phoneLabel": "Mobile number",
+      "phonePlaceholder": "01xxxxxxxxx",
+      "noteLabel": "Comment for the clinic (optional)",
+      "notePlaceholder": "Anything you would like the clinic to know before your visit?",
+      "consentLabel": "I agree to the booking terms and privacy policy",
+      "submitIdle": "Confirm booking",
+      "submitLoading": "Confirming your appointment…",
+      "submitFallback": "Send booking request",
+      "noSlots": "No direct slots are available for this day. Pick another day, or send a request and we will contact you.",
+      "loadingSlots": "Loading available times…",
+      "periods": {
+        "morning": "Morning",
+        "noon": "Afternoon",
+        "evening": "Evening"
+      },
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "successTitle": "Your request is booked",
+      "successBookingRef": "Booking number:",
+      "successFallbackNote": "We have your details and our reception team will contact you to confirm the best time.",
+      "whatsappButton": "Confirm on WhatsApp",
+      "bookAnother": "Book another appointment",
+      "errors": {
+        "nameRequired": "Please enter your full name (at least two letters).",
+        "phoneInvalid": "Please enter a valid Egyptian mobile number.",
+        "consentRequired": "Please agree to the booking terms first.",
+        "slotRequired": "Please pick an available time.",
+        "generic": "Something went wrong while booking, please try again."
+      },
+      "defaultServices": [
+        {
+          "slug": "dental-implants",
+          "label": "Dental implants"
+        },
+        {
+          "slug": "orthodontics",
+          "label": "Orthodontics"
+        },
+        {
+          "slug": "pediatric-dentistry",
+          "label": "Children's dentistry"
+        },
+        {
+          "slug": "teeth-whitening",
+          "label": "Teeth whitening"
+        },
+        {
+          "slug": "fillings-root-canal",
+          "label": "Fillings and root canals"
+        },
+        {
+          "slug": "routine-checkup",
+          "label": "Routine check-up"
+        }
+      ],
       "sectionService": "Service",
       "sectionDay": "Day",
       "sectionPeriod": "Time of day",
@@ -306,6 +397,41 @@
       "summaryDuration": "{n} minutes",
       "summaryCancel": "Free cancellation up to 24 hours before",
       "askPriceWhatsapp": "Ask about the price on WhatsApp"
+    },
+    "meta": {
+      "title": "Sorriso Dental Clinics | Smile makers — Sheikh Zayed",
+      "description": "A dental clinic in The Gate Plaza Mall, Sheikh Zayed, Giza. Calm, precise care for the whole family, with modern equipment and a team of 10 specialists."
+    },
+    "brand": {
+      "name": "Sorriso Dental Clinics",
+      "tagline": "Smile makers",
+      "address": "The Gate Plaza Mall, Sheikh Zayed, Giza",
+      "addressShort": "The Gate Plaza Mall · Sheikh Zayed"
+    },
+    "rating": {
+      "eyebrow": "Trusted by our patients",
+      "score": "4.7",
+      "outOf": "out of 5",
+      "reviewsCount": "Based on 14 Google reviews",
+      "title": "Real reviews from our visitors in Sheikh Zayed",
+      "subtitle": "Real experiences built on calm care, on-time appointments and follow-up after every visit."
+    },
+    "finalCta": {
+      "eyebrow": "Book now",
+      "title": "We are waiting for you at Sorriso!",
+      "subtitle": "Your smile deserves a calm, comfortable experience in the heart of Sheikh Zayed.",
+      "button": "Book your appointment online",
+      "address": "The Gate Plaza Mall, Sheikh Zayed, Giza"
+    },
+    "reels": {
+      "eyebrow": "Inside the clinic",
+      "title": "See Sorriso before you arrive",
+      "subtitle": "Short reels from the clinic: the equipment, the team and how we work. The front reel plays; the two behind it are next.",
+      "label": "Clinic reels",
+      "nowPlaying": "Now playing",
+      "prev": "Previous reel",
+      "next": "Next reel",
+      "slide": "Reel {n}"
     }
   },
   "admin": {
@@ -457,7 +583,37 @@
     "currentSession": "Current session:",
     "signOutHint": "Sign out other devices you no longer recognize. \"Sign out everywhere\" also ends this session.",
     "signOutOthers": "Sign out other sessions",
-    "signOutEverywhere": "Sign out everywhere"
+    "signOutEverywhere": "Sign out everywhere",
+    "settingsTabMedia": "Home videos",
+    "media": {
+      "title": "Home page videos",
+      "desc": "The hero film and the three reels shown on the home page.",
+      "heroTitle": "Hero video",
+      "heroDesc": "The film that plays where the hero image is today. With no video, the image stays.",
+      "heroEmpty": "No hero video yet: the page shows the default image.",
+      "uploadVideo": "Upload a video",
+      "replaceVideo": "Replace the video",
+      "removeHero": "Remove hero video",
+      "removeConfirmTitle": "Remove the hero video?",
+      "removeConfirmMessage": "The hero goes back to the image and the video is deleted from the server.",
+      "videoHint": "MP4 or WebM, up to 50MB. A short, silent clip (5–15s) in a vertical or square frame works best.",
+      "reelsTitle": "Home page reels",
+      "reelsDesc": "Three vertical videos in the \"Inside the clinic\" section: the front one plays, the two behind it are blurred, and they rotate every 7 seconds.",
+      "reelSlot": "Reel {n}",
+      "reelEmpty": "Empty: upload a vertical 9:16 video.",
+      "addReel": "Add a reel",
+      "reelTitleAr": "Arabic caption",
+      "reelTitleEn": "English caption",
+      "reelActive": "Shown on the page",
+      "deleteReel": "Delete reel",
+      "deleteReelTitle": "Delete this reel?",
+      "deleteReelMsg": "The video is deleted from the server permanently.",
+      "maxReached": "All three slots are full. Delete a reel to replace it.",
+      "uploading": "Uploading…",
+      "saved": "Saved",
+      "uploadFailed": "Upload failed",
+      "saveFailed": "Save failed"
+    }
   },
   "common": {
     "toggleTheme": "Toggle color mode",

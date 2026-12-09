@@ -95,6 +95,14 @@ export const bookingCreateSchema = z.object({
 })
 
 // ── Admin booking management schemas (Phase 2d) ──
+// Home page reels: captions and visibility edited from the admin media panel.
+export const reelUpdateSchema = z.object({
+  titleAr: z.string().trim().max(120).nullish(),
+  titleEn: z.string().trim().max(120).nullish(),
+  isActive: z.boolean().optional(),
+  sortOrder: z.number().int().min(0).max(100).optional(),
+})
+
 export const bookingAssignSchema = z.object({
   staffId: z.string().trim().min(1).max(100),
 })
