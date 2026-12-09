@@ -7,15 +7,9 @@ const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigge
 const { data: media } = await useHomeMedia()
 
 const heroVideoPath = computed(() => media.value?.heroVideoPath || '')
-const heroVideoPoster = computed(() => media.value?.heroVideoPosterPath || '/images/landing/hero-child.webp')
 
-// The poster is the first thing a visitor sees, so fetch it early; the film
-// itself only starts downloading when the browser is ready to play it.
-useHead(() => ({
-  link: heroVideoPath.value
-    ? [{ rel: 'preload', as: 'image', href: heroVideoPoster.value, fetchpriority: 'high' }]
-    : [],
-}))
+// With a hero film uploaded, the film is the only hero media: no portrait,
+// no poster frame and no overlay sit behind or above it.
 
 // The film always sits in a wide frame: 16:9 on tablets and desktops, and a
 // slightly taller 16:10 on phones so the band is not a sliver. Whatever the
@@ -94,13 +88,11 @@ function scrollToServices() {
             <video
               :key="heroVideoPath"
               :src="heroVideoPath"
-              :poster="heroVideoPoster"
               class="h-full w-full object-cover object-center"
               autoplay
               :muted="heroMuted"
               loop
               playsinline
-              preload="none"
               :aria-label="$t('home.hero.videoAlt')"
             />
             <button
