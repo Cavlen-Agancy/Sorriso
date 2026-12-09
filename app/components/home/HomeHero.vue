@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ChevronLeft, Star } from 'lucide-vue-next'
+import { ChevronLeft } from 'lucide-vue-next'
 
 const triggerBooking = inject<(serviceSlug?: string) => void>('homeBookingTrigger', () => {})
 
@@ -93,24 +93,6 @@ function scrollToServices() {
             />
           </div>
 
-          <!-- specialists badge -->
-          <span
-            class="absolute -start-3 top-5 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-xs font-bold text-ink shadow-[0_10px_24px_-16px_rgba(15,35,48,0.5)]"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-sorriso-yellow" aria-hidden="true" />
-            {{ $t('home.hero.specialistsBadge') }}
-          </span>
-
-          <!-- rating pill -->
-          <div
-            class="absolute -bottom-4 end-2 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2.5 text-xs font-bold text-ink shadow-[0_14px_30px_-18px_rgba(15,35,48,0.55)]"
-          >
-            <span class="text-sm font-black">4.7</span>
-            <span class="flex items-center gap-0.5 text-sorriso-yellow" aria-hidden="true">
-              <Star v-for="s in 5" :key="s" class="h-3 w-3 fill-current" />
-            </span>
-            <span class="text-ink/60">· {{ $t('home.hero.ratingPillCount') }}</span>
-          </div>
         </div>
 
         <div v-else class="lp-float relative w-full max-w-[430px]">
@@ -141,24 +123,6 @@ function scrollToServices() {
             <path d="M22 150A88 88 0 0 1 30 62" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
           </svg>
 
-          <!-- specialists badge -->
-          <span
-            class="absolute -start-3 top-6 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2 text-xs font-bold text-ink shadow-[0_10px_24px_-16px_rgba(15,35,48,0.5)]"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-sorriso-yellow" aria-hidden="true" />
-            {{ $t('home.hero.specialistsBadge') }}
-          </span>
-
-          <!-- rating pill -->
-          <div
-            class="absolute -bottom-1 end-0 inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2.5 text-xs font-bold text-ink shadow-[0_14px_30px_-18px_rgba(15,35,48,0.55)] sm:end-2"
-          >
-            <span class="text-sm font-black">4.7</span>
-            <span class="flex items-center gap-0.5 text-sorriso-yellow" aria-hidden="true">
-              <Star v-for="s in 5" :key="s" class="h-3 w-3 fill-current" />
-            </span>
-            <span class="text-ink/60">· {{ $t('home.hero.ratingPillCount') }}</span>
-          </div>
         </div>
       </div>
     </div>
