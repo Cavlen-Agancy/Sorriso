@@ -702,7 +702,7 @@ function openAppointment(item: AppointmentDto) {
 
 @media (max-width: 720px) {
   .cal-scroll { max-height: 60vh; }
-  .cal-grid { min-width: 520px; }
+  .cal-grid { min-width: 700px; }
   /* A phone column is ~60px wide: time on the first line, the name wrapping over two
      lines, and a chip tall enough to be a comfortable tap target. */
   .cal-event { flex-direction: column; align-items: stretch; gap: 0; padding: 3px 5px; line-height: 1.2; min-height: 46px; }
