@@ -544,6 +544,7 @@ function openAppointment(item: AppointmentDto) {
                 class="cal-event"
                 :class="toneClass(ev.item.status)"
                 :style="eventStyle(ev)"
+                :title="`${timeLabel(ev.item.startsAt)} · ${ev.item.patient.fullName}`"
                 @click.stop="openAppointment(ev.item)"
               >
                 <span class="cal-event-time">{{ timeLabel(ev.item.startsAt) }}</span>
@@ -560,7 +561,7 @@ function openAppointment(item: AppointmentDto) {
     <div v-if="draft" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="draft = null">
       <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="save">
         <h2 class="mb-1 text-lg font-bold">{{ t('calCreate') }}</h2>
-        <p class="mb-4 text-xs adm-muted">{{ weekdayName(draft.date) }} · {{ draft.date }}</p>
+        <p class="mb-4 text-xs adm-muted">{{ weekdayName(draft.date) }} · {{ dateDisplay }}</p>
         <div class="grid grid-cols-2 gap-3">
           <div class="col-span-2">
             <label class="adm-label">{{ t('calService') }}</label>
@@ -702,10 +703,11 @@ function openAppointment(item: AppointmentDto) {
 @media (max-width: 720px) {
   .cal-scroll { max-height: 60vh; }
   .cal-grid { min-width: 520px; }
-  /* Two readable lines per chip on a phone: time, then the name with an ellipsis. */
-  .cal-event { flex-direction: column; align-items: stretch; gap: 0; padding: 3px 5px; line-height: 1.15; }
-  .cal-event-time { font-size: 9.5px; }
-  .cal-event-name { display: block; width: 100%; font-size: 10.5px; }
+  /* A phone column is ~60px wide: time on the first line, the name wrapping over two
+     lines, and a chip tall enough to be a comfortable tap target. */
+  .cal-event { flex-direction: column; align-items: stretch; gap: 0; padding: 3px 5px; line-height: 1.2; min-height: 46px; }
+  .cal-event-time { font-size: 9.5px; opacity: .85; }
+  .cal-event-name { display: -webkit-box; width: 100%; font-size: 10.5px; white-space: normal; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-overflow: ellipsis; }
   .cal-event-svc { display: none; }
   .cal-legend-hint { display: none; }
   .cal-month-cell { min-height: 84px; padding: 4px; }
