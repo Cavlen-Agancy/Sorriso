@@ -1625,7 +1625,15 @@
     "notes": "Notes (optional)",
     "notes_hint": "Anything we should know before your visit",
     "consent": "I agree to receive messages and offers from the clinic",
-    "form_title": "Your details"
+    "form_title": "Your details",
+    "service_q": "Which service do you need?",
+    "service_pick": "Choose a service",
+    "day_q": "Pick a day",
+    "time_q": "Pick a time",
+    "notes_q": "Anything we should know before your visit?",
+    "pick_service_first": "Choose a service first to see the available days.",
+    "pick_day_first": "Pick a day to see the available times.",
+    "pending_note": "Your slot is recorded as a request and the clinic confirms it by phone."
   },
   "cookieConsent": {
     "body": "We use essential cookies to run the site. With your permission we also use analytics and advertising cookies to understand how the site is used. We never send your name, phone number or appointment details to those services.",

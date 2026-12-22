@@ -26,7 +26,6 @@ interface DayDto {
 const { t, locale } = useI18n()
 const api = useApi()
 
-const step = ref(1)
 const services = ref<ServiceDto[]>([])
 const servicesLoading = ref(true)
 const selectedServiceId = ref<string>('')
@@ -113,7 +112,6 @@ async function loadServices() {
       const match = data.services.find((s) => s.slug === props.initialSlug)
       if (match) {
         selectedServiceId.value = match.id
-        step.value = 2
         await loadMonth()
       }
     }
@@ -156,12 +154,11 @@ async function loadSlots(date: string) {
   }
 }
 
-async function chooseService(service: ServiceDto) {
-  selectedServiceId.value = service.id
+async function onServiceChange() {
   selectedDate.value = ''
   selectedSlot.value = ''
+  slots.value = []
   await loadMonth()
-  step.value = 2
 }
 
 async function chooseDay(day: { date: string; count: number }) {
@@ -172,19 +169,22 @@ async function chooseDay(day: { date: string; count: number }) {
 
 function chooseSlot(slot: SlotDto) {
   selectedSlot.value = slot.startAt
+  errorMessage.value = ''
 }
 
 function validate(): boolean {
   fieldErrors.fullName = form.fullName.trim().length < 2 ? t('book.name') : undefined
   const digits = form.phone.replace(/[^\d]/g, '')
   fieldErrors.phone = digits.length < 8 ? t('book.phone') : undefined
-  return !fieldErrors.fullName && !fieldErrors.phone
+  if (!selectedServiceId.value) errorMessage.value = t('book.service')
+  if (!selectedSlot.value) errorMessage.value = t('book.time')
+  return !fieldErrors.fullName && !fieldErrors.phone && Boolean(selectedServiceId.value) && Boolean(selectedSlot.value)
 }
 
 async function submit() {
+  errorMessage.value = ''
   if (!validate()) return
   submitting.value = true
-  errorMessage.value = ''
   try {
     const data = await api.post<{
       reference: string
@@ -201,16 +201,13 @@ async function submit() {
       notes: form.notes.trim() || null,
       marketingConsent: form.marketingConsent,
       locale: locale.value,
-      locale: locale.value,
     })
     result.value = data
-    step.value = 4
   } catch (error) {
     const apiError = error as { status?: number; message?: string }
     if (apiError.status === 409) {
       errorMessage.value = t('book.taken')
       if (selectedDate.value) await loadSlots(selectedDate.value)
-      step.value = 2
     } else {
       errorMessage.value = apiError.message || t('book.error')
     }
@@ -221,171 +218,249 @@ async function submit() {
 
 function reset() {
   result.value = null
-  step.value = 1
   selectedServiceId.value = ''
   selectedDate.value = ''
   selectedSlot.value = ''
   slots.value = []
+  monthDays.value = []
   form.fullName = ''
   form.phone = ''
   form.email = ''
+  form.notes = ''
+  form.marketingConsent = false
 }
 
 onMounted(loadServices)
 </script>
 
 <template>
-  <section class="section rule">
-    <div class="shell">
-      <span class="kicker">{{ t('book.kicker') }}</span>
-      <h1 class="section-title section-title--lg" style="margin-top:14px">{{ t('book.title') }}</h1>
-      <p class="lead" style="margin-top:14px; max-width:60ch">{{ t('book.lead') }}</p>
-
-      <ol v-if="!result" class="bk-steps">
-        <li class="bk-step" :class="{ 'is-active': step === 1, 'is-done': step > 1 }"><i>1</i>{{ t('book.step1') }}</li>
-        <li class="bk-step" :class="{ 'is-active': step === 2, 'is-done': step > 2 }"><i>2</i>{{ t('book.step2') }}</li>
-        <li class="bk-step" :class="{ 'is-active': step === 3 }"><i>3</i>{{ t('book.step3') }}</li>
-      </ol>
-
-      <p v-if="errorMessage" class="bk-error" style="margin-bottom:16px">{{ errorMessage }}</p>
-
-      <!-- Step 1: service -->
-      <div v-if="step === 1 && !result" class="bk-panel">
-        <p v-if="servicesLoading" class="bk-empty">…</p>
-        <div v-else-if="services.length === 0" class="bk-empty">{{ t('book.no_slots') }}</div>
-        <div v-else class="bk-services">
-          <button
-            v-for="service in services"
-            :key="service.id"
-            type="button"
-            class="bk-service"
-            :class="{ 'is-selected': selectedServiceId === service.id }"
-            @click="chooseService(service)"
-          >
-            <h3>{{ serviceName(service) }}</h3>
-            <p>{{ serviceDescription(service) }}</p>
-            <span class="bk-meta">{{ service.durationMinutes }} {{ t('book.minutes') }}</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Step 2: day + time -->
-      <div v-else-if="step === 2 && !result" class="bk-panel">
-        <div class="bk-summary">
-          <dl>
-            <dt>{{ t('book.service') }}</dt>
-            <dd>{{ serviceName(selectedService) }}</dd>
-          </dl>
-        </div>
-
-        <div class="bk-strip">
-          <button
-            v-for="day in strip"
-            :key="day.date"
-            type="button"
-            class="bk-day"
-            :class="{ 'is-selected': selectedDate === day.date }"
-            :disabled="!day.isOpen || day.count === 0"
-            @click="chooseDay(day)"
-          >
-            <span>{{ dayLabel(day.date) }}</span>
-            <b>{{ dayNumber(day.date) }}</b>
-            <small>{{ day.count > 0 ? `${day.count}` : '—' }}</small>
-          </button>
-        </div>
-
-        <p v-if="!selectedDate" class="bk-empty">{{ t('book.date') }}</p>
-        <p v-else-if="slotsLoading" class="bk-empty">…</p>
-        <p v-else-if="slots.length === 0" class="bk-empty">{{ dayClosed ? t('book.closed') : t('book.no_slots') }}</p>
-        <div v-else class="bk-slots">
-          <button
-            v-for="slot in slots"
-            :key="slot.startAt"
-            type="button"
-            class="bk-slot"
-            :class="{ 'is-selected': selectedSlot === slot.startAt }"
-            @click="chooseSlot(slot)"
-          >
-            {{ formatTime(slot.startAt) }}
-          </button>
-        </div>
-
-        <div class="bk-actions">
-          <button type="button" class="btn btn-outline" @click="step = 1">{{ t('book.back') }}</button>
-          <button type="button" class="btn btn-primary" :disabled="!selectedSlot" @click="step = 3">{{ t('book.next') }}</button>
-        </div>
-      </div>
-
-      <!-- Step 3: details -->
-      <div v-else-if="step === 3 && !result" class="bk-panel bk-panel--card">
-        <div class="bk-summary">
-          <dl>
-            <dt>{{ t('book.service') }}</dt>
-            <dd>{{ serviceName(selectedService) }}</dd>
-            <dt>{{ t('book.date') }}</dt>
-            <dd>{{ formatDateTime(selectedSlot) }}</dd>
-          </dl>
-        </div>
-
-        <form class="bk-form" novalidate @submit.prevent="submit">
-          <h2 class="bk-form-title">{{ t('book.form_title') }}</h2>
-          <div class="bk-field">
-            <label for="bk-name">{{ t('book.name') }}</label>
-            <input id="bk-name" v-model="form.fullName" type="text" autocomplete="name" required>
-            <span v-if="fieldErrors.fullName" class="bk-error">{{ fieldErrors.fullName }}</span>
-          </div>
-          <div class="bk-field-row">
-            <div class="bk-field">
-              <label for="bk-phone">{{ t('book.phone') }}</label>
-              <input id="bk-phone" v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
-              <span v-if="fieldErrors.phone" class="bk-error">{{ fieldErrors.phone }}</span>
-            </div>
-            <div class="bk-field">
-              <label for="bk-email">{{ t('book.email') }}</label>
-              <input id="bk-email" v-model="form.email" type="email" autocomplete="email" dir="ltr">
-              <small class="bk-hint">{{ t('book.email_hint') }}</small>
-            </div>
-          </div>
-          <div class="bk-field">
-            <label for="bk-notes">{{ t('book.notes') }}</label>
-            <textarea id="bk-notes" v-model="form.notes" rows="3" :placeholder="t('book.notes_hint')" />
-          </div>
-          <label class="bk-consent">
-            <input v-model="form.marketingConsent" type="checkbox">
-            <span>{{ t('book.consent') }}</span>
-          </label>
-
-          <div class="bk-actions bk-actions--form">
-            <button type="button" class="bk-back" @click="step = 2">{{ t('book.back') }}</button>
-            <button type="submit" class="bk-submit" :disabled="submitting">
-              {{ submitting ? t('book.submitting') : t('book.submit') }}
-            </button>
-          </div>
-          <p class="bk-privacy">{{ t('book.privacy_note') }}</p>
-        </form>
-      </div>
+  <section class="bkq">
+    <div class="bkq-shell">
+      <header class="bkq-head">
+        <span class="bkq-kicker">{{ t('book.kicker') }}</span>
+        <h1 class="bkq-title">{{ t('book.title') }}</h1>
+        <p class="bkq-lead">{{ t('book.lead') }}</p>
+      </header>
 
       <!-- Success -->
-      <div v-if="result" class="bk-success">
-        <span class="kicker">{{ t('book.reference') }}</span>
-        <h2>{{ t('book.success_title') }}</h2>
-        <p class="bk-ref" dir="ltr">{{ result.reference }}</p>
-        <p style="margin-top:14px; max-width:60ch">{{ t('book.success_body') }}</p>
-        <div class="bk-summary" style="margin-top:22px">
-          <dl>
-            <dt>{{ t('book.service') }}</dt>
-            <dd>{{ locale === 'ar' ? result.serviceNameAr : result.serviceNameEn }}</dd>
-            <dt>{{ t('book.date') }}</dt>
-            <dd>{{ formatDateTime(result.startsAt) }}</dd>
-            <dt>{{ t('book.duration') }}</dt>
-            <dd>{{ result.durationMinutes }} {{ t('book.minutes') }}</dd>
-          </dl>
-        </div>
-        <div class="bk-actions" style="margin-top:24px">
-          <button type="button" class="btn btn-primary" @click="reset">{{ t('book.new_booking') }}</button>
-          <NuxtLink class="link-arrow" to="/">{{ t('book.home') }}</NuxtLink>
+      <div v-if="result" class="bkq-card bkq-success">
+        <span class="bkq-kicker">{{ t('book.reference') }}</span>
+        <h2 class="bkq-success-title">{{ t('book.success_title') }}</h2>
+        <p class="bkq-ref" dir="ltr">{{ result.reference }}</p>
+        <p class="bkq-success-body">{{ t('book.success_body') }}</p>
+        <dl class="bkq-summary">
+          <div><dt>{{ t('book.service') }}</dt><dd>{{ locale === 'ar' ? result.serviceNameAr : result.serviceNameEn }}</dd></div>
+          <div><dt>{{ t('book.date') }}</dt><dd>{{ formatDateTime(result.startsAt) }}</dd></div>
+          <div><dt>{{ t('book.duration') }}</dt><dd>{{ result.durationMinutes }} {{ t('book.minutes') }}</dd></div>
+        </dl>
+        <div class="bkq-success-actions">
+          <button type="button" class="bkq-submit" @click="reset">{{ t('book.new_booking') }}</button>
+          <NuxtLink class="bkq-link" to="/">{{ t('book.home') }}</NuxtLink>
         </div>
       </div>
+
+      <!-- Form -->
+      <form v-else class="bkq-card" novalidate @submit.prevent="submit">
+        <div class="bkq-row">
+          <label class="bkq-fl">
+            <input v-model="form.fullName" type="text" autocomplete="name" :placeholder="t('book.name')" required>
+            <span>{{ t('book.name') }} *</span>
+          </label>
+          <label class="bkq-fl">
+            <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+            <span>{{ t('book.phone') }} *</span>
+          </label>
+        </div>
+        <p v-if="fieldErrors.fullName || fieldErrors.phone" class="bkq-error">{{ fieldErrors.fullName || fieldErrors.phone }}</p>
+
+        <div class="bkq-row bkq-row--single">
+          <label class="bkq-fl">
+            <input v-model="form.email" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
+            <span>{{ t('book.email') }}</span>
+          </label>
+        </div>
+
+        <div class="bkq-group">
+          <h2 class="bkq-q">{{ t('book.service_q') }} *</h2>
+          <div class="bkq-fl bkq-fl--select">
+            <select v-model="selectedServiceId" required @change="onServiceChange">
+              <option value="" disabled>{{ t('book.service_pick') }}</option>
+              <option v-for="service in services" :key="service.id" :value="service.id">
+                {{ serviceName(service) }} · {{ service.durationMinutes }} {{ t('book.minutes') }}
+              </option>
+            </select>
+            <span>{{ t('book.service') }}</span>
+          </div>
+          <p v-if="selectedService" class="bkq-hint">{{ serviceDescription(selectedService) }}</p>
+        </div>
+
+        <div class="bkq-group">
+          <h2 class="bkq-q">{{ t('book.day_q') }} *</h2>
+          <p v-if="!selectedServiceId" class="bkq-hint">{{ t('book.pick_service_first') }}</p>
+          <div v-else class="bkq-days">
+            <button
+              v-for="day in strip"
+              :key="day.date"
+              type="button"
+              class="bkq-day"
+              :class="{ 'is-selected': selectedDate === day.date }"
+              :disabled="!day.isOpen || day.count === 0"
+              @click="chooseDay(day)"
+            >
+              <span>{{ dayLabel(day.date) }}</span>
+              <b>{{ dayNumber(day.date) }}</b>
+              <small>{{ day.count > 0 ? day.count : '—' }}</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="bkq-group">
+          <h2 class="bkq-q">{{ t('book.time_q') }} *</h2>
+          <p v-if="!selectedDate" class="bkq-hint">{{ t('book.pick_day_first') }}</p>
+          <p v-else-if="slotsLoading" class="bkq-hint">…</p>
+          <p v-else-if="slots.length === 0" class="bkq-hint">{{ dayClosed ? t('book.closed') : t('book.no_slots') }}</p>
+          <div v-else class="bkq-slots">
+            <button
+              v-for="slot in slots"
+              :key="slot.startAt"
+              type="button"
+              class="bkq-slot"
+              :class="{ 'is-selected': selectedSlot === slot.startAt }"
+              @click="chooseSlot(slot)"
+            >
+              {{ formatTime(slot.startAt) }}
+            </button>
+          </div>
+        </div>
+
+        <div class="bkq-group">
+          <h2 class="bkq-q">{{ t('book.notes_q') }}</h2>
+          <label class="bkq-fl bkq-fl--area">
+            <textarea v-model="form.notes" rows="4" :placeholder="t('book.notes_hint')" />
+            <span>{{ t('book.notes') }}</span>
+          </label>
+        </div>
+
+        <label class="bkq-consent">
+          <input v-model="form.marketingConsent" type="checkbox">
+          <span>{{ t('book.consent') }}</span>
+        </label>
+
+        <p v-if="errorMessage" class="bkq-error bkq-error--box">{{ errorMessage }}</p>
+
+        <div class="bkq-actions">
+          <button type="submit" class="bkq-submit" :disabled="submitting">
+            {{ submitting ? t('book.submitting') : t('book.submit') }}
+          </button>
+        </div>
+        <p class="bkq-note">{{ t('book.pending_note') }}</p>
+        <p class="bkq-note bkq-note--muted">{{ t('book.privacy_note') }}</p>
+      </form>
     </div>
   </section>
 </template>
+
+<style scoped>
+.bkq {
+  background: #F6F0E3;
+  padding: clamp(28px, 5vw, 64px) 16px clamp(48px, 7vw, 88px);
+}
+.bkq-shell { max-width: 880px; margin: 0 auto; }
+.bkq-head { text-align: center; margin-bottom: clamp(20px, 3vw, 32px); }
+.bkq-kicker {
+  display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: #246C95;
+}
+.bkq-title { margin: 10px 0 0; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.15; font-weight: 800; color: #0F2330; }
+.bkq-lead { margin: 12px auto 0; max-width: 56ch; font-size: clamp(14px, 1.6vw, 16px); line-height: 1.7; color: #4A5D6B; }
+
+.bkq-card {
+  background: #FFFCF5; border: 1px solid #E6DFCF; border-radius: 22px;
+  padding: clamp(20px, 3.4vw, 40px); box-shadow: 0 24px 60px -48px rgba(15, 35, 48, .45);
+}
+
+.bkq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.bkq-row--single { grid-template-columns: 1fr; margin-top: 18px; }
+
+.bkq-fl { position: relative; display: block; }
+.bkq-fl input, .bkq-fl select, .bkq-fl textarea {
+  width: 100%; font: inherit; font-size: 15px; color: #0F2330;
+  background: #fff; border: 1.5px solid #E6DFCF; border-radius: 14px;
+  padding: 18px 16px 12px; outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.bkq-fl textarea { min-height: 108px; resize: vertical; }
+.bkq-fl select { appearance: none; cursor: pointer; }
+.bkq-fl span {
+  position: absolute; inset-inline-start: 14px; top: -8px; padding: 0 6px;
+  background: #FFFCF5; font-size: 11.5px; font-weight: 700; color: #4A5D6B; pointer-events: none;
+}
+.bkq-fl input:focus, .bkq-fl select:focus, .bkq-fl textarea:focus {
+  border-color: #246C95; box-shadow: 0 0 0 4px rgba(36, 108, 149, .12);
+}
+.bkq-fl--select::after {
+  content: ''; position: absolute; inset-inline-end: 18px; top: 50%; width: 8px; height: 8px;
+  border-inline-end: 2px solid #4A5D6B; border-bottom: 2px solid #4A5D6B;
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+.bkq-fl--area span { top: -8px; }
+
+.bkq-group { margin-top: 26px; }
+.bkq-q { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #0F2330; }
+.bkq-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #4A5D6B; }
+
+.bkq-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.bkq-day {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 4px; border: 1.5px solid #E6DFCF; border-radius: 12px;
+  background: #fff; color: #0F2330; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.bkq-day span { font-size: 10.5px; font-weight: 700; color: #4A5D6B; }
+.bkq-day b { font-size: 15px; font-weight: 800; }
+.bkq-day small { font-size: 10px; color: #246C95; }
+.bkq-day:hover:not(:disabled) { border-color: #246C95; }
+.bkq-day.is-selected { background: #123A52; border-color: #123A52; }
+.bkq-day.is-selected span, .bkq-day.is-selected b, .bkq-day.is-selected small { color: #FFFCF5; }
+.bkq-day:disabled { opacity: .42; cursor: not-allowed; }
+
+.bkq-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.bkq-slot {
+  padding: 11px 6px; border: 1.5px solid #E6DFCF; border-radius: 12px; background: #fff;
+  font: inherit; font-size: 13.5px; font-weight: 700; color: #0F2330; cursor: pointer;
+}
+.bkq-slot:hover { border-color: #246C95; }
+.bkq-slot.is-selected { background: #123A52; border-color: #123A52; color: #FFFCF5; }
+
+.bkq-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; font-size: 13px; line-height: 1.6; color: #4A5D6B; cursor: pointer; }
+.bkq-consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: #123A52; flex: none; }
+
+.bkq-error { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #B3261E; }
+.bkq-error--box { padding: 12px 14px; border-radius: 12px; background: #FBE7E1; }
+
+.bkq-actions { margin-top: 22px; }
+.bkq-submit {
+  width: 100%; padding: 16px 20px; border: 0; border-radius: 14px;
+  background: #123A52; color: #FFFCF5; font: inherit; font-size: 15.5px; font-weight: 800;
+  cursor: pointer; transition: background .15s ease;
+}
+.bkq-submit:hover { background: #0E2C40; }
+.bkq-submit:disabled { opacity: .6; cursor: progress; }
+.bkq-note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #4A5D6B; text-align: center; }
+.bkq-note--muted { color: #808A93; }
+
+.bkq-success { text-align: center; }
+.bkq-success-title { margin: 8px 0 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: #0F2330; }
+.bkq-ref { margin: 10px 0 0; font-size: 22px; font-weight: 800; letter-spacing: .08em; color: #246C95; }
+.bkq-success-body { margin: 14px auto 0; max-width: 52ch; font-size: 14px; line-height: 1.7; color: #4A5D6B; }
+.bkq-summary { margin: 22px 0 0; display: grid; gap: 10px; text-align: start; }
+.bkq-summary div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dashed #E6DFCF; padding-bottom: 8px; }
+.bkq-summary dt { font-size: 12.5px; color: #4A5D6B; }
+.bkq-summary dd { margin: 0; font-size: 13.5px; font-weight: 700; color: #0F2330; }
+.bkq-success-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+.bkq-link { font-size: 13px; font-weight: 700; color: #246C95; text-decoration: none; }
+
+@media (max-width: 640px) {
+  .bkq-row { grid-template-columns: 1fr; }
+  .bkq-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bkq-card { border-radius: 18px; }
+}
+</style>
