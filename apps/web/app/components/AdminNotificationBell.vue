@@ -54,31 +54,30 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="relative">
-    <button class="relative rounded border border-line px-2.5 py-1.5 text-sm font-semibold hover:bg-sand" @click="toggle">
-      Notifications
-      <span
-        v-if="count > 0"
-        class="absolute -end-1.5 -top-1.5 min-w-[18px] rounded-full bg-yellow px-1 text-[11px] font-bold leading-[18px] text-ink"
-      >{{ count }}</span>
+    <button class="adm-icon-btn" type="button" aria-label="Notifications" @click="toggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M13.7 20a2 2 0 0 1-3.4 0" />
+      </svg>
+      <span v-if="count > 0" class="adm-dot-alert" />
     </button>
 
-    <div v-if="open" class="absolute start-0 top-11 z-50 w-[340px] rounded border border-line bg-white shadow-xl">
-      <div class="flex items-center justify-between border-b border-line px-3 py-2">
-        <span class="text-sm font-bold">Notifications</span>
-        <button class="text-xs font-semibold text-blue-700 hover:underline" @click="markAll">Mark all read</button>
+    <div v-if="open" class="adm-card absolute end-0 top-12 z-50 w-[340px] overflow-hidden shadow-xl">
+      <div class="adm-card-head !py-3">
+        <span class="adm-card-title !text-[15px]">Notifications</span>
+        <button class="adm-btn adm-btn--sm adm-btn--ghost" type="button" @click="markAll">Mark all read</button>
       </div>
       <ul class="max-h-[360px] overflow-auto">
-        <li v-if="items.length === 0" class="px-3 py-6 text-center text-sm text-ink-muted">Nothing yet</li>
+        <li v-if="items.length === 0" class="adm-empty !py-8">Nothing yet</li>
         <li
           v-for="item in items"
           :key="item.id"
-          class="cursor-pointer border-b border-line px-3 py-2.5 text-sm last:border-0 hover:bg-sand"
-          :class="{ 'font-semibold': !item.isRead }"
+          class="cursor-pointer border-b border-[#EDF1F3] px-4 py-3 text-sm last:border-0 hover:bg-[#F5F8F9]"
+          :class="{ 'font-medium': !item.isRead }"
           @click="openItem(item)"
         >
-          <p class="text-ink">{{ item.title }}</p>
-          <p class="text-xs text-ink-muted">{{ item.body }}</p>
-          <p class="mt-1 text-[11px] text-ink-muted">{{ new Date(item.createdAt).toLocaleString() }}</p>
+          <p class="adm-muted !text-[#0F1B21]">{{ item.title }}</p>
+          <p class="text-[13px] adm-muted">{{ item.body }}</p>
+          <p class="mt-1 text-[11.5px] adm-muted">{{ new Date(item.createdAt).toLocaleString() }}</p>
         </li>
       </ul>
     </div>

@@ -119,7 +119,7 @@ watch(() => route.path, () => { open.value = false })
           </div>
           <div class="adm-topbar-actions">
             <AdminNotificationBell />
-            <NuxtLink to="/" target="_blank" class="adm-btn adm-btn--sm hidden sm:inline-flex">
+            <NuxtLink to="/" target="_blank" class="adm-btn adm-btn--sm adm-hide-sm">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path :d="icon('external')" />
               </svg>

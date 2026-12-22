@@ -193,7 +193,7 @@ function dayLabel(day: string) {
                 :class="{ 'is-peak': point.count === chart.max && point.count > 0 }"
                 :title="`${dayLabel(point.day)}: ${point.count}`"
               >
-                <span class="adm-chart-value">{{ point.count }}</span>
+                <span v-if="point.count > 0" class="adm-chart-value">{{ point.count }}</span>
                 <div class="adm-chart-bar" :style="{ height: `${Math.max(3, point.height)}%` }" />
                 <span class="adm-chart-label">{{ dayLabel(point.day) }}</span>
               </div>
