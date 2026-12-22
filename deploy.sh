@@ -14,7 +14,7 @@ export SORRISO_API_IMAGE SORRISO_WEB_IMAGE
 
 COMPOSE_FILE="docker-compose.prod.yml"
 API_CONTAINER="sorriso_api"
-WEB_CONTAINER="sorriso_web"
+WEB_CONTAINER="sorriso_app"
 DB_CONTAINER="sorriso_postgres"
 BACKUP_DIR="${BACKUP_DIR:-/opt/apps/backups/sorriso}"
 LOCK="/var/lock/sorriso-deploy.lock"
