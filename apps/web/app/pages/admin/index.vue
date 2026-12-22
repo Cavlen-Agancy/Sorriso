@@ -19,7 +19,7 @@ interface Overview {
 }
 
 const api = useApi()
-const { t, locale, formatDate, serviceName } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, serviceName } = useAdminI18n()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
 const error = ref('')
@@ -102,7 +102,7 @@ function fmt(iso: string) {
 }
 
 function dayLabel(day: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short' })
+  return new Intl.DateTimeFormat(adminLocale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short' })
     .format(new Date(`${day}T12:00:00`))
 }
 </script>

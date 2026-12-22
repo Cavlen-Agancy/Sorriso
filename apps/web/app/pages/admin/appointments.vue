@@ -31,6 +31,7 @@ interface HistoryRow {
 interface ServiceDto { id: string; nameAr: string; nameEn: string; durationMinutes: number }
 
 const api = useApi()
+const { t, locale: adminLocale, formatDate, serviceName } = useAdminI18n()
 const { locale } = useI18n()
 const { can } = useAdminAuth()
 const route = useRoute()
@@ -73,12 +74,16 @@ const statusTone: Record<string, string> = {
   NO_SHOW: 'adm-badge--no_show',
 }
 
+const STATUS_KEY: Record<string, string> = {
+  PENDING: 'statusPending', CONFIRMED: 'statusConfirmed', COMPLETED: 'statusCompleted',
+  CANCELLED: 'statusCancelled', REJECTED: 'statusRejected', NO_SHOW: 'statusNoShow',
+}
+function statusLabel(status: string) {
+  return t((STATUS_KEY[status] ?? 'statusPending') as never)
+}
+
 function fmt(iso: string) {
-  return new Intl.DateTimeFormat('en-GB', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'Africa/Cairo',
-  }).format(new Date(iso))
+  return formatDate(iso)
 }
 
 function toClinicDate(iso: string) {
@@ -199,52 +204,52 @@ onMounted(async () => {
   <div>
     <header class="adm-page-head items-end">
       <div>
-        <h1 class="adm-page-title">Appointments</h1>
-        <p class="adm-page-sub">{{ total }} total</p>
+        <h1 class="adm-page-title">{{ t('apTitle') }}</h1>
+        <p class="adm-page-sub">{{ total }} {{ t('apTotalWord') }}</p>
       </div>
     </header>
 
     <form class="adm-card mb-4 grid grid-cols-1 gap-3 p-4 md:grid-cols-6" @submit.prevent="applyFilters">
       <div class="md:col-span-2">
-        <label class="adm-label" for="q">Search</label>
-        <input id="q" v-model="filters.q" class="adm-input" placeholder="Name, phone or reference">
+        <label class="adm-label" for="q">{{ t('apSearch') }}</label>
+        <input id="q" v-model="filters.q" class="adm-input" :placeholder="t('apSearchHint')">
       </div>
       <div>
-        <label class="adm-label" for="status">Status</label>
+        <label class="adm-label" for="status">{{ t('apStatus') }}</label>
         <select id="status" v-model="filters.status" class="adm-input">
-          <option value="">Any</option>
+          <option value="">{{ t('apAny') }}</option>
           <option v-for="s in STATUSES" :key="s" :value="s">{{ s }}</option>
         </select>
       </div>
       <div>
-        <label class="adm-label" for="service">Service</label>
+        <label class="adm-label" for="service">{{ t('apService') }}</label>
         <select id="service" v-model="filters.serviceId" class="adm-input">
-          <option value="">Any</option>
-          <option v-for="s in services" :key="s.id" :value="s.id">{{ s.nameEn }}</option>
+          <option value="">{{ t('apAny') }}</option>
+          <option v-for="s in services" :key="s.id" :value="s.id">{{ serviceName(s) }}</option>
         </select>
       </div>
       <div>
-        <label class="adm-label" for="from">From</label>
+        <label class="adm-label" for="from">{{ t('apFrom') }}</label>
         <input id="from" v-model="filters.from" class="adm-input" type="date">
       </div>
       <div>
-        <label class="adm-label" for="to">To</label>
+        <label class="adm-label" for="to">{{ t('apTo') }}</label>
         <input id="to" v-model="filters.to" class="adm-input" type="date">
       </div>
       <div class="flex items-end gap-2 md:col-span-6">
-        <button class="adm-btn adm-btn--primary" type="submit">Apply</button>
-        <button class="adm-btn" type="button" @click="clearFilters">Clear</button>
+        <button class="adm-btn adm-btn--primary" type="submit">{{ t('apApply') }}</button>
+        <button class="adm-btn" type="button" @click="clearFilters">{{ t('apClear') }}</button>
       </div>
     </form>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">No appointments match these filters.</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
+      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">{{ t('apEmpty') }}</p>
       <table v-else class="adm-table">
         <thead>
-          <tr><th>Reference</th><th>Patient</th><th>Service</th><th>When</th><th>Status</th><th /></tr>
+          <tr><th>{{ t('colReference') }}</th><th>{{ t('colPatient') }}</th><th>{{ t('colService') }}</th><th>{{ t('colWhen') }}</th><th>{{ t('colStatus') }}</th><th /></tr>
         </thead>
         <tbody>
           <tr v-for="item in items" :key="item.id">
@@ -253,11 +258,11 @@ onMounted(async () => {
               <p class="font-semibold">{{ item.patient.fullName }}</p>
               <p class="text-xs adm-muted" dir="ltr">{{ item.patient.phone }}</p>
             </td>
-            <td>{{ item.serviceNameEn }}</td>
+            <td>{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
             <td class="whitespace-nowrap">{{ fmt(item.startsAt) }}</td>
-            <td><span class="adm-badge" :class="statusTone[item.status]">{{ item.status }}</span></td>
+            <td><span class="adm-badge" :class="statusTone[item.status]">{{ statusLabel(item.status) }}</span></td>
             <td class="text-end">
-              <button class="adm-btn !px-2.5 !py-1 text-xs" @click="openDetail(item.id)">Open</button>
+              <button class="adm-btn !px-2.5 !py-1 text-xs" @click="openDetail(item.id)">{{ t('apOpen') }}</button>
             </td>
           </tr>
         </tbody>
@@ -265,17 +270,17 @@ onMounted(async () => {
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">{{ t('apPage') }} {{ page }} {{ t('apOf') }} {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
-        <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">Previous</button>
-        <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">Next</button>
+        <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
+        <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>
       </div>
     </div>
 
     <!-- detail panel -->
     <div v-if="selected || detailLoading" class="adm-modal-backdrop flex justify-end" @click.self="selected = null">
       <div class="adm-modal h-full w-full max-w-[560px] overflow-y-auto rounded-none rounded-s-2xl p-6">
-        <p v-if="detailLoading" class="adm-page-sub">Loading…</p>
+        <p v-if="detailLoading" class="adm-page-sub">{{ t('apLoading') }}</p>
         <template v-else-if="selected">
           <div class="mb-4 flex items-start justify-between gap-3">
             <div>
@@ -284,57 +289,57 @@ onMounted(async () => {
               <p class="adm-page-sub" dir="ltr">{{ selected.patient.phone }}</p>
               <p v-if="selected.patient.email" class="adm-page-sub" dir="ltr">{{ selected.patient.email }}</p>
             </div>
-            <button class="adm-btn !px-2 !py-1" @click="selected = null">Close</button>
+            <button class="adm-btn !px-2 !py-1" @click="selected = null">{{ t('apClose') }}</button>
           </div>
 
           <div class="mb-4 flex flex-wrap gap-2">
-            <span class="adm-badge" :class="statusTone[selected.status]">{{ selected.status }}</span>
-            <span class="adm-badge bg-[#F5F8F9]">{{ selected.serviceNameEn }}</span>
-            <span class="adm-badge bg-[#F5F8F9]">{{ selected.serviceDurationMinutes }} min</span>
+            <span class="adm-badge" :class="statusTone[selected.status]">{{ statusLabel(selected.status) }}</span>
+            <span class="adm-badge bg-[#F5F8F9]">{{ serviceName({ nameAr: selected.serviceNameAr, nameEn: selected.serviceNameEn }) }}</span>
+            <span class="adm-badge bg-[#F5F8F9]">{{ selected.serviceDurationMinutes }} {{ t('apMin') }}</span>
           </div>
 
           <p v-if="actionError" class="adm-alert adm-alert--error mb-3">{{ actionError }}</p>
 
           <div class="mb-4 flex flex-wrap gap-2">
-            <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'PENDING'" class="adm-btn adm-btn--primary" :disabled="busy" @click="changeStatus('CONFIRMED')">Confirm</button>
-            <button v-if="can('CANCEL_APPOINTMENTS') && selected.status === 'PENDING'" class="adm-btn adm-btn--danger" :disabled="busy" @click="changeStatus('REJECTED')">Reject</button>
-            <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'CONFIRMED'" class="adm-btn" :disabled="busy" @click="changeStatus('COMPLETED')">Mark completed</button>
-            <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'CONFIRMED'" class="adm-btn" :disabled="busy" @click="changeStatus('NO_SHOW')">No-show</button>
-            <button v-if="can('CANCEL_APPOINTMENTS') && ['PENDING','CONFIRMED'].includes(selected.status)" class="adm-btn adm-btn--danger" :disabled="busy" @click="changeStatus('CANCELLED')">Cancel</button>
+            <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'PENDING'" class="adm-btn adm-btn--primary" :disabled="busy" @click="changeStatus('CONFIRMED')">{{ t('apConfirm') }}</button>
+            <button v-if="can('CANCEL_APPOINTMENTS') && selected.status === 'PENDING'" class="adm-btn adm-btn--danger" :disabled="busy" @click="changeStatus('REJECTED')">{{ t('apReject') }}</button>
+            <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'CONFIRMED'" class="adm-btn" :disabled="busy" @click="changeStatus('COMPLETED')">{{ t('apComplete') }}</button>
+            <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'CONFIRMED'" class="adm-btn" :disabled="busy" @click="changeStatus('NO_SHOW')">{{ t('apNoShow') }}</button>
+            <button v-if="can('CANCEL_APPOINTMENTS') && ['PENDING','CONFIRMED'].includes(selected.status)" class="adm-btn adm-btn--danger" :disabled="busy" @click="changeStatus('CANCELLED')">{{ t('apCancel') }}</button>
           </div>
 
           <section v-if="can('UPDATE_APPOINTMENTS')" class="adm-card mb-4 p-4">
-            <h3 class="mb-3 font-bold">Change date, time or service</h3>
+            <h3 class="mb-3 font-bold">{{ t('apChangeTitle') }}</h3>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="adm-label" for="d">Date</label>
+                <label class="adm-label" for="d">{{ t('apDate') }}</label>
                 <input id="d" v-model="editDate" class="adm-input" type="date">
               </div>
               <div>
-                <label class="adm-label" for="t">Time</label>
+                <label class="adm-label" for="t">{{ t('apTime') }}</label>
                 <input id="t" v-model="editTime" class="adm-input" type="time" step="900">
               </div>
               <div class="col-span-2">
-                <label class="adm-label" for="sv">Service</label>
+                <label class="adm-label" for="sv">{{ t('apService') }}</label>
                 <select id="sv" v-model="editServiceId" class="adm-input">
-                  <option v-for="s in services" :key="s.id" :value="s.id">{{ s.nameEn }} · {{ s.durationMinutes }} min</option>
+                  <option v-for="s in services" :key="s.id" :value="s.id">{{ serviceName(s) }} · {{ s.durationMinutes }} {{ t('apMin') }}</option>
                 </select>
               </div>
               <div class="col-span-2">
-                <label class="adm-label" for="notes">Internal notes</label>
+                <label class="adm-label" for="notes">{{ t('apNotes') }}</label>
                 <textarea id="notes" v-model="editNotes" class="adm-input" rows="3" />
               </div>
               <div class="col-span-2">
-                <label class="adm-label" for="reason">Reason (optional)</label>
+                <label class="adm-label" for="reason">{{ t('apReason') }}</label>
                 <input id="reason" v-model="editReason" class="adm-input">
               </div>
             </div>
-            <button class="adm-btn adm-btn--primary mt-3" :disabled="busy" @click="saveChanges">Save changes</button>
+            <button class="adm-btn adm-btn--primary mt-3" :disabled="busy" @click="saveChanges">{{ t('apSave') }}</button>
           </section>
 
           <section class="adm-card p-4">
-            <h3 class="mb-3 font-bold">History</h3>
-            <p v-if="selected.history.length === 0" class="adm-page-sub">No history yet.</p>
+            <h3 class="mb-3 font-bold">{{ t('apHistory') }}</h3>
+            <p v-if="selected.history.length === 0" class="adm-page-sub">{{ t('apNoHistory') }}</p>
             <ul v-else class="space-y-3 text-sm">
               <li v-for="row in selected.history" :key="row.id" class="border-b border-[#E2E8EB] pb-2 last:border-0">
                 <p class="font-semibold">{{ row.action }}</p>

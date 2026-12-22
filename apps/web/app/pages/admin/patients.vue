@@ -22,6 +22,7 @@ interface HistoryRow {
 }
 
 const api = useApi()
+const { t, locale: adminLocale, formatDate, serviceName } = useAdminI18n()
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -85,29 +86,29 @@ onMounted(load)
 <template>
   <div>
     <header class="adm-page-head">
-      <h1 class="adm-page-title">Patients</h1>
+      <h1 class="adm-page-title">{{ t('ptTitle') }}</h1>
       <p class="adm-page-sub">{{ total }} records · contact details and visit history only</p>
     </header>
 
     <form class="adm-card mb-4 flex gap-2 p-4" @submit.prevent="page = 1; load()">
-      <input v-model="q" class="adm-input" placeholder="Search by name or phone">
-      <button class="adm-btn adm-btn--primary" type="submit">Search</button>
+      <input v-model="q" class="adm-input" :placeholder="t('ptSearchHint')">
+      <button class="adm-btn adm-btn--primary" type="submit">{{ t('ptSearch') }}</button>
     </form>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
       <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">No patients yet.</p>
+      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">{{ t('ptEmpty') }}</p>
       <table v-else class="adm-table">
-        <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Visits</th><th /></tr></thead>
+        <thead><tr><th>{{ t('ptName') }}</th><th>{{ t('ptPhone') }}</th><th>{{ t('ptEmail') }}</th><th>{{ t('ptVisits') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="patient in items" :key="patient.id">
             <td class="font-semibold">{{ patient.fullName }}</td>
             <td dir="ltr">{{ patient.phone }}</td>
             <td dir="ltr">{{ patient.email || '—' }}</td>
             <td>{{ patient.appointmentCount ?? 0 }}</td>
-            <td class="text-end"><button class="adm-btn !px-2.5 !py-1 text-xs" @click="open(patient.id)">Open</button></td>
+            <td class="text-end"><button class="adm-btn !px-2.5 !py-1 text-xs" @click="open(patient.id)">{{ t('apOpen') }}</button></td>
           </tr>
         </tbody>
       </table>
@@ -116,8 +117,8 @@ onMounted(load)
     <div class="mt-4 flex items-center justify-between text-sm">
       <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
-        <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">Previous</button>
-        <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">Next</button>
+        <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
+        <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>
       </div>
     </div>
 
@@ -129,18 +130,18 @@ onMounted(load)
             <p class="adm-page-sub" dir="ltr">{{ selected.patient.phone }}</p>
             <p v-if="selected.patient.email" class="adm-page-sub" dir="ltr">{{ selected.patient.email }}</p>
           </div>
-          <button class="adm-btn !px-2 !py-1" @click="selected = null">Close</button>
+          <button class="adm-btn !px-2 !py-1" @click="selected = null">{{ t('apClose') }}</button>
         </div>
 
         <section class="adm-card mb-4 p-4">
-          <h3 class="mb-2 font-bold">Internal notes</h3>
+          <h3 class="mb-2 font-bold">{{ t('apNotes') }}</h3>
           <textarea v-model="notes" class="adm-input" rows="3" :disabled="!can('MANAGE_PATIENTS')" />
-          <button v-if="can('MANAGE_PATIENTS')" class="adm-btn adm-btn--primary mt-2" :disabled="saving" @click="saveNotes">Save notes</button>
+          <button v-if="can('MANAGE_PATIENTS')" class="adm-btn adm-btn--primary mt-2" :disabled="saving" @click="saveNotes">{{ t('ptSaveNotes') }}</button>
         </section>
 
         <section class="adm-card p-4">
-          <h3 class="mb-3 font-bold">Appointment history</h3>
-          <p v-if="selected.appointments.length === 0" class="adm-page-sub">No appointments yet.</p>
+          <h3 class="mb-3 font-bold">{{ t('ptHistory') }}</h3>
+          <p v-if="selected.appointments.length === 0" class="adm-page-sub">{{ t('ptNoAppointments') }}</p>
           <ul v-else class="space-y-2 text-sm">
             <li v-for="row in selected.appointments" :key="row.id" class="border-b border-[#E2E8EB] pb-2 last:border-0">
               <p class="font-semibold">{{ row.serviceNameEn }}</p>

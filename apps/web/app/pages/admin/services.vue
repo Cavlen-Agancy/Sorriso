@@ -16,6 +16,7 @@ interface ServiceDto {
 }
 
 const api = useApi()
+const { t, locale: adminLocale, serviceName } = useAdminI18n()
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -89,10 +90,10 @@ onMounted(load)
   <div>
     <header class="adm-page-head items-center">
       <div>
-        <h1 class="adm-page-title">Services</h1>
-        <p class="adm-page-sub">Only active services can be booked on the website.</p>
+        <h1 class="adm-page-title">{{ t('svcTitle') }}</h1>
+        <p class="adm-page-sub">{{ t('svcSub') }}</p>
       </div>
-      <button v-if="can('MANAGE_SERVICES')" class="adm-btn adm-btn--primary" @click="newService">New service</button>
+      <button v-if="can('MANAGE_SERVICES')" class="adm-btn adm-btn--primary" @click="newService">{{ t('svcNew') }}</button>
     </header>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
@@ -100,7 +101,7 @@ onMounted(load)
     <div class="adm-card overflow-x-auto">
       <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
       <table v-else class="adm-table">
-        <thead><tr><th>Name</th><th>Duration</th><th>Price</th><th>Order</th><th>Status</th><th /></tr></thead>
+        <thead><tr><th>{{ t('svcName') }}</th><th>{{ t('svcDuration') }}</th><th>{{ t('svcPrice') }}</th><th>{{ t('svcOrder') }}</th><th>{{ t('colStatus') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="service in services" :key="service.id">
             <td>
@@ -116,8 +117,8 @@ onMounted(load)
               </span>
             </td>
             <td class="text-end">
-              <button v-if="can('MANAGE_SERVICES')" class="adm-btn !px-2.5 !py-1 text-xs" @click="edit(service)">Edit</button>
-              <button v-if="can('MANAGE_SERVICES') && service.isActive" class="adm-btn adm-btn--danger ms-1 !px-2.5 !py-1 text-xs" @click="archive(service)">Deactivate</button>
+              <button v-if="can('MANAGE_SERVICES')" class="adm-btn !px-2.5 !py-1 text-xs" @click="edit(service)">{{ t('svcEdit') }}</button>
+              <button v-if="can('MANAGE_SERVICES') && service.isActive" class="adm-btn adm-btn--danger ms-1 !px-2.5 !py-1 text-xs" @click="archive(service)">{{ t('svcDeactivate') }}</button>
             </td>
           </tr>
         </tbody>
@@ -126,34 +127,34 @@ onMounted(load)
 
     <div v-if="editing" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editing = null">
       <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="save">
-        <h2 class="mb-4 text-lg font-bold">{{ editing.id ? 'Edit service' : 'New service' }}</h2>
+        <h2 class="mb-4 text-lg font-bold">{{ editing.id ? t('svcEditTitle') : t('svcNewTitle') }}</h2>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="adm-label">Name (Arabic)</label>
+            <label class="adm-label">{{ t('svcNameAr') }}</label>
             <input v-model="editing.nameAr" class="adm-input" required>
           </div>
           <div>
-            <label class="adm-label">Name (English)</label>
+            <label class="adm-label">{{ t('svcNameEn') }}</label>
             <input v-model="editing.nameEn" class="adm-input" required>
           </div>
           <div class="col-span-2">
-            <label class="adm-label">Description (Arabic)</label>
+            <label class="adm-label">{{ t('svcDescAr') }}</label>
             <textarea v-model="editing.descriptionAr as string" class="adm-input" rows="2" />
           </div>
           <div class="col-span-2">
-            <label class="adm-label">Description (English)</label>
+            <label class="adm-label">{{ t('svcDescEn') }}</label>
             <textarea v-model="editing.descriptionEn as string" class="adm-input" rows="2" />
           </div>
           <div>
-            <label class="adm-label">Duration (minutes)</label>
+            <label class="adm-label">{{ t('svcDurationMin') }}</label>
             <input v-model="editing.durationMinutes" class="adm-input" type="number" min="5" step="5" required>
           </div>
           <div>
-            <label class="adm-label">Price (optional)</label>
+            <label class="adm-label">{{ t('svcPriceOptional') }}</label>
             <input v-model="editing.price" class="adm-input" type="number" min="0" step="1">
           </div>
           <div>
-            <label class="adm-label">Display order</label>
+            <label class="adm-label">{{ t('svcOrderLabel') }}</label>
             <input v-model="editing.sortOrder" class="adm-input" type="number" min="0">
           </div>
           <label class="mt-6 flex items-center gap-2 text-sm font-semibold">
@@ -161,7 +162,7 @@ onMounted(load)
           </label>
         </div>
         <div class="mt-5 flex justify-end gap-2">
-          <button type="button" class="adm-btn" @click="editing = null">Cancel</button>
+          <button type="button" class="adm-btn" @click="editing = null">{{ t('apCancel') }}</button>
           <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save' }}</button>
         </div>
       </form>
