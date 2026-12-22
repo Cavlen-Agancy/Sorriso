@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "dental-checkup",
+    "nameAr": "كشف وفحص الأسنان",
+    "nameEn": "Dental Checkup & Exam",
+    "descriptionAr": "كشف شامل على الأسنان واللثة مع خطة العلاج المناسبة.",
+    "descriptionEn": "A full check of teeth and gums with a recommended treatment plan.",
+    "durationMinutes": 30,
+    "sortOrder": 1,
+    "isActive": true
+  },
+  {
+    "slug": "scaling-polishing",
+    "nameAr": "تنظيف وتلميع الأسنان",
+    "nameEn": "Scaling & Polishing",
+    "descriptionAr": "إزالة الجير والتصبغات وتلميع الأسنان.",
+    "descriptionEn": "Removal of tartar and stains, followed by polishing.",
+    "durationMinutes": 45,
+    "sortOrder": 2,
+    "isActive": true
+  },
+  {
+    "slug": "dental-filling",
+    "nameAr": "حشو الأسنان",
+    "nameEn": "Dental Filling",
+    "descriptionAr": "علاج التسوس وحشو السن بحشوة تجميلية.",
+    "descriptionEn": "Treatment of cavities with a tooth-colored filling.",
+    "durationMinutes": 45,
+    "sortOrder": 3,
+    "isActive": true
+  },
+  {
+    "slug": "root-canal",
+    "nameAr": "علاج عصب الأسنان",
+    "nameEn": "Root Canal Treatment",
+    "descriptionAr": "علاج العصب وتنظيف قنوات الجذر.",
+    "descriptionEn": "Cleaning and sealing of the root canals to save the tooth.",
+    "durationMinutes": 60,
+    "sortOrder": 4,
+    "isActive": true
+  },
+  {
+    "slug": "tooth-extraction",
+    "nameAr": "خلع الأسنان",
+    "nameEn": "Tooth Extraction",
+    "descriptionAr": "خلع السن بأمان وبدون ألم.",
+    "descriptionEn": "Safe and comfortable tooth removal.",
+    "durationMinutes": 30,
+    "sortOrder": 5,
+    "isActive": true
+  },
+  {
+    "slug": "kids-dentistry",
+    "nameAr": "كشف وعلاج أسنان الأطفال",
+    "nameEn": "Kids Dental Visit",
+    "descriptionAr": "كشف ورعاية لأسنان الأطفال في جو مريح.",
+    "descriptionEn": "Gentle checkups and care for children.",
+    "durationMinutes": 30,
+    "sortOrder": 6,
+    "isActive": true
+  },
+  {
+    "slug": "teeth-whitening",
+    "nameAr": "تبييض الأسنان",
+    "nameEn": "Teeth Whitening",
+    "descriptionAr": "تبييض الأسنان داخل العيادة لابتسامة أفتح.",
+    "descriptionEn": "In-clinic whitening for a brighter smile.",
+    "durationMinutes": 60,
+    "sortOrder": 7,
+    "isActive": true
+  },
+  {
+    "slug": "smile-design-consultation",
+    "nameAr": "استشارة تجميل الأسنان",
+    "nameEn": "Smile Design Consultation",
+    "descriptionAr": "استشارة لتجميل الأسنان والابتسامة.",
+    "descriptionEn": "A consultation about cosmetic options for your smile.",
+    "durationMinutes": 30,
+    "sortOrder": 8,
+    "isActive": true
+  }
+]

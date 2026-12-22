@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sorriso_dev_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sorriso
+      POSTGRES_PASSWORD: sorriso
+      POSTGRES_DB: sorriso
+    ports:
+      - "5432:5432"
+    volumes:
+      - sorriso_dev_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sorriso -d sorriso"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sorriso_dev_pgdata:

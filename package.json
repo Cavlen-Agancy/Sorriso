@@ -1,0 +1,23 @@
+{
+  "name": "sorriso",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @sorriso/api --filter @sorriso/web dev",
+    "dev:api": "pnpm --filter @sorriso/api dev",
+    "dev:web": "pnpm --filter @sorriso/web dev",
+    "build": "pnpm -r build",
+    "build:api": "pnpm --filter @sorriso/api build",
+    "build:web": "pnpm --filter @sorriso/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @sorriso/api test && pnpm --filter @sorriso/web test",
+    "test:api": "pnpm --filter @sorriso/api test",
+    "test:e2e": "pnpm --filter @sorriso/web test:e2e",
+    "db:generate": "pnpm --filter @sorriso/api db:generate",
+    "db:migrate": "pnpm --filter @sorriso/api db:migrate",
+    "db:deploy": "pnpm --filter @sorriso/api db:deploy",
+    "db:seed": "pnpm --filter @sorriso/api db:seed",
+    "db:studio": "pnpm --filter @sorriso/api db:studio"
+  }
+}
