@@ -364,9 +364,11 @@
   --border-strong: 230 223 207;
 }
 .s2 .font-display, .consent-s2 .font-display { font-family: 'Cairo', system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
-.consent-s2 { font-family: 'Cairo', system-ui, sans-serif; }
+.consent-s2 { --primary: 252 206 12; --on-primary: 15 35 48; --border-strong: 230 223 207; font-family: 'Cairo', system-ui, sans-serif; }
 .consent-s2 h2 { font-size: 18px; font-weight: 700; color: #0F2330; }
 .consent-s2 button { border-radius: 6px !important; font-weight: 700; }
+.consent-s2 .bg-brand-blue { background-color: #FCCE0C; color: #0F2330; border-color: #FCCE0C; }
+.consent-s2 .text-brand-blue, .consent-s2 .border-brand-blue { color: #0F2330; border-color: #C9C0AC; }
 
 /* ---- booking flow: identity only. No markup, handler, ref or v-model is touched;
    these rules restyle the existing Tailwind surfaces (square corners, hairlines,
