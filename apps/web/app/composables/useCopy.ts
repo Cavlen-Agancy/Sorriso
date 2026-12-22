@@ -1,5 +1,5 @@
-import arMessages from '~/i18n/locales/ar.json'
-import enMessages from '~/i18n/locales/en.json'
+import arMessages from '../../i18n/locales/ar.json'
+import enMessages from '../../i18n/locales/en.json'
 
 /** vue-i18n needs '@' escaped in message sources; the design copy is data, so undo it here. */
 function unescapeCopy(value: unknown): unknown {

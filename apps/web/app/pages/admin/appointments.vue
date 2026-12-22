@@ -43,7 +43,13 @@ const loading = ref(false)
 const error = ref('')
 const services = ref<ServiceDto[]>([])
 
-const filters = reactive({ q: '', status: '', serviceId: '', from: '', to: '' })
+const filters = reactive({
+  q: typeof route.query.q === 'string' ? route.query.q : '',
+  status: typeof route.query.status === 'string' ? route.query.status : '',
+  serviceId: typeof route.query.serviceId === 'string' ? route.query.serviceId : '',
+  from: typeof route.query.from === 'string' ? route.query.from : '',
+  to: typeof route.query.to === 'string' ? route.query.to : '',
+})
 
 const selected = ref<(AppointmentDto & { history: HistoryRow[] }) | null>(null)
 const detailLoading = ref(false)

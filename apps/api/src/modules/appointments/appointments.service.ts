@@ -190,12 +190,18 @@ export async function listAppointments(query: z.infer<typeof appointmentListQuer
 
   if (query.q) {
     const term = query.q.trim()
-    where.OR = [
-      { reference: { contains: term, mode: 'insensitive' } },
-      { patient: { fullName: { contains: term, mode: 'insensitive' } } },
-      { patient: { phone: { contains: term } } },
-      { patient: { phoneNormalized: { contains: term.replace(/[^\d]/g, '') } } },
-    ]
+    const digits = term.replace(/[^\d]/g, '')
+    // A booking reference is looked up on its own: stripping the digits out of
+    // "SR-ABC123" would otherwise match half the phone numbers in the clinic.
+    const looksLikeReference = /^sr-/i.test(term)
+    where.OR = looksLikeReference
+      ? [{ reference: { contains: term, mode: 'insensitive' } }]
+      : [
+          { reference: { contains: term, mode: 'insensitive' } },
+          { patient: { fullName: { contains: term, mode: 'insensitive' } } },
+          { patient: { phone: { contains: term } } },
+          ...(digits.length >= 4 ? [{ patient: { phoneNormalized: { contains: digits } } }] : []),
+        ]
   }
 
   const orderBy: Prisma.AppointmentOrderByWithRelationInput =

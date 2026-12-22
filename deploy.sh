@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Production deploy for Sorriso on the shared VPS.
+# Images are built by GitHub Actions and pushed to GHCR; this script only pulls,
+# backs up the database, migrates, recreates the containers and waits for health.
+#
+# Required env:  SORRISO_API_IMAGE, SORRISO_WEB_IMAGE (full image refs)
+# Optional env:  GHCR_USER with the GHCR token on stdin, PUBLIC_ORIGIN
+set -euo pipefail
+cd "$(dirname "$0")"
+
+: "${SORRISO_API_IMAGE:?SORRISO_API_IMAGE is required}"
+: "${SORRISO_WEB_IMAGE:?SORRISO_WEB_IMAGE is required}"
+export SORRISO_API_IMAGE SORRISO_WEB_IMAGE
+
+COMPOSE_FILE="docker-compose.prod.yml"
+API_CONTAINER="sorriso_api"
+WEB_CONTAINER="sorriso_web"
+DB_CONTAINER="sorriso_postgres"
+BACKUP_DIR="${BACKUP_DIR:-/opt/apps/backups/sorriso}"
+LOCK="/var/lock/sorriso-deploy.lock"
+
+exec 9>"$LOCK"
+flock 9
+
+step() { echo -e "\n==> $1"; }
+compose() { docker compose -f "$COMPOSE_FILE" "$@"; }
+
+[ -f .env ] || { echo "Missing .env next to deploy.sh (POSTGRES_PASSWORD lives there). Aborting."; exit 1; }
+
+PREV_API_IMAGE="$(docker inspect -f '{{.Config.Image}}' "$API_CONTAINER" 2>/dev/null || true)"
+PREV_WEB_IMAGE="$(docker inspect -f '{{.Config.Image}}' "$WEB_CONTAINER" 2>/dev/null || true)"
+
+if [ -n "${GHCR_USER:-}" ] && [ ! -t 0 ]; then
+  step "log in to ghcr.io"
+  docker login ghcr.io -u "$GHCR_USER" --password-stdin
+  trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+fi
+
+step "pull images (no build on the server)"
+docker pull "$SORRISO_API_IMAGE"
+docker pull "$SORRISO_WEB_IMAGE"
+
+step "ensure external network 'proxy' exists"
+docker network inspect proxy >/dev/null 2>&1 || docker network create proxy
+
+step "start database"
+compose up -d db
+for _ in $(seq 1 60); do
+  [ "$(docker inspect -f '{{.State.Health.Status}}' "$DB_CONTAINER" 2>/dev/null || true)" = "healthy" ] && break
+  sleep 2
+done
+
+if [ -n "$PREV_API_IMAGE" ]; then
+  step "database backup before migrations (pg_dump)"
+  mkdir -p "$BACKUP_DIR"
+  BACKUP_FILE="$BACKUP_DIR/sorriso-$(date +%Y%m%d-%H%M%S).dump"
+  if ! docker exec "$DB_CONTAINER" pg_dump -U sorriso -d sorriso_db -Fc > "$BACKUP_FILE" || [ ! -s "$BACKUP_FILE" ]; then
+    rm -f "$BACKUP_FILE"
+    echo "Backup FAILED. Aborting before any migration; the running app is untouched."
+    exit 1
+  fi
+  echo "Backup saved: $BACKUP_FILE ($(du -h "$BACKUP_FILE" | cut -f1))"
+  ls -1t "$BACKUP_DIR"/sorriso-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f
+else
+  echo "First deploy (no running API): skipping backup, database is new."
+fi
+
+step "apply migrations"
+compose run --rm --no-deps -T api npx prisma migrate deploy || {
+  echo "Migration FAILED. The previous version is still running."
+  exit 1
+}
+
+step "recreate api and web"
+compose up -d --no-deps api web
+
+step "wait for health"
+for container in "$API_CONTAINER" "$WEB_CONTAINER"; do
+  for _ in $(seq 1 60); do
+    status="$(docker inspect -f '{{.State.Health.Status}}' "$container" 2>/dev/null || echo unknown)"
+    [ "$status" = "healthy" ] && break
+    sleep 2
+  done
+  if [ "$(docker inspect -f '{{.State.Health.Status}}' "$container" 2>/dev/null || echo unknown)" != "healthy" ]; then
+    echo "$container did not become healthy. Rolling back."
+    [ -n "$PREV_API_IMAGE" ] && docker tag "$PREV_API_IMAGE" "$SORRISO_API_IMAGE" && compose up -d --no-deps api
+    [ -n "$PREV_WEB_IMAGE" ] && docker tag "$PREV_WEB_IMAGE" "$SORRISO_WEB_IMAGE" && compose up -d --no-deps web
+    exit 1
+  fi
+done
+
+step "prune old Sorriso images (keep the current two)"
+docker image prune -f --filter "label=org.opencontainers.image.source=https://github.com/Cavlen-Agancy/Sorriso" >/dev/null 2>&1 || true
+
+echo "Deploy OK: api and web are healthy."

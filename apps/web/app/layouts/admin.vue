@@ -19,14 +19,14 @@ const open = ref(false)
 </script>
 
 <template>
-  <div class="min-h-[100dvh] bg-paper text-ink" :dir="locale === 'ar' ? 'rtl' : 'ltr'">
+  <div class="min-h-[100dvh] bg-paper text-ink" dir="ltr">
     <div class="flex min-h-[100dvh]">
       <aside
         class="fixed inset-y-0 z-40 w-[248px] shrink-0 border-line bg-white transition-transform lg:static"
-        :class="[open ? 'translate-x-0' : 'ltr:-translate-x-full rtl:translate-x-full lg:!translate-x-0', locale === 'ar' ? 'border-l' : 'border-r']"
+        :class="[open ? 'translate-x-0' : '-translate-x-full lg:!translate-x-0', 'border-r']"
       >
         <div class="flex h-16 items-center gap-2 border-b border-line px-5">
-          <img src="/brand/logo.png" alt="Sorriso" class="h-7 w-auto">
+          <img src="/brand/logo.png" alt="Sorriso" class="h-6 w-auto max-w-[110px] object-contain">
           <span class="rounded bg-sand px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink-muted">Admin</span>
         </div>
         <nav class="p-3">
