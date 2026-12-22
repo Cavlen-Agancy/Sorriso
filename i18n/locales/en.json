@@ -1366,5 +1366,202 @@
     "notesPlaceholder": "Any symptom or preference",
     "submit": "Confirm booking",
     "submitting": "Confirming…"
+  },
+  "s2": {
+    "nav": [
+      [
+        "index.html",
+        "Home"
+      ],
+      [
+        "about.html",
+        "About"
+      ],
+      [
+        "services.html",
+        "Services"
+      ],
+      [
+        "contact.html",
+        "Contact"
+      ]
+    ],
+    "home": "index.html",
+    "book": "book.html",
+    "other": "../",
+    "other_label": "ع",
+    "cta": "Book an appointment",
+    "hero_eyebrow": "Multi-specialty dental clinic",
+    "hero_title": "Complete dental care for teeth and gums in Sheikh Zayed",
+    "hero_sub": "A team of dentists, modern technology and a wide range of dental specialties, all in one place for adults and children.",
+    "hero_cta1": "Book an appointment",
+    "hero_cta2": "Explore our services",
+    "facts": [
+      [
+        "Multiple specialties",
+        "All in one place"
+      ],
+      [
+        "Modern equipment",
+        "Supporting exam and diagnosis"
+      ],
+      [
+        "A clear treatment plan",
+        "Explained before we begin"
+      ],
+      [
+        "Care for adults and children",
+        "In a comfortable experience"
+      ]
+    ],
+    "services_kicker": "Services",
+    "services_title": "Dental services",
+    "services_intro": "Our team provides preventive, restorative, cosmetic and surgical dental care for all ages. The most suitable option is decided after a clinical examination and a discussion with the dentist.",
+    "about_kicker": "About us",
+    "about_title": "An approach that starts with the examination",
+    "about_body": "Sorriso Dental Clinics is a multi-specialty dental clinic at The Gate Plaza Mall in Sheikh Zayed City. Our team covers a range of dental fields, supported by modern equipment and an approach that puts the patient’s needs and comfort first.",
+    "about_body2": "Our approach starts with a careful examination, followed by a clear explanation of the findings and available options, and a discussion of the treatment plan before anything begins. When a case needs more than one specialty, we coordinate the different parts of care.",
+    "approach": [
+      "A careful exam before treatment",
+      "Clear explanation of your options",
+      "Respect for your privacy and comfort"
+    ],
+    "vision_title": "Our vision",
+    "vision": "To be a trusted destination for dental care in Sheikh Zayed, known for professional practice and a service that puts the patient first, with continuous development.",
+    "mission_title": "Our mission",
+    "mission": "To provide excellent dental and oral care through careful examination, clear communication and coordinated treatment across dental specialties.",
+    "values": "Quality · Innovation · Teamwork · Service · Integrity · Compassion",
+    "visit_title": "Visit the clinic",
+    "label_address": "Address",
+    "label_phone": "Phone & WhatsApp",
+    "label_email": "Email",
+    "label_hours": "Working hours",
+    "intl": "International",
+    "team_kicker": "Our team",
+    "team_count_num": "10",
+    "team_count_text": "specialist dentists",
+    "book_kicker": "Booking",
+    "book_title": "Book your appointment",
+    "book_intro": "Would you like to look after your smile? Contact Sorriso Clinics to ask about our services or request an appointment.",
+    "form_service": "Service",
+    "form_service_ph": "Choose a service",
+    "form_date": "Preferred date",
+    "form_time": "Preferred time",
+    "form_time_hint": "Choose a service and a date to see available times",
+    "form_time_closed": "Closed on Friday. Choose another day.",
+    "form_name": "Full name",
+    "form_phone": "Phone number",
+    "form_email": "Email (optional)",
+    "form_message": "Message",
+    "form_note": "Our team will contact you to confirm the details.",
+    "form_submit": "Request appointment",
+    "form_preview": "Design preview. This form is not connected to a booking system and sends no data.",
+    "whatsapp": "Or message us on WhatsApp",
+    "cta_title": "Book your appointment",
+    "cta_body": "Would you like to look after your smile? Contact Sorriso Clinics to ask about our services or request an appointment.",
+    "footer_blurb": "Sorriso Dental Clinics. Complete dental and oral care for adults and children at The Gate Plaza Mall, Sheikh Zayed City.",
+    "footer_pages": "Pages",
+    "footer_services": "Services",
+    "footer_contact": "Contact",
+    "copyright": "© 2026 Sorriso Dental Clinics",
+    "place": "Sheikh Zayed, Giza",
+    "img_needed": "Image needed",
+    "img_hero_main": "clinic reception",
+    "img_hero_main_sub": "Inside the clinic",
+    "img_hero_small_sub": "Clinic detail",
+    "img_clinic": "clinic reception",
+    "img_clinic_sub": "Inside the clinic",
+    "img_doctor": "clinic reception",
+    "img_doctor_sub": "Inside the clinic",
+    "all_services": "All services",
+    "visit_kicker": "Contact us",
+    "map_label": "Map",
+    "map_cta": "Open in Google Maps",
+    "video_kicker": "Videos",
+    "video_title_a": "The clinic inside, ",
+    "video_title_b": "before you visit.",
+    "video_desc": "A look inside the clinic before your visit.",
+    "video_play": "Play video",
+    "video_unavailable": "This video will be added soon.",
+    "video_loading": "Loading the video…",
+    "video_error": "The video could not play. Try again.",
+    "video_prev": "Previous clip",
+    "video_next": "Next clip",
+    "video_dot": "Go to clip",
+    "contact": {
+      "address_ar": "ذا جيت بلازا مول، مبنى B1، الدور الثاني، وحدة 13، الشيخ زايد، الجيزة",
+      "address_en": "The Gate Plaza Mall, Building B1, 2nd floor, Unit 13, Sheikh Zayed, Giza",
+      "phone_local": "01002263800",
+      "phone_intl": "+20 100 226 3800",
+      "email": "info@sorrisoclinics.com",
+      "hours_ar": "السبت إلى الخميس، من 2 الظهر إلى 10 مساءً",
+      "hours_en": "Saturday to Thursday, 2 pm to 10 pm",
+      "hours_note_ar": "الجمعة إجازة",
+      "hours_note_en": "Closed on Friday",
+      "whatsapp": "https://wa.me/201002263800",
+      "maps": "https://www.google.com/maps/search/?api=1&query=Sorriso+Dental+Clinic+The+Gate+Plaza+Mall+Sheikh+Zayed",
+      "facebook": "https://www.facebook.com/search/top?q=Sorriso%20Dental%20Clinic",
+      "instagram": "https://www.instagram.com/explore/search/keyword/?q=sorriso%20dental%20clinic",
+      "tiktok": "https://www.tiktok.com/search?q=Sorriso%20Dental%20Clinic"
+    },
+    "services": [
+      {
+        "slug": "general",
+        "title": "General dentistry",
+        "desc": "Routine check-ups, cleanings and fillings that help maintain oral health and catch problems early."
+      },
+      {
+        "slug": "preventive",
+        "title": "Preventive dentistry",
+        "desc": "Preventive check-ups and guidance on oral hygiene and habits that help keep teeth and gums healthy."
+      },
+      {
+        "slug": "cosmetic",
+        "title": "Cosmetic dentistry",
+        "desc": "Cosmetic options may include whitening, cosmetic fillings, veneers and smile design, depending on the case."
+      },
+      {
+        "slug": "whitening",
+        "title": "Teeth whitening",
+        "desc": "Professional whitening may lighten tooth colour and remove some types of staining; suitability and expected results vary from case to case."
+      },
+      {
+        "slug": "ortho",
+        "title": "Orthodontics",
+        "desc": "Orthodontics helps improve tooth alignment and bite. Options may include metal, ceramic or clear aligners, depending on availability and suitability."
+      },
+      {
+        "slug": "implants",
+        "title": "Dental implants",
+        "desc": "Implants replace missing tooth roots and support the appropriate restoration. An examination is required to assess suitability for each case."
+      },
+      {
+        "slug": "root",
+        "title": "Root canal treatment",
+        "desc": "Root canal treatment addresses inflammation or infection inside the tooth and may help preserve the natural tooth when the case allows."
+      },
+      {
+        "slug": "crowns",
+        "title": "Crowns & bridges",
+        "desc": "Fixed restorations may help protect weakened teeth or replace missing ones, according to the treatment plan."
+      },
+      {
+        "slug": "kids",
+        "title": "Pediatric dentistry",
+        "desc": "Children’s dental care focused on prevention, early check-ups and oral health awareness, in a supportive and comfortable experience."
+      }
+    ],
+    "brand": {
+      "top": "Smile Makers",
+      "main": "SORRISO",
+      "sub": "Clinics"
+    },
+    "navHome": "Home",
+    "navAbout": "About",
+    "navServices": "Services",
+    "navContact": "Contact",
+    "menu": "Menu",
+    "brandName": "Sorriso Dental Clinics",
+    "visit_cta": "Book your appointment"
   }
 }

@@ -10,7 +10,7 @@ useHead(() => ({ title: `${t('booking.failedTitle')} | ${t('brand.name')}` }))
 </script>
 
 <template>
-  <div class="min-h-[75dvh] bg-paper px-4 py-12 text-ink dark:bg-bg dark:text-white sm:px-6 sm:py-16">
+  <div class="booking-s2 min-h-[75dvh] bg-paper px-4 py-12 text-ink dark:bg-bg dark:text-white sm:px-6 sm:py-16">
     <div class="mx-auto max-w-xl text-center">
       <div class="rounded-2xl border border-line bg-paper p-8 shadow-sm dark:border-white/10 dark:bg-surface sm:p-10">
         <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-300" aria-hidden="true">

@@ -5,7 +5,7 @@ definePageMeta({
   layout: 'home',
 })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 useSeoMeta({
   title: () => t('home.meta.title'),
@@ -65,6 +65,23 @@ watch(bookingSheetOpen, async (open) => {
   }
 })
 
+// Services for the home list: the clinic's own catalogue, with the design's
+// copy as the fallback when the API returns nothing.
+const { data: servicesData } = await useFetch<Array<{ slug: string, name: string, nameEn: string, description: string, descriptionEn: string }>>('/api/services', {
+  key: 's2-home-services',
+  default: () => [],
+  lazy: true,
+  server: false,
+})
+const services = computed(() => {
+  const list = (servicesData.value || []).filter(s => !!s.slug)
+  return list.map(s => ({
+    slug: s.slug,
+    title: locale.value === 'ar' ? (s.name || s.nameEn) : (s.nameEn || s.name),
+    desc: locale.value === 'ar' ? (s.description || s.descriptionEn) : (s.descriptionEn || s.description),
+  }))
+})
+
 const showMobileBar = ref(false)
 function onPageScroll() {
   if (typeof window === 'undefined') return
@@ -86,37 +103,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="pageRoot" class="relative overflow-x-clip bg-paper pb-16 lg:pb-0">
-    <HomeHero />
-    <HomeReelsSection />
-    <HomeCareRows />
-    <HomeServicesGrid />
-    <HomeWhySection />
-    <HomeTeamSection />
-    <HomeStepsSection />
-    <HomeRatingSection />
-    <HomeFinalCta />
-
-    <!-- MOBILE STICKY BOOKING BAR (< lg) -->
-    <Transition
-      enter-active-class="transition duration-300 ease-out"
-      enter-from-class="translate-y-full opacity-0"
-      enter-to-class="translate-y-0 opacity-100"
-      leave-active-class="transition duration-200 ease-in"
-      leave-from-class="translate-y-0 opacity-100"
-      leave-to-class="translate-y-full opacity-0"
-    >
-    <div v-if="showMobileBar" class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-2 backdrop-blur-xl lg:hidden">
-      <button
-        type="button"
-        class="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-sorriso-yellow text-sm font-black text-ink shadow-[0_12px_30px_-14px_rgba(15,35,48,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-        @click="triggerBooking()"
-      >
-        <CalendarCheck class="h-4 w-4" aria-hidden="true" />
-        <span>{{ $t('home.nav.bookNow') }}</span>
-      </button>
-    </div>
-    </Transition>
+  <div ref="pageRoot" class="s2-page relative overflow-x-clip pb-16 lg:pb-0">
+    <S2Hero />
+    <S2TeamCount />
+    <S2Proof />
+    <S2Services :services="services" :limit="6" />
+    <S2Films />
+    <S2Approach />
+    <S2Vision />
+    <S2Visit />
+    <S2BookingBand />
 
     <!-- ACCESSIBLE BOOKING MODAL / BOTTOM SHEET (All CTAs open this) -->
     <Transition

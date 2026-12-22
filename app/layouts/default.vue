@@ -23,18 +23,18 @@ const isAdminLoginRoute = computed(() =>
 </script>
 
 <template>
-  <div class="min-h-[100dvh] bg-paper text-ink dark:bg-bg dark:text-white">
+  <div class="s2 min-h-[100dvh] bg-paper text-ink">
     <AppMarketingPixels v-if="!isAdminRoute" :platforms="marketingPublic?.platforms || {}" />
     <AppAnnouncementBar v-if="!isAdminRoute" />
-    <AppNavbar v-if="!isAdminLoginRoute" />
-    <AppTicker v-if="!isAdminLoginRoute" />
+    <S2Header v-if="!isAdminLoginRoute" />
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand-yellow focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink">
       {{ $t('nav.skipToContent') }}
     </a>
     <main id="main-content">
       <slot />
     </main>
-    <AppFooter v-if="!isAdminLoginRoute" />
+    <S2MobileBar v-if="!isAdminLoginRoute" />
+    <S2Footer v-if="!isAdminLoginRoute" />
     <AppConsentBanner v-if="!isAdminRoute" />
   </div>
 </template>

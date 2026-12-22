@@ -80,7 +80,7 @@ onUnmounted(() => {
       role="dialog"
       aria-modal="true"
       aria-labelledby="consent-settings-title"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4"
+      class="consent-s2 fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
         class="w-full max-w-lg rounded-2xl border border-line bg-paper p-6 text-ink shadow-xl transition dark:border-white/10 dark:bg-bg dark:text-white sm:p-8"
@@ -167,7 +167,7 @@ onUnmounted(() => {
       aria-modal="false"
       aria-labelledby="consent-banner-title"
       aria-describedby="consent-banner-desc"
-      class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ink shadow-lg backdrop-blur-md transition dark:border-white/10 dark:bg-bg/95 dark:text-white sm:p-6"
+      class="consent-s2 fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-ink shadow-lg backdrop-blur-md transition dark:border-white/10 dark:bg-bg/95 dark:text-white sm:p-6"
     >
       <div class="mx-auto flex max-w-7xl flex-col gap-3 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-3xl space-y-1.5">
