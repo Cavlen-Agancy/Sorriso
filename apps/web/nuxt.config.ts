@@ -6,6 +6,14 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
   css: ['~/assets/css/redesign.css', '~/assets/css/booking.css', '~/assets/css/admin.css'],
+  // Emit classic `@media (max-width: ...)` instead of the modern range syntax
+  // (`@media (width<=860px)`), which older engines ignore — ignoring it drops
+  // every mobile rule and leaves the desktop layout at phone widths.
+  vite: {
+    build: {
+      cssTarget: ['chrome87', 'firefox78', 'safari14', 'edge88'],
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'ar', dir: 'rtl' },
