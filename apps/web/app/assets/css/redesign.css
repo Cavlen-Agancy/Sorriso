@@ -395,3 +395,8 @@
   background: var(--yellow); color: var(--ink);
   border-radius: var(--radius); padding: 10px 20px; font-size: 14px; font-weight: 700;
 }
+
+/* Map: nothing is fetched from Google until the visitor asks for it. */
+.s2 .map-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px 20px; }
+.s2 .map-fallback svg { width: 34px; height: 34px; color: var(--blue); }
+.s2 .map-note { font-size: 12.5px; color: var(--caption); }

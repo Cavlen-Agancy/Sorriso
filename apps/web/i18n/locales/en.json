@@ -1584,7 +1584,9 @@
         "kicker": "Booking",
         "h1": "Book your appointment"
       }
-    }
+    },
+    "map_load": "Show the map",
+    "map_note": "The map loads from Google only when you tap it"
   },
   "book": {
     "kicker": "Appointments",

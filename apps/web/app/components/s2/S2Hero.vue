@@ -24,10 +24,16 @@ function goBook() {
       </div>
       <div class="hero-media">
         <figure class="media media--main">
-          <img src="/images/reception-1.webp" width="1280" height="853" :alt="t('s2.img_hero_main')" fetchpriority="high" decoding="async">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 860px) 92vw, 640px" srcset="/images/reception-1-640.webp 640w, /images/reception-1-960.webp 960w, /images/reception-1.webp 1280w">
+            <img src="/images/reception-1.webp" width="1280" height="853" :alt="t('s2.img_hero_main')" fetchpriority="high" decoding="async">
+          </picture>
         </figure>
         <figure class="media media--small">
-          <img src="/images/reception-2.webp" width="1280" height="853" :alt="t('s2.img_hero_small_sub')" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 860px) 40vw, 280px" srcset="/images/reception-2-640.webp 640w, /images/reception-2-960.webp 960w, /images/reception-2.webp 1280w">
+            <img src="/images/reception-2.webp" width="1280" height="853" :alt="t('s2.img_hero_small_sub')" loading="lazy" decoding="async">
+          </picture>
         </figure>
       </div>
     </div>

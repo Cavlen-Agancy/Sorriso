@@ -7,6 +7,7 @@ const contact = computed(() => copy.value?.contact ?? {})
 const hours = computed(() => (locale.value === 'ar' ? contact.value.hours_ar : contact.value.hours_en))
 const hoursNote = computed(() => (locale.value === 'ar' ? contact.value.hours_note_ar : contact.value.hours_note_en))
 const address = computed(() => (locale.value === 'ar' ? contact.value.address_ar : contact.value.address_en))
+const mapLoaded = ref(false)
 const mapSrc = computed(() => `https://maps.google.com/maps?q=${encodeURIComponent(contact.value.address_en || '')}&z=16&output=embed`)
 </script>
 
@@ -37,11 +38,13 @@ const mapSrc = computed(() => `https://maps.google.com/maps?q=${encodeURICompone
         </div>
       </div>
       <div v-if="withMap" class="map">
-        <div class="map-fallback">
+        <div v-if="!mapLoaded" class="map-fallback">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.5" /></svg>
           <b>{{ address }}</b>
+          <button class="btn btn-primary" type="button" @click="mapLoaded = true">{{ t('s2.map_load') }}</button>
+          <span class="map-note">{{ t('s2.map_note') }}</span>
         </div>
-        <iframe :src="mapSrc" loading="lazy" referrerpolicy="no-referrer-when-downgrade" :title="t('s2.map_label')" />
+        <iframe v-else :src="mapSrc" loading="lazy" referrerpolicy="no-referrer-when-downgrade" :title="t('s2.map_label')" />
         <div class="map-link">
           <a class="link-arrow" :href="contact.maps" target="_blank" rel="noopener">
             {{ t('s2.map_cta') }}

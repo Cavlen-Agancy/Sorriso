@@ -91,7 +91,7 @@ async function play(i: number, event: Event) {
     video.controls = true
     video.playsInline = true
     video.setAttribute('playsinline', '')
-    video.preload = 'metadata'
+    video.preload = 'none'
     video.addEventListener('playing', () => { playing.value[i] = true; status.value = '' })
     video.addEventListener('error', () => { playing.value[i] = false; status.value = t('s2.video_error') })
     frame.appendChild(video)

@@ -44,7 +44,10 @@ const address = computed(() => {
     <div class="shell footer-grid">
       <div class="footer-brand">
         <NuxtLink class="brand" to="/">
-          <img class="logo__img" src="/brand/logo.png" :alt="t('s2.brandName')" width="354" height="96" decoding="async">
+          <picture>
+            <source type="image/webp" srcset="/brand/logo.webp">
+            <img class="logo__img" src="/brand/logo.png" :alt="t('s2.brandName')" width="354" height="96" decoding="async">
+          </picture>
         </NuxtLink>
         <p>{{ t('s2.footer_blurb') }}</p>
         <div class="socials">

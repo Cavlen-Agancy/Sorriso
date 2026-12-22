@@ -12,7 +12,10 @@ const steps = computed(() => {
     <div class="shell approach-grid">
       <div class="approach-media">
         <figure class="media">
-          <img src="/images/reception-3.webp" width="1280" height="853" :alt="t('s2.img_clinic')" loading="lazy" decoding="async">
+          <picture>
+            <source type="image/webp" sizes="(max-width: 860px) 92vw, 560px" srcset="/images/reception-3-640.webp 640w, /images/reception-3-960.webp 960w, /images/reception-3.webp 1280w">
+            <img src="/images/reception-3.webp" width="1280" height="853" :alt="t('s2.img_clinic')" loading="lazy" decoding="async">
+          </picture>
         </figure>
       </div>
       <div class="approach-copy">
