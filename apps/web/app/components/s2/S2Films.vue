@@ -8,10 +8,10 @@ const props = withDefaults(defineProps<{ films?: Film[] }>(), { films: () => [] 
 const { t, locale } = useI18n()
 
 const FALLBACK: Film[] = [
-  { src: '/videos/clip-1.mp4', poster: '/images/films/film-1.webp', ar: 'الاستقبال', en: 'Reception' },
-  { src: '/videos/clip-3.mp4', poster: '/images/films/film-3.webp', ar: 'فريق العيادة', en: 'Our team' },
-  { src: '/videos/clip-4.mp4', poster: '/images/films/film-4.webp', ar: 'داخل العيادة', en: 'Inside the clinic' },
-  { src: '/videos/clip-2.mp4', poster: '/images/films/film-2.webp', ar: 'تجربة مريض', en: "A patient's story" },
+  { src: '/videos/clip-1-web.mp4', poster: '/images/films/film-1.webp', ar: 'الاستقبال', en: 'Reception' },
+  { src: '/videos/clip-3-web.mp4', poster: '/images/films/film-3.webp', ar: 'فريق العيادة', en: 'Our team' },
+  { src: '/videos/clip-4-web.mp4', poster: '/images/films/film-4.webp', ar: 'داخل العيادة', en: 'Inside the clinic' },
+  { src: '/videos/clip-2-web.mp4', poster: '/images/films/film-2.webp', ar: 'تجربة مريض', en: "A patient's story" },
 ]
 
 const items = computed<Film[]>(() => (props.films && props.films.length ? props.films : FALLBACK))
