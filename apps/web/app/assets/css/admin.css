@@ -6,26 +6,29 @@
    Everything here is scoped to .adm so the public site is untouched.
 --------------------------------------------------------------------------- */
 .adm {
-  --adm-canvas: #F3F6F7;
-  --adm-surface: #FDFEFE;
-  --adm-surface-alt: #F5F8F9;
-  --adm-border: #E2E8EB;
-  --adm-border-strong: #D5DDE1;
-  --adm-ink: #0F1B21;
-  --adm-muted: #44535C;
-  --adm-faint: #7B8A92;
-  --adm-ghost: #AEBDC3;
-  --adm-accent: #0D5C72;
-  --adm-accent-deep: #0A4A5C;
-  --adm-accent-tint: #E2EFF2;
-  --adm-accent-soft: #F3F9FA;
-  --adm-success: #23805A;
-  --adm-success-tint: #E3F2EA;
-  --adm-danger: #C4452F;
+  /* Sorriso brand palette (navy / teal-blue / yellow on paper), applied to the
+     dashboard's reference-derived shape. */
+  --adm-canvas: #F7F2E8;
+  --adm-surface: #FFFFFF;
+  --adm-surface-alt: #FAF6EE;
+  --adm-border: #E6DFCF;
+  --adm-border-strong: #D8CFBB;
+  --adm-ink: #0F2330;
+  --adm-muted: #4A5D6B;
+  --adm-faint: #808A93;
+  --adm-ghost: #B4B9B4;
+  --adm-accent: #123A52;
+  --adm-accent-deep: #0E2C40;
+  --adm-accent-tint: #E4EDF3;
+  --adm-accent-soft: #EEF5F9;
+  --adm-brand-yellow: #FCCE0C;
+  --adm-success: #1E7B4F;
+  --adm-success-tint: #E3F2E8;
+  --adm-danger: #B3261E;
   --adm-danger-tint: #FBE7E1;
-  --adm-warn: #9A6A00;
+  --adm-warn: #8A5A00;
   --adm-warn-tint: #FBF3DF;
-  --adm-shadow: 0 1px 2px rgba(15, 27, 33, .04);
+  --adm-shadow: 0 1px 2px rgba(15, 35, 48, .05);
   --adm-radius: 16px;
   --adm-control-radius: 10px;
 
@@ -70,7 +73,8 @@
 }
 .adm-nav-item svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--adm-faint); }
 .adm-nav-item:hover { background: var(--adm-surface-alt); }
-.adm-nav-item.is-active { background: var(--adm-accent); color: #F1F6F7; font-weight: 500; }
+.adm-nav-item.is-active { background: var(--adm-accent); color: #F7FAFC; font-weight: 500; }
+.adm-nav-item.is-active svg { color: var(--adm-brand-yellow); }
 .adm-nav-item.is-active svg { color: #CFE6EC; }
 .adm-nav-count {
   margin-inline-start: auto; min-width: 26px; height: 26px; padding: 0 8px;
@@ -143,8 +147,8 @@
   background:
     linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 22px 22px,
     linear-gradient(0deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(150deg, #116A82 0%, #0D5C72 45%, #0A4A5C 100%);
-  border-color: #0A4A5C; color: #EEF7F9;
+    linear-gradient(150deg, #17485F 0%, #123A52 45%, #0E2C40 100%);
+  border-color: #0E2C40; color: #F4F8FB;
 }
 .adm-stat-top { display: flex; align-items: flex-start; gap: 12px; }
 .adm-stat-icon {
@@ -232,7 +236,7 @@
 .adm-chart { display: flex; align-items: flex-end; gap: 10px; height: 220px; padding-top: 10px; }
 .adm-chart-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
 .adm-chart-bar {
-  width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px; background: #DCE9ED;
+  width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px; background: #DCE6EC;
   min-height: 3px; transition: background .15s ease;
 }
 .adm-chart-col:hover .adm-chart-bar { background: #C6DDE4; }
@@ -249,6 +253,7 @@
 .adm-list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EDF1F3; font-size: 14.5px; }
 .adm-list-row:last-child { border-bottom: 0; }
 .adm-chip-icon { width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: var(--adm-accent-tint); color: var(--adm-accent-deep); font-size: 12.5px; font-weight: 700; }
+.adm-stat--featured .adm-stat-icon { background: rgba(255,255,255,.16); color: var(--adm-brand-yellow); }
 
 /* ---------------------------------------------------------------- modals */
 .adm-modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15,27,33,.45); backdrop-filter: blur(2px); }
