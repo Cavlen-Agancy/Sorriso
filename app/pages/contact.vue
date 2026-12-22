@@ -22,6 +22,5 @@ useSeoMeta({
       media="/images/reception-2.webp"
     />
     <S2Visit :with-map="true" :with-head="false" />
-    <S2BookingBand />
   </div>
 </template>

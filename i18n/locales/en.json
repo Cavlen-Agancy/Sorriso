@@ -1562,6 +1562,28 @@
     "navContact": "Contact",
     "menu": "Menu",
     "brandName": "Sorriso Dental Clinics",
-    "visit_cta": "Book your appointment"
+    "visit_cta": "Book your appointment",
+    "pages": {
+      "about": {
+        "title": "About the clinic · Sorriso Dental Clinics",
+        "kicker": "About the clinic",
+        "h1": "A multi-specialty clinic in Sheikh Zayed"
+      },
+      "services": {
+        "title": "Dental services · Sorriso Dental Clinics",
+        "kicker": "Services",
+        "h1": "Dental services"
+      },
+      "contact": {
+        "title": "Contact · Sorriso Dental Clinics",
+        "kicker": "Contact",
+        "h1": "Visit the clinic"
+      },
+      "book": {
+        "title": "Book an appointment · Sorriso Dental Clinics",
+        "kicker": "Booking",
+        "h1": "Book your appointment"
+      }
+    }
   }
 }

@@ -64,7 +64,7 @@ const address = computed(() => {
       <div class="footer-col--links">
         <h4>{{ t('s2.footer_services') }}</h4>
         <ul>
-          <li v-for="s in services" :key="s.slug"><NuxtLink :to="`/services#${s.slug}`">{{ s.title }}</NuxtLink></li>
+          <li v-for="s in services" :key="s.slug"><NuxtLink to="/services">{{ s.title }}</NuxtLink></li>
         </ul>
       </div>
       <div class="footer-col--contact">
