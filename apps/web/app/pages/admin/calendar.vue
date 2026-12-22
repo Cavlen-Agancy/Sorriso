@@ -366,8 +366,8 @@ function defaultServiceId(): string {
 
 function openCreate(dateKey: string, minutes: number) {
   if (!can('CREATE_APPOINTMENTS')) return
-  const snapped = Math.min(Math.max(minutes, gridStart.value * 60), gridEnd.value * 60 - 30)
-  const rounded = Math.round(snapped / 30) * 30
+  const snapped = Math.min(Math.max(minutes, gridStart.value * 60), gridEnd.value * 60 - 15)
+  const rounded = Math.round(snapped / 15) * 15
   const time = `${String(Math.floor(rounded / 60)).padStart(2, '0')}:${String(rounded % 60).padStart(2, '0')}`
   draft.value = { date: dateKey, time }
   form.value = { serviceId: defaultServiceId(), fullName: '', phone: '', email: '', status: 'CONFIRMED', notes: '' }
@@ -521,7 +521,7 @@ function openAppointment(item: AppointmentDto) {
               >
                 <span class="cal-event-time">{{ timeLabel(ev.item.startsAt) }}</span>
                 <span class="cal-event-name">{{ ev.item.patient.fullName }}</span>
-                <span class="cal-event-svc">{{ serviceName({ nameAr: ev.item.serviceNameAr, nameEn: ev.item.serviceNameEn }) }}</span>
+                <span v-if="ev.height >= 44" class="cal-event-svc">{{ serviceName({ nameAr: ev.item.serviceNameAr, nameEn: ev.item.serviceNameEn }) }}</span>
               </div>
             </div>
           </div>
@@ -629,11 +629,11 @@ function openAppointment(item: AppointmentDto) {
 .cal-daynum { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--adm-ink); }
 .cal-daynum.is-today { background: var(--adm-accent); color: #fff; }
 
-.cal-event { position: absolute; display: flex; flex-direction: column; gap: 1px; padding: 3px 6px; border-radius: 7px; border: 1px solid transparent; font-size: 10.5px; line-height: 1.25; overflow: hidden; cursor: pointer; }
+.cal-event { position: absolute; display: flex; flex-wrap: wrap; flex-direction: row; align-items: baseline; gap: 0 5px; padding: 3px 6px; border-radius: 7px; border: 1px solid transparent; font-size: 10.5px; line-height: 1.25; overflow: hidden; cursor: pointer; }
 .cal-event:hover { filter: brightness(.97); }
 .cal-event-time { font-weight: 700; }
-.cal-event-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cal-event-svc { opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-event-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+.cal-event-svc { opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 100%; }
 
 .cal-month { padding: 0; overflow: hidden; }
 .cal-month-dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--adm-surface-alt); border-bottom: 1px solid var(--adm-border); }
