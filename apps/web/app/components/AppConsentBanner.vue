@@ -15,7 +15,8 @@ function confirmChoices() {
 <template>
   <div
     v-if="visible"
-    class="fixed inset-x-0 bottom-0 z-[70] border-t border-line bg-paper/98 px-4 py-4 shadow-[0_-12px_30px_-20px_rgba(15,35,48,0.5)] backdrop-blur sm:px-6"
+    class="consent-banner fixed inset-x-0 z-[90] max-h-[85dvh] overflow-y-auto border-t border-line bg-paper/98 px-4 py-4 shadow-[0_-12px_30px_-20px_rgba(15,35,48,0.5)] backdrop-blur sm:px-6"
+    style="bottom: var(--mobile-bar-h, 0px)"
     role="dialog"
     aria-live="polite"
   >
