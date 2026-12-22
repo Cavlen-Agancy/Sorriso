@@ -65,9 +65,25 @@ else
   echo "First deploy (no running API): skipping backup, database is new."
 fi
 
+step "empty the database (fresh schema, old tables removed)"
+docker exec "$DB_CONTAINER" psql -U sorriso -d sorriso_db -v ON_ERROR_STOP=1 \
+  -c 'DROP SCHEMA public CASCADE;' -c 'CREATE SCHEMA public;' \
+  -c 'GRANT ALL ON SCHEMA public TO sorriso;' || {
+  echo "Could not reset the schema. Nothing else was changed."
+  exit 1
+}
+
 step "apply migrations"
 compose run --rm --no-deps -T api npx prisma migrate deploy || {
   echo "Migration FAILED. The previous version is still running."
+  exit 1
+}
+
+step "seed (roles, permissions, services, settings, owner)"
+compose run --rm --no-deps -T -e SEED_OWNER_PASSWORD="${SEED_OWNER_PASSWORD:-}" \
+  -e SEED_OWNER_EMAIL="${SEED_OWNER_EMAIL:-owner@sorisoclinics.com}" \
+  api node prisma/seed.mjs || {
+  echo "Seed FAILED. The database is not populated."
   exit 1
 }
 

@@ -92,6 +92,7 @@ jobs:
           API_REF: ${{ env.API_IMAGE }}:${{ github.sha }}
           WEB_REF: ${{ env.WEB_IMAGE }}:${{ github.sha }}
           PUBLIC_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
+          SEED_OWNER_PASSWORD: ${{ secrets.SEED_OWNER_PASSWORD }}
         run: |
           set -euo pipefail
           SSH_OPTS="-o IdentitiesOnly=yes -o ServerAliveInterval=30 -o StrictHostKeyChecking=yes -i $HOME/.ssh/deploy_key"
@@ -99,4 +100,4 @@ jobs:
           ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" "mkdir -p $APP_DIR"
           scp $SSH_OPTS docker-compose.prod.yml deploy.sh "$SSH_USER@$SSH_HOST:$APP_DIR/"
           printf '%s' "$GHCR_TOKEN" | ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" \
-            "cd $APP_DIR && chmod +x deploy.sh && GHCR_USER='$GHCR_USER' SORRISO_API_IMAGE='$API_REF' SORRISO_WEB_IMAGE='$WEB_REF' PUBLIC_ORIGIN='$PUBLIC_ORIGIN' ./deploy.sh"
+            "cd $APP_DIR && chmod +x deploy.sh && GHCR_USER='$GHCR_USER' SORRISO_API_IMAGE='$API_REF' SORRISO_WEB_IMAGE='$WEB_REF' PUBLIC_ORIGIN='$PUBLIC_ORIGIN' SEED_OWNER_PASSWORD='$SEED_OWNER_PASSWORD' ./deploy.sh"

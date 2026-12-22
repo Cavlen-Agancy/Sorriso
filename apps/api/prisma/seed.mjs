@@ -1,28 +1,17 @@
 /**
  * Idempotent seed: permissions, built-in roles, the owner account, clinic
- * settings, working hours and the clinic's services. Safe to run repeatedly.
+ * settings, working hours, services and tracking rows. Safe to run repeatedly.
+ * Plain ESM so it runs inside the production image with `node prisma/seed.mjs`.
  */
-import 'dotenv/config'
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 import { DEFAULT_ROLE_PERMISSIONS, PERMISSIONS, PERMISSION_LABELS, SYSTEM_ROLES } from '@sorriso/shared'
 
 const prisma = new PrismaClient()
 const here = dirname(fileURLToPath(import.meta.url))
-
-interface SeedService {
-  slug: string
-  nameAr: string
-  nameEn: string
-  descriptionAr: string | null
-  descriptionEn: string | null
-  durationMinutes: number
-  sortOrder: number
-  isActive: boolean
-}
 
 async function seedPermissions() {
   for (const code of PERMISSIONS) {
@@ -41,8 +30,7 @@ async function seedRoles() {
       create: { name, isSystem: true, description: `${name} (built-in)` },
       update: { isSystem: true },
     })
-    const codes = DEFAULT_ROLE_PERMISSIONS[name]
-    const permissions = await prisma.permission.findMany({ where: { code: { in: codes } } })
+    const permissions = await prisma.permission.findMany({ where: { code: { in: DEFAULT_ROLE_PERMISSIONS[name] } } })
     await prisma.rolePermission.deleteMany({ where: { roleId: role.id } })
     await prisma.rolePermission.createMany({
       data: permissions.map((p) => ({ roleId: role.id, permissionId: p.id })),
@@ -53,23 +41,28 @@ async function seedRoles() {
 
 async function seedOwner() {
   const email = (process.env.SEED_OWNER_EMAIL ?? 'owner@sorisoclinics.com').toLowerCase()
-  const password = process.env.SEED_OWNER_PASSWORD ?? 'Sorriso!Owner2026'
+  const password = process.env.SEED_OWNER_PASSWORD
   const fullName = process.env.SEED_OWNER_NAME ?? 'Sorriso Owner'
   const ownerRole = await prisma.role.findUniqueOrThrow({ where: { name: 'OWNER' } })
 
-  const existing = await prisma.user.findUnique({ where: { email } })
-  if (existing) {
-    console.log(`[seed] owner already exists: ${email}`)
+  if (!password || password.length < 10) {
+    console.log('[seed] SEED_OWNER_PASSWORD not set, leaving the owner account untouched')
     return
   }
-  await prisma.user.create({
-    data: { email, fullName, passwordHash: await bcrypt.hash(password, 12), roleId: ownerRole.id },
-  })
+
+  const existing = await prisma.user.findUnique({ where: { email } })
+  const passwordHash = await bcrypt.hash(password, 12)
+  if (existing) {
+    await prisma.user.update({ where: { id: existing.id }, data: { passwordHash, isActive: true, deletedAt: null } })
+    console.log(`[seed] owner password updated: ${email}`)
+    return
+  }
+  await prisma.user.create({ data: { email, fullName, passwordHash, roleId: ownerRole.id } })
   console.log(`[seed] owner created: ${email}`)
 }
 
 async function seedSettings() {
-  const defaults: Record<string, unknown> = {
+  const defaults = {
     slotStepMinutes: 15,
     minLeadMinutes: 60,
     maxAdvanceDays: 90,
@@ -80,25 +73,12 @@ async function seedSettings() {
     whatsappNumber: '201002263800',
   }
   for (const [key, value] of Object.entries(defaults)) {
-    await prisma.setting.upsert({
-      where: { key },
-      create: { key, value: { value: value as never } },
-      update: {},
-    })
+    await prisma.setting.upsert({ where: { key }, create: { key, value: { value } }, update: {} })
   }
 }
 
 async function seedWorkingHours() {
-  // 0 = Sunday ... 6 = Saturday. The clinic is closed on Friday.
-  const schedule = [
-    { dayOfWeek: 0, isOpen: true },
-    { dayOfWeek: 1, isOpen: true },
-    { dayOfWeek: 2, isOpen: true },
-    { dayOfWeek: 3, isOpen: true },
-    { dayOfWeek: 4, isOpen: true },
-    { dayOfWeek: 5, isOpen: false },
-    { dayOfWeek: 6, isOpen: true },
-  ]
+  const schedule = [0, 1, 2, 3, 4, 5, 6].map((dayOfWeek) => ({ dayOfWeek, isOpen: dayOfWeek !== 5 }))
   for (const day of schedule) {
     await prisma.workingHours.upsert({
       where: { dayOfWeek: day.dayOfWeek },
@@ -109,7 +89,7 @@ async function seedWorkingHours() {
 }
 
 async function seedServices() {
-  const rows: SeedService[] = JSON.parse(readFileSync(join(here, 'seed-services.json'), 'utf8'))
+  const rows = JSON.parse(readFileSync(join(here, 'seed-services.json'), 'utf8'))
   for (const row of rows) {
     await prisma.service.upsert({
       where: { slug: row.slug },
@@ -137,7 +117,7 @@ async function seedServices() {
 }
 
 async function seedTracking() {
-  for (const provider of ['META_PIXEL', 'GA4', 'GOOGLE_ADS', 'TIKTOK_PIXEL'] as const) {
+  for (const provider of ['META_PIXEL', 'GA4', 'GOOGLE_ADS', 'TIKTOK_PIXEL']) {
     await prisma.trackingIntegration.upsert({
       where: { provider },
       create: { provider, isEnabled: false, trackingId: null },

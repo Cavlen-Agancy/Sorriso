@@ -27,7 +27,7 @@ services:
     pull_policy: never
     container_name: sorriso_api
     restart: unless-stopped
-    env_file: [.env.api]
+    env_file: [.env]
     environment:
       NODE_ENV: production
       PORT: "4000"
@@ -48,8 +48,9 @@ services:
   web:
     image: ${SORRISO_WEB_IMAGE:?set by deploy.sh}
     pull_policy: never
-    container_name: sorriso_web
+    container_name: sorriso_app
     restart: unless-stopped
+    env_file: [.env]
     environment:
       NODE_ENV: production
       NITRO_HOST: "0.0.0.0"
