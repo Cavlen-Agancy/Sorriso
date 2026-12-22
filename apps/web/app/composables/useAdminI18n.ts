@@ -81,6 +81,24 @@ const MESSAGES = {
     badCredentials: 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
     tooMany: 'محاولات كثيرة. حاول لاحقًا.',
     backToSite: 'العودة إلى الموقع',
+    calTitle: 'التقويم',
+    calToday: 'اليوم',
+    calWeek: 'أسبوع',
+    calMonth: 'شهر',
+    calDay: 'يوم',
+    calNew: 'موعد جديد',
+    calClosed: 'مغلق',
+    calMore: 'المزيد',
+    calHint: 'اضغط على أي وقت فارغ لفتح نموذج الحجز بذلك الوقت.',
+    calEmpty: 'لا مواعيد في هذه الفترة.',
+    calCreate: 'إضافة الموعد',
+    calCreating: 'جارٍ الحفظ…',
+    calCreated: 'تم إنشاء الموعد',
+    calName: 'اسم المريض',
+    calPhone: 'الهاتف',
+    calEmail: 'البريد (اختياري)',
+    calLegend: 'الحالة',
+    calOpen: 'أوقات العمل',
     apTitle: 'المواعيد',
     apTotalWord: 'إجمالي',
     apSearch: 'بحث',
@@ -209,6 +227,9 @@ const MESSAGES = {
     stEditRole: 'تعديل الدور',
     stNewRoleTitle: 'دور جديد',
     stLoading: 'جارٍ التحميل…',
+    stStaffWord: 'عضو',
+    stPermWord: 'صلاحية',
+    stBuiltIn: 'دور أساسي',
   },
   en: {
     admin: 'Admin',
@@ -285,6 +306,24 @@ const MESSAGES = {
     badCredentials: 'Email or password is incorrect',
     tooMany: 'Too many attempts. Try again later.',
     backToSite: 'Back to the website',
+    calTitle: 'Calendar',
+    calToday: 'Today',
+    calWeek: 'Week',
+    calMonth: 'Month',
+    calDay: 'Day',
+    calNew: 'New appointment',
+    calClosed: 'Closed',
+    calMore: 'more',
+    calHint: 'Click any empty slot to open the booking form at that time.',
+    calEmpty: 'No appointments in this period.',
+    calCreate: 'Create appointment',
+    calCreating: 'Saving…',
+    calCreated: 'Appointment created',
+    calName: 'Patient name',
+    calPhone: 'Phone',
+    calEmail: 'Email (optional)',
+    calLegend: 'Status',
+    calOpen: 'Working hours',
     apTitle: 'Appointments',
     apTotalWord: 'total',
     apSearch: 'Search',
@@ -413,6 +452,9 @@ const MESSAGES = {
     stEditRole: 'Edit role',
     stNewRoleTitle: 'New role',
     stLoading: 'Loading…',
+    stStaffWord: 'staff',
+    stPermWord: 'permissions',
+    stBuiltIn: 'built-in',
   },
 } as const
 
@@ -452,6 +494,13 @@ export function useAdminI18n() {
 
   const numberFormat = computed(() => new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB'))
 
+  /** One digit style per language: Arabic-Indic digits in Arabic, Latin digits in English. */
+  function num(value: number | string | null | undefined): string {
+    if (value === null || value === undefined || value === '') return ''
+    const parsed = typeof value === 'number' ? value : Number(value)
+    return Number.isFinite(parsed) ? numberFormat.value.format(parsed) : String(value)
+  }
+
   function formatDate(iso: string, withTime = true): string {
     return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
       dateStyle: 'medium',
@@ -466,5 +515,5 @@ export function useAdminI18n() {
     return locale.value === 'ar' ? service.nameAr || service.nameEn || '' : service.nameEn || service.nameAr || ''
   }
 
-  return { locale, dir, t, setLocale, formatDate, serviceName, numberFormat }
+  return { locale, dir, t, setLocale, formatDate, serviceName, numberFormat, num }
 }

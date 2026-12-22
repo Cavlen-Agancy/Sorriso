@@ -5,7 +5,7 @@ interface RoleRow { id: string; name: string; description: string | null; isSyst
 interface UserRow { id: string; email: string; fullName: string; isActive: boolean; lastLoginAt: string | null; role: { id: string; name: string } }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, num } = useAdminI18n()
 const { can, user: me } = useAdminAuth()
 
 const users = ref<UserRow[]>([])
@@ -163,8 +163,8 @@ onMounted(load)
       <ul class="space-y-2 text-sm">
         <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b border-[#E2E8EB] pb-2 last:border-0">
           <span class="font-semibold">{{ role.name }}</span>
-          <span class="text-xs adm-muted">{{ role.userCount }} staff · {{ role.permissions.length }} permissions</span>
-          <span v-if="role.isSystem" class="adm-badge bg-[#F5F8F9] adm-muted">built-in</span>
+          <span class="text-xs adm-muted">{{ num(role.userCount) }} {{ t('stStaffWord') }} · {{ num(role.permissions.length) }} {{ t('stPermWord') }}</span>
+          <span v-if="role.isSystem" class="adm-badge bg-[#F5F8F9] adm-muted">{{ t('stBuiltIn') }}</span>
           <div class="ms-auto flex gap-1">
             <button v-if="can('MANAGE_ROLES') && role.name !== 'OWNER'" class="adm-btn !px-2 !py-0.5 text-xs" @click="editRole(role)">{{ t('stEdit') }}</button>
             <button v-if="can('MANAGE_ROLES') && !role.isSystem" class="adm-btn adm-btn--danger !px-2 !py-0.5 text-xs" @click="removeRole(role)">{{ t('stDelete') }}</button>

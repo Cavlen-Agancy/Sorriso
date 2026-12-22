@@ -22,7 +22,7 @@ interface HistoryRow {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, serviceName } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -87,7 +87,7 @@ onMounted(load)
   <div>
     <header class="adm-page-head">
       <h1 class="adm-page-title">{{ t('ptTitle') }}</h1>
-      <p class="adm-page-sub">{{ total }} {{ t('ptSubWord') }}</p>
+      <p class="adm-page-sub">{{ num(total) }} {{ t('ptSubWord') }}</p>
     </header>
 
     <form class="adm-card mb-4 flex gap-2 p-4" @submit.prevent="page = 1; load()">
@@ -107,7 +107,7 @@ onMounted(load)
             <td class="font-semibold">{{ patient.fullName }}</td>
             <td dir="ltr">{{ patient.phone }}</td>
             <td dir="ltr">{{ patient.email || '—' }}</td>
-            <td>{{ patient.appointmentCount ?? 0 }}</td>
+            <td>{{ num(patient.appointmentCount ?? 0) }}</td>
             <td class="text-end"><button class="adm-btn !px-2.5 !py-1 text-xs" @click="open(patient.id)">{{ t('apOpen') }}</button></td>
           </tr>
         </tbody>
@@ -115,7 +115,7 @@ onMounted(load)
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="adm-muted">{{ t('apPage') }} {{ page }} {{ t('apOf') }} {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">{{ t('apPage') }} {{ num(page) }} {{ t('apOf') }} {{ num(Math.max(1, Math.ceil(total / pageSize))) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>

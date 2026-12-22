@@ -16,7 +16,7 @@ interface ServiceDto {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, serviceName } = useAdminI18n()
+const { t, locale: adminLocale, serviceName, num } = useAdminI18n()
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -109,9 +109,9 @@ onMounted(load)
               <p class="font-semibold">{{ serviceName(service) }}</p>
               <p class="text-xs adm-muted">{{ service.slug }}</p>
             </td>
-            <td>{{ service.durationMinutes }} {{ t('apMin') }}</td>
-            <td>{{ service.price === null ? '—' : service.price }}</td>
-            <td>{{ service.sortOrder }}</td>
+            <td>{{ num(service.durationMinutes) }} {{ t('apMin') }}</td>
+            <td>{{ service.price === null ? '—' : num(service.price) }}</td>
+            <td>{{ num(service.sortOrder) }}</td>
             <td>
               <span class="adm-badge" :class="service.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
                 {{ service.isActive ? t('svcActive') : t('svcInactive') }}

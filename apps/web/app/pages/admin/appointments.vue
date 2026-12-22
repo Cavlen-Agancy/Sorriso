@@ -31,7 +31,7 @@ interface HistoryRow {
 interface ServiceDto { id: string; nameAr: string; nameEn: string; durationMinutes: number }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, serviceName } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
 const { locale } = useI18n()
 const { can } = useAdminAuth()
 const route = useRoute()
@@ -205,7 +205,7 @@ onMounted(async () => {
     <header class="adm-page-head items-end">
       <div>
         <h1 class="adm-page-title">{{ t('apTitle') }}</h1>
-        <p class="adm-page-sub">{{ total }} {{ t('apTotalWord') }}</p>
+        <p class="adm-page-sub">{{ num(total) }} {{ t('apTotalWord') }}</p>
       </div>
     </header>
 
@@ -270,7 +270,7 @@ onMounted(async () => {
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="adm-muted">{{ t('apPage') }} {{ page }} {{ t('apOf') }} {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">{{ t('apPage') }} {{ num(page) }} {{ t('apOf') }} {{ num(Math.max(1, Math.ceil(total / pageSize))) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>
@@ -322,7 +322,7 @@ onMounted(async () => {
               <div class="col-span-2">
                 <label class="adm-label" for="sv">{{ t('apService') }}</label>
                 <select id="sv" v-model="editServiceId" class="adm-input">
-                  <option v-for="s in services" :key="s.id" :value="s.id">{{ serviceName(s) }} · {{ s.durationMinutes }} {{ t('apMin') }}</option>
+                  <option v-for="s in services" :key="s.id" :value="s.id">{{ serviceName(s) }} · {{ num(s.durationMinutes) }} {{ t('apMin') }}</option>
                 </select>
               </div>
               <div class="col-span-2">

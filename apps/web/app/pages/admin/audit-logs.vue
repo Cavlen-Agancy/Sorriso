@@ -14,7 +14,7 @@ interface AuditRow {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, num } = useAdminI18n()
 
 /** Internal entity type names are stable English codes; show them in the reader's language. */
 const ENTITY_LABELS: Record<string, { ar: string; en: string }> = {
@@ -68,7 +68,7 @@ onMounted(load)
   <div>
     <header class="adm-page-head">
       <h1 class="adm-page-title">{{ t('auTitle') }}</h1>
-      <p class="adm-page-sub">{{ total }} {{ t('auSub') }}</p>
+      <p class="adm-page-sub">{{ num(total) }} {{ t('auSub') }}</p>
     </header>
 
     <form class="adm-card mb-4 flex flex-wrap gap-2 p-4" @submit.prevent="page = 1; load()">
@@ -111,7 +111,7 @@ onMounted(load)
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="adm-muted">{{ t('apPage') }} {{ page }} {{ t('apOf') }} {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">{{ t('apPage') }} {{ num(page) }} {{ t('apOf') }} {{ num(Math.max(1, Math.ceil(total / pageSize))) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>

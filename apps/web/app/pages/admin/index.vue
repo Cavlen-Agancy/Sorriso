@@ -19,7 +19,7 @@ interface Overview {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, serviceName } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
 const error = ref('')
@@ -153,7 +153,7 @@ function dayLabel(day: string) {
               <p class="adm-stat-sub">{{ stat.sub }}</p>
             </div>
           </div>
-          <p class="adm-stat-value">{{ stat.value }}</p>
+          <p class="adm-stat-value">{{ num(stat.value) }}</p>
           <div class="adm-stat-foot">
             <NuxtLink :to="stat.to" class="font-medium">{{ stat.link }}</NuxtLink>
             <span aria-hidden="true">→</span>
@@ -178,7 +178,7 @@ function dayLabel(day: string) {
                 <p class="font-medium">{{ row.label }}</p>
                 <p class="text-[13px] adm-muted">{{ row.hint }}</p>
               </div>
-              <span class="adm-chip-icon">{{ row.value }}</span>
+              <span class="adm-chip-icon">{{ num(row.value) }}</span>
             </NuxtLink>
           </div>
         </article>
@@ -187,9 +187,9 @@ function dayLabel(day: string) {
           <div class="adm-card-head">
             <div>
               <h2 class="adm-card-title">{{ t('chartTitle') }}</h2>
-              <p class="text-[13px] adm-muted mt-1">{{ periodTotal }} {{ t('chartSub') }}</p>
+              <p class="text-[13px] adm-muted mt-1">{{ num(periodTotal) }} {{ t('chartSub') }}</p>
             </div>
-            <span class="adm-delta adm-delta--flat">{{ t('chartPeak') }} {{ chart.max }}</span>
+            <span class="adm-delta adm-delta--flat">{{ t('chartPeak') }} {{ num(chart.max) }}</span>
           </div>
           <div class="adm-card-body">
             <div class="adm-chart">
@@ -200,7 +200,7 @@ function dayLabel(day: string) {
                 :class="{ 'is-peak': point.count === chart.max && point.count > 0 }"
                 :title="`${dayLabel(point.day)}: ${point.count}`"
               >
-                <span v-if="point.count > 0" class="adm-chart-value">{{ point.count }}</span>
+                <span v-if="point.count > 0" class="adm-chart-value">{{ num(point.count) }}</span>
                 <div class="adm-chart-bar" :style="{ height: `${Math.max(3, point.height)}%` }" />
                 <span class="adm-chart-label">{{ dayLabel(point.day) }}</span>
               </div>
