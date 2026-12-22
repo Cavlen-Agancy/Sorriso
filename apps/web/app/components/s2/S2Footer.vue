@@ -10,11 +10,11 @@ const nav = computed(() => [
 ])
 
 const services = computed(() => {
-  const list = copy.value?.s2?.services
+  const list = copy.value?.services
   return Array.isArray(list) ? list.slice(0, 6) : []
 })
 
-const contact = computed(() => copy.value?.s2?.contact ?? {})
+const contact = computed(() => copy.value?.contact ?? {})
 const socials = computed(() => {
   const c = contact.value || {}
   return [

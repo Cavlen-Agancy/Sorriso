@@ -74,7 +74,7 @@ const statusTone: Record<string, string> = {
 }
 
 function fmt(iso: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+  return new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'medium',
     timeStyle: 'short',
     timeZone: 'Africa/Cairo',
@@ -220,7 +220,7 @@ onMounted(async () => {
         <label class="adm-label" for="service">Service</label>
         <select id="service" v-model="filters.serviceId" class="adm-input">
           <option value="">Any</option>
-          <option v-for="s in services" :key="s.id" :value="s.id">{{ locale === 'ar' ? s.nameAr : s.nameEn }}</option>
+          <option v-for="s in services" :key="s.id" :value="s.id">{{ s.nameEn }}</option>
         </select>
       </div>
       <div>
@@ -253,7 +253,7 @@ onMounted(async () => {
               <p class="font-semibold">{{ item.patient.fullName }}</p>
               <p class="text-xs text-ink-muted" dir="ltr">{{ item.patient.phone }}</p>
             </td>
-            <td>{{ locale === 'ar' ? item.serviceNameAr : item.serviceNameEn }}</td>
+            <td>{{ item.serviceNameEn }}</td>
             <td class="whitespace-nowrap">{{ fmt(item.startsAt) }}</td>
             <td><span class="adm-badge" :class="statusTone[item.status]">{{ item.status }}</span></td>
             <td class="text-end">
@@ -289,7 +289,7 @@ onMounted(async () => {
 
           <div class="mb-4 flex flex-wrap gap-2">
             <span class="adm-badge" :class="statusTone[selected.status]">{{ selected.status }}</span>
-            <span class="adm-badge bg-sand">{{ locale === 'ar' ? selected.serviceNameAr : selected.serviceNameEn }}</span>
+            <span class="adm-badge bg-sand">{{ selected.serviceNameEn }}</span>
             <span class="adm-badge bg-sand">{{ selected.serviceDurationMinutes }} min</span>
           </div>
 
@@ -317,7 +317,7 @@ onMounted(async () => {
               <div class="col-span-2">
                 <label class="adm-label" for="sv">Service</label>
                 <select id="sv" v-model="editServiceId" class="adm-input">
-                  <option v-for="s in services" :key="s.id" :value="s.id">{{ locale === 'ar' ? s.nameAr : s.nameEn }} · {{ s.durationMinutes }} min</option>
+                  <option v-for="s in services" :key="s.id" :value="s.id">{{ s.nameEn }} · {{ s.durationMinutes }} min</option>
                 </select>
               </div>
               <div class="col-span-2">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const copy = useCopy()
 const facts = computed(() => {
-  const list = copy.value?.s2?.facts
+  const list = copy.value?.facts
   return Array.isArray(list) ? list : []
 })
 </script>

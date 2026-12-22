@@ -76,7 +76,7 @@ async function saveNotes() {
 }
 
 function fmt(iso: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' }).format(new Date(iso))
+  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' }).format(new Date(iso))
 }
 
 onMounted(load)
@@ -143,7 +143,7 @@ onMounted(load)
           <p v-if="selected.appointments.length === 0" class="text-sm text-ink-muted">No appointments yet.</p>
           <ul v-else class="space-y-2 text-sm">
             <li v-for="row in selected.appointments" :key="row.id" class="border-b border-line pb-2 last:border-0">
-              <p class="font-semibold">{{ locale === 'ar' ? row.serviceNameAr : row.serviceNameEn }}</p>
+              <p class="font-semibold">{{ row.serviceNameEn }}</p>
               <p class="text-xs text-ink-muted">{{ fmt(row.startsAt) }} · {{ row.status }} · {{ row.reference }}</p>
             </li>
           </ul>

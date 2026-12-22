@@ -61,7 +61,7 @@ const statusTone: Record<string, string> = {
 }
 
 function fmt(iso: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+  return new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'medium',
     timeStyle: 'short',
     timeZone: 'Africa/Cairo',
@@ -111,7 +111,7 @@ function fmt(iso: string) {
                 <p class="font-semibold">{{ item.patient.fullName }}</p>
                 <p class="text-xs text-ink-muted" dir="ltr">{{ item.patient.phone }}</p>
               </td>
-              <td>{{ locale === 'ar' ? item.serviceNameAr : item.serviceNameEn }}</td>
+              <td>{{ item.serviceNameEn }}</td>
               <td class="whitespace-nowrap text-sm">{{ fmt(item.startsAt) }}</td>
               <td><span class="adm-badge" :class="statusTone[item.status]">{{ item.status }}</span></td>
             </tr>

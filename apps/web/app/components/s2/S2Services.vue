@@ -10,7 +10,7 @@ const { t } = useI18n()
 const copy = useCopy()
 
 const fallback = computed(() => {
-  const list = copy.value?.s2?.services
+  const list = copy.value?.services
   return Array.isArray(list) ? list : []
 })
 

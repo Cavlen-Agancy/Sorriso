@@ -2,7 +2,7 @@
 const { t } = useI18n()
 const copy = useCopy()
 const steps = computed(() => {
-  const list = copy.value?.s2?.approach
+  const list = copy.value?.approach
   return Array.isArray(list) ? list : []
 })
 </script>

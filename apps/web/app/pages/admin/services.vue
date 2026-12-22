@@ -104,7 +104,7 @@ onMounted(load)
         <tbody>
           <tr v-for="service in services" :key="service.id">
             <td>
-              <p class="font-semibold">{{ locale === 'ar' ? service.nameAr : service.nameEn }}</p>
+              <p class="font-semibold">{{ service.nameEn }}</p>
               <p class="text-xs text-ink-muted">{{ service.slug }}</p>
             </td>
             <td>{{ service.durationMinutes }} min</td>

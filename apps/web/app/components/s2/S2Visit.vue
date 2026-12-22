@@ -3,7 +3,7 @@ withDefaults(defineProps<{ withMap?: boolean, withHead?: boolean, asH1?: boolean
 
 const { t, locale } = useI18n()
 const copy = useCopy()
-const contact = computed(() => copy.value?.s2?.contact ?? {})
+const contact = computed(() => copy.value?.contact ?? {})
 const hours = computed(() => (locale.value === 'ar' ? contact.value.hours_ar : contact.value.hours_en))
 const hoursNote = computed(() => (locale.value === 'ar' ? contact.value.hours_note_ar : contact.value.hours_note_en))
 const address = computed(() => (locale.value === 'ar' ? contact.value.address_ar : contact.value.address_en))

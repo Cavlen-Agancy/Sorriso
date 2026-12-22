@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const copy = useCopy()
-const contact = computed(() => copy.value?.s2?.contact ?? {})
+const contact = computed(() => copy.value?.contact ?? {})
 const triggerBooking = inject<((slug?: string) => void) | null>('homeBookingTrigger', null)
 function goBook() {
   if (triggerBooking) triggerBooking()
