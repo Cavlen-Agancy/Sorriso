@@ -25,6 +25,7 @@ export interface SessionUser {
   roleId: string
   roleName: string
   isOwner: boolean
+  locale: string
   permissions: string[]
 }
 
@@ -53,6 +54,7 @@ export async function resolveSession(token: string): Promise<SessionUser | null>
     roleId: user.roleId,
     roleName: user.role.name,
     isOwner: user.role.name === 'OWNER',
+    locale: user.locale,
     permissions: user.role.permissions.map((rp) => rp.permission.code),
   }
 }
