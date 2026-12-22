@@ -382,3 +382,16 @@
 .booking-s2 button.rounded-full, .booking-s2 a.rounded-full { border-radius: 6px; }
 .booking-s2 .bg-brand-blue { background-color: #FCCE0C; color: #0F2330; }
 .booking-s2 .text-brand-blue { color: #246C95; }
+
+/* Skip link: hidden state must not add even 1px to the document width. */
+.s2 .skip-link {
+  position: absolute; inset-inline-start: 0; top: 0;
+  width: 1px; height: 1px; padding: 0; margin: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.s2 .skip-link:focus {
+  position: fixed; inset-inline-start: 16px; top: 16px; z-index: 100;
+  width: auto; height: auto; overflow: visible; clip-path: none;
+  background: var(--yellow); color: var(--ink);
+  border-radius: var(--radius); padding: 10px 20px; font-size: 14px; font-weight: 700;
+}
