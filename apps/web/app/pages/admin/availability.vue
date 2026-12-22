@@ -17,6 +17,7 @@ interface Settings {
 }
 
 const api = useApi()
+const { t, locale: adminLocale } = useAdminI18n()
 const { can } = useAdminAuth()
 const canEdit = computed(() => can('MANAGE_WORKING_HOURS'))
 
@@ -149,8 +150,8 @@ onMounted(load)
 <template>
   <div class="space-y-6">
     <header class="adm-page-head">
-      <h1 class="adm-page-title">Working hours &amp; availability</h1>
-      <p class="adm-page-sub">These rules drive the slots the website offers. Times are clinic time (Africa/Cairo).</p>
+      <h1 class="adm-page-title">{{ t('avTitle') }}</h1>
+      <p class="adm-page-sub">{{ t('avSub') }}</p>
     </header>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
@@ -159,7 +160,7 @@ onMounted(load)
 
     <template v-else>
       <section class="adm-card p-4">
-        <h2 class="mb-3 font-bold">Opening hours</h2>
+        <h2 class="mb-3 font-bold">{{ t('avHours') }}</h2>
         <div class="space-y-2">
           <div v-for="day in hours" :key="day.dayOfWeek" class="flex flex-wrap items-center gap-3 border-b border-[#E2E8EB] pb-2 last:border-0">
             <label class="flex w-32 items-center gap-2 text-sm font-semibold">
@@ -168,21 +169,21 @@ onMounted(load)
             <input v-model="day.openTime" class="adm-input !w-28" type="time" :disabled="!canEdit || !day.isOpen">
             <span class="adm-page-sub">to</span>
             <input v-model="day.closeTime" class="adm-input !w-28" type="time" :disabled="!canEdit || !day.isOpen">
-            <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs" @click="saveDay(day)">Save</button>
+            <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs" @click="saveDay(day)">{{ t('avSave') }}</button>
           </div>
         </div>
       </section>
 
       <section class="adm-card p-4">
-        <h2 class="mb-3 font-bold">Break periods</h2>
+        <h2 class="mb-3 font-bold">{{ t('avBreaks') }}</h2>
         <ul class="mb-3 space-y-1 text-sm">
           <li v-for="row in breaks" :key="row.id" class="flex items-center gap-2">
             <span class="font-semibold">{{ DAYS[row.dayOfWeek] }}</span>
             <span>{{ row.startTime }}–{{ row.endTime }}</span>
             <span v-if="row.label" class="adm-muted">· {{ row.label }}</span>
-            <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeBreak(row.id)">Remove</button>
+            <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeBreak(row.id)">{{ t('avRemove') }}</button>
           </li>
-          <li v-if="breaks.length === 0" class="adm-muted">No breaks configured.</li>
+          <li v-if="breaks.length === 0" class="adm-muted">{{ t('avNoBreaks') }}</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
           <select v-model="newBreak.dayOfWeek" class="adm-input !w-36">
@@ -190,65 +191,65 @@ onMounted(load)
           </select>
           <input v-model="newBreak.startTime" class="adm-input !w-28" type="time">
           <input v-model="newBreak.endTime" class="adm-input !w-28" type="time">
-          <input v-model="newBreak.label" class="adm-input !w-40" placeholder="Label (optional)">
-          <button class="adm-btn adm-btn--primary" @click="addBreak">Add break</button>
+          <input v-model="newBreak.label" class="adm-input !w-40" :placeholder="t('avLabelOptional')">
+          <button class="adm-btn adm-btn--primary" @click="addBreak">{{ t('avAddBreak') }}</button>
         </div>
       </section>
 
       <section class="adm-card p-4">
-        <h2 class="mb-3 font-bold">Holidays</h2>
+        <h2 class="mb-3 font-bold">{{ t('avHolidays') }}</h2>
         <ul class="mb-3 space-y-1 text-sm">
           <li v-for="row in holidays" :key="row.id" class="flex items-center gap-2">
             <span class="font-semibold">{{ row.date.slice(0, 10) }}</span>
             <span>{{ row.nameEn }}</span>
-            <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeHoliday(row.id)">Remove</button>
+            <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeHoliday(row.id)">{{ t('avRemove') }}</button>
           </li>
-          <li v-if="holidays.length === 0" class="adm-muted">No holidays configured.</li>
+          <li v-if="holidays.length === 0" class="adm-muted">{{ t('avNoHolidays') }}</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
           <input v-model="newHoliday.date" class="adm-input !w-40" type="date">
-          <input v-model="newHoliday.nameAr" class="adm-input !w-40" placeholder="Name (Arabic)">
-          <input v-model="newHoliday.nameEn" class="adm-input !w-40" placeholder="Name (English)">
-          <button class="adm-btn adm-btn--primary" @click="addHoliday">Add holiday</button>
+          <input v-model="newHoliday.nameAr" class="adm-input !w-40" :placeholder="t('avNameAr')">
+          <input v-model="newHoliday.nameEn" class="adm-input !w-40" :placeholder="t('avNameEn')">
+          <button class="adm-btn adm-btn--primary" @click="addHoliday">{{ t('avAddHoliday') }}</button>
         </div>
       </section>
 
       <section class="adm-card p-4">
-        <h2 class="mb-3 font-bold">Temporary closures</h2>
+        <h2 class="mb-3 font-bold">{{ t('avClosures') }}</h2>
         <ul class="mb-3 space-y-1 text-sm">
           <li v-for="row in closed" :key="row.id" class="flex items-center gap-2">
             <span class="font-semibold">{{ new Date(row.startsAt).toLocaleString() }}</span>
             <span>→ {{ new Date(row.endsAt).toLocaleString() }}</span>
             <span v-if="row.reason" class="adm-muted">· {{ row.reason }}</span>
-            <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeClosed(row.id)">Remove</button>
+            <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeClosed(row.id)">{{ t('avRemove') }}</button>
           </li>
-          <li v-if="closed.length === 0" class="adm-muted">No closures configured.</li>
+          <li v-if="closed.length === 0" class="adm-muted">{{ t('avNoClosures') }}</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
           <input v-model="newClosed.startsAt" class="adm-input !w-52" type="datetime-local">
           <input v-model="newClosed.endsAt" class="adm-input !w-52" type="datetime-local">
-          <input v-model="newClosed.reason" class="adm-input !w-48" placeholder="Reason">
-          <button class="adm-btn adm-btn--primary" @click="addClosed">Add closure</button>
+          <input v-model="newClosed.reason" class="adm-input !w-48" :placeholder="t('avReason')">
+          <button class="adm-btn adm-btn--primary" @click="addClosed">{{ t('avAddClosure') }}</button>
         </div>
       </section>
 
       <section v-if="settings" class="adm-card p-4">
-        <h2 class="mb-3 font-bold">Booking rules</h2>
+        <h2 class="mb-3 font-bold">{{ t('avRules') }}</h2>
         <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div>
-            <label class="adm-label">Slot step (minutes)</label>
+            <label class="adm-label">{{ t('avSlotStep') }}</label>
             <input v-model="settings.slotStepMinutes" class="adm-input" type="number" min="5" step="5">
           </div>
           <div>
-            <label class="adm-label">Minimum lead time (minutes)</label>
+            <label class="adm-label">{{ t('avLeadTime') }}</label>
             <input v-model="settings.minLeadMinutes" class="adm-input" type="number" min="0" step="15">
           </div>
           <div>
-            <label class="adm-label">Bookable days ahead</label>
+            <label class="adm-label">{{ t('avDaysAhead') }}</label>
             <input v-model="settings.maxAdvanceDays" class="adm-input" type="number" min="1">
           </div>
         </div>
-        <button v-if="can('MANAGE_SETTINGS')" class="adm-btn adm-btn--primary mt-3" @click="saveSettings">Save rules</button>
+        <button v-if="can('MANAGE_SETTINGS')" class="adm-btn adm-btn--primary mt-3" @click="saveSettings">{{ t('avSaveRules') }}</button>
       </section>
     </template>
   </div>

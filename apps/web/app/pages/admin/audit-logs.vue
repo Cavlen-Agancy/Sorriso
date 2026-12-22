@@ -14,6 +14,7 @@ interface AuditRow {
 }
 
 const api = useApi()
+const { t, locale: adminLocale, formatDate } = useAdminI18n()
 const items = ref<AuditRow[]>([])
 const total = ref(0)
 const page = ref(1)
@@ -48,24 +49,24 @@ onMounted(load)
 <template>
   <div>
     <header class="adm-page-head">
-      <h1 class="adm-page-title">Audit log</h1>
+      <h1 class="adm-page-title">{{ t('auTitle') }}</h1>
       <p class="adm-page-sub">{{ total }} entries · passwords, tokens and patient medical data are never logged</p>
     </header>
 
     <form class="adm-card mb-4 flex flex-wrap gap-2 p-4" @submit.prevent="page = 1; load()">
-      <input v-model="filters.action" class="adm-input !w-56" placeholder="Action contains…">
-      <input v-model="filters.entityType" class="adm-input !w-48" placeholder="Entity type (e.g. Appointment)">
-      <button class="adm-btn adm-btn--primary" type="submit">Filter</button>
-      <button class="adm-btn" type="button" @click="filters.action = ''; filters.entityType = ''; page = 1; load()">Clear</button>
+      <input v-model="filters.action" class="adm-input !w-56" :placeholder="t('auActionHint')">
+      <input v-model="filters.entityType" class="adm-input !w-48" :placeholder="t('auEntityHint')">
+      <button class="adm-btn adm-btn--primary" type="submit">{{ t('auFilter') }}</button>
+      <button class="adm-btn" type="button" @click="filters.action = ''; filters.entityType = ''; page = 1; load()">{{ t('apClear') }}</button>
     </form>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
       <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">Nothing logged yet.</p>
+      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">{{ t('auEmpty') }}</p>
       <table v-else class="adm-table">
-        <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Entity</th><th /></tr></thead>
+        <thead><tr><th>{{ t('auWhen') }}</th><th>{{ t('auWho') }}</th><th>{{ t('auAction') }}</th><th>{{ t('auEntity') }}</th><th /></tr></thead>
         <tbody>
           <template v-for="row in items" :key="row.id">
             <tr>
@@ -94,8 +95,8 @@ onMounted(load)
     <div class="mt-4 flex items-center justify-between text-sm">
       <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
-        <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">Previous</button>
-        <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">Next</button>
+        <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
+        <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>
       </div>
     </div>
   </div>
