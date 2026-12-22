@@ -43,6 +43,12 @@ const fieldErrors = reactive<{ fullName?: string; phone?: string }>({})
 
 const clinicTz = 'Africa/Cairo'
 
+/** One digit style per language, same rule as the dashboard. */
+const digits = computed(() => new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB'))
+function num(value: number): string {
+  return digits.value.format(value)
+}
+
 const selectedService = computed(() => services.value.find((s) => s.id === selectedServiceId.value) || null)
 
 function serviceName(service: ServiceDto | null): string {
@@ -251,7 +257,7 @@ onMounted(loadServices)
         <dl class="bkq-summary">
           <div><dt>{{ t('book.service') }}</dt><dd>{{ locale === 'ar' ? result.serviceNameAr : result.serviceNameEn }}</dd></div>
           <div><dt>{{ t('book.date') }}</dt><dd>{{ formatDateTime(result.startsAt) }}</dd></div>
-          <div><dt>{{ t('book.duration') }}</dt><dd>{{ result.durationMinutes }} {{ t('book.minutes') }}</dd></div>
+          <div><dt>{{ t('book.duration') }}</dt><dd>{{ num(result.durationMinutes) }} {{ t('book.minutes') }}</dd></div>
         </dl>
         <div class="bkq-success-actions">
           <button type="button" class="bkq-submit" @click="reset">{{ t('book.new_booking') }}</button>
@@ -286,7 +292,7 @@ onMounted(loadServices)
             <select v-model="selectedServiceId" required @change="onServiceChange">
               <option value="" disabled>{{ t('book.service_pick') }}</option>
               <option v-for="service in services" :key="service.id" :value="service.id">
-                {{ serviceName(service) }} · {{ service.durationMinutes }} {{ t('book.minutes') }}
+                {{ serviceName(service) }} · {{ num(service.durationMinutes) }} {{ t('book.minutes') }}
               </option>
             </select>
             <span>{{ t('book.service') }}</span>
@@ -309,7 +315,7 @@ onMounted(loadServices)
             >
               <span>{{ dayLabel(day.date) }}</span>
               <b>{{ dayNumber(day.date) }}</b>
-              <small>{{ day.count > 0 ? day.count : '—' }}</small>
+              <small>{{ day.count > 0 ? num(day.count) : '—' }}</small>
             </button>
           </div>
         </div>
