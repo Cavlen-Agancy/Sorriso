@@ -100,7 +100,7 @@ function shift(step: number) {
 }
 
 const title = computed(() =>
-  new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+  new Intl.DateTimeFormat('en-GB', {
     month: 'long',
     year: 'numeric',
     day: view.value === 'day' ? 'numeric' : undefined,
@@ -135,7 +135,7 @@ const title = computed(() =>
       <div class="grid min-w-[720px] gap-2" :class="view === 'day' ? 'grid-cols-1' : 'grid-cols-7'">
         <div v-for="day in days" :key="day" class="min-h-[120px] rounded border border-line p-2">
           <p class="mb-2 text-xs font-bold text-ink-muted">
-            {{ new Date(`${day}T12:00:00Z`).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric' }) }}
+            {{ new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' }) }}
           </p>
           <ul class="space-y-1">
             <li v-for="item in byDay(day)" :key="item.id">
