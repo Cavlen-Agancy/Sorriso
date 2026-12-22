@@ -269,7 +269,7 @@ function layoutForDay(key: string): PlacedEvent[] {
     const startMinutes = tzParts(item.startsAt).minutes
     const duration = item.serviceDurationMinutes || 30
     const top = Math.max(0, ((startMinutes - gridStart.value * 60) / 60) * ROW_H)
-    const height = Math.max(24, (duration / 60) * ROW_H - 2)
+    const height = Math.max(30, (duration / 60) * ROW_H - 2)
     if (top >= bodyHeight.value) continue
     let lane = laneEnds.findIndex((end) => end <= top)
     if (lane === -1) {
@@ -355,6 +355,8 @@ function goToday() {
 /* ------------------------------ create modal ------------------------------- */
 
 const draft = ref<{ date: string; time: string } | null>(null)
+const dateInput = ref<HTMLInputElement | null>(null)
+const timeInput = ref<HTMLInputElement | null>(null)
 const form = ref({ serviceId: '', fullName: '', phone: '', email: '', status: 'CONFIRMED', notes: '' })
 const saving = ref(false)
 const formError = ref('')
@@ -372,6 +374,31 @@ function openCreate(dateKey: string, minutes: number) {
   draft.value = { date: dateKey, time }
   form.value = { serviceId: defaultServiceId(), fullName: '', phone: '', email: '', status: 'CONFIRMED', notes: '' }
   formError.value = ''
+}
+
+/** Display values for the create form: Arabic-Indic digits and Arabic order, ISO kept underneath. */
+const dateDisplay = computed(() => {
+  if (!draft.value) return ''
+  return new Intl.DateTimeFormat(localeTag.value, { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${draft.value.date}T12:00:00Z`))
+})
+
+const timeDisplay = computed(() => {
+  if (!draft.value) return ''
+  const [h, m] = draft.value.time.split(':').map(Number)
+  return new Intl.DateTimeFormat(localeTag.value, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' })
+    .format(new Date(Date.UTC(2026, 0, 1, h as number, m as number)))
+})
+
+function openNative(ref: unknown) {
+  const el = ref as HTMLInputElement | null
+  if (!el) return
+  try {
+    if (typeof el.showPicker === 'function') el.showPicker()
+    else el.click()
+  } catch {
+    el.click()
+  }
 }
 
 function onSlotClick(day: string, event: MouseEvent) {
@@ -554,12 +581,24 @@ function openAppointment(item: AppointmentDto) {
             <input v-model="form.email" class="adm-input" type="email">
           </div>
           <div>
-            <label class="adm-label">{{ t('apDate') }}</label>
-            <input v-model="draft.date" class="adm-input" type="date" required>
+            <label class="adm-label" for="cal-date-btn">{{ t('apDate') }}</label>
+            <div class="cal-field">
+              <button id="cal-date-btn" type="button" class="adm-input cal-pick" @click="openNative(dateInput)">
+                <span>{{ dateDisplay }}</span>
+                <span class="cal-pick-icon" aria-hidden="true">▾</span>
+              </button>
+              <input ref="dateInput" v-model="draft.date" class="cal-native" type="date" tabindex="-1" :aria-label="t('apDate')">
+            </div>
           </div>
           <div>
-            <label class="adm-label">{{ t('apTime') }}</label>
-            <input v-model="draft.time" class="adm-input" type="time" required>
+            <label class="adm-label" for="cal-time-btn">{{ t('apTime') }}</label>
+            <div class="cal-field">
+              <button id="cal-time-btn" type="button" class="adm-input cal-pick" @click="openNative(timeInput)">
+                <span>{{ timeDisplay }}</span>
+                <span class="cal-pick-icon" aria-hidden="true">▾</span>
+              </button>
+              <input ref="timeInput" v-model="draft.time" class="cal-native" type="time" tabindex="-1" :aria-label="t('apTime')">
+            </div>
           </div>
           <div>
             <label class="adm-label">{{ t('apStatus') }}</label>
@@ -635,6 +674,11 @@ function openAppointment(item: AppointmentDto) {
 .cal-event-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
 .cal-event-svc { opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 100%; }
 
+.cal-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: start; cursor: pointer; }
+.cal-pick-icon { color: var(--adm-faint); font-size: 10px; }
+.cal-field { position: relative; }
+.cal-native { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+
 .cal-month { padding: 0; overflow: hidden; }
 .cal-month-dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--adm-surface-alt); border-bottom: 1px solid var(--adm-border); }
 .cal-month-dow { padding: 9px 6px; text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--adm-muted); }
@@ -657,7 +701,12 @@ function openAppointment(item: AppointmentDto) {
 
 @media (max-width: 720px) {
   .cal-scroll { max-height: 60vh; }
-  .cal-grid { min-width: 560px; }
+  .cal-grid { min-width: 520px; }
+  /* Two readable lines per chip on a phone: time, then the name with an ellipsis. */
+  .cal-event { flex-direction: column; align-items: stretch; gap: 0; padding: 3px 5px; line-height: 1.15; }
+  .cal-event-time { font-size: 9.5px; }
+  .cal-event-name { display: block; width: 100%; font-size: 10.5px; }
+  .cal-event-svc { display: none; }
   .cal-legend-hint { display: none; }
   .cal-month-cell { min-height: 84px; padding: 4px; }
 }
