@@ -65,13 +65,19 @@ else
   echo "First deploy (no running API): skipping backup, database is new."
 fi
 
-step "empty the database (fresh schema, old tables removed)"
-docker exec "$DB_CONTAINER" psql -U sorriso -d sorriso_db -v ON_ERROR_STOP=1 \
-  -c 'DROP SCHEMA public CASCADE;' -c 'CREATE SCHEMA public;' \
-  -c 'GRANT ALL ON SCHEMA public TO sorriso;' || {
-  echo "Could not reset the schema. Nothing else was changed."
-  exit 1
-}
+# The schema is evolved by migrations only. Wiping it is a deliberate act, not
+# something a routine deploy may do: the clinic's appointments live here.
+if [ "${SORRISO_DB_BOOTSTRAP:-0}" = "1" ]; then
+  step "bootstrap: emptying the database (explicit SORRISO_DB_BOOTSTRAP=1)"
+  docker exec "$DB_CONTAINER" psql -U sorriso -d sorriso_db -v ON_ERROR_STOP=1 \
+    -c 'DROP SCHEMA public CASCADE;' -c 'CREATE SCHEMA public;' \
+    -c 'GRANT ALL ON SCHEMA public TO sorriso;' || {
+    echo "Could not reset the schema. Nothing else was changed."
+    exit 1
+  }
+else
+  step "keeping existing data (migrations only; set SORRISO_DB_BOOTSTRAP=1 for a deliberate empty bootstrap)"
+fi
 
 step "apply migrations"
 compose run --rm --no-deps -T api npx prisma migrate deploy || {

@@ -19,6 +19,7 @@ interface Overview {
 }
 
 const api = useApi()
+const { t, locale, formatDate, serviceName } = useAdminI18n()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
 const error = ref('')
@@ -41,10 +42,10 @@ const stats = computed(() => {
   const s = data.value?.stats
   if (!s) return []
   return [
-    { key: 'today', label: "Today's appointments", sub: 'Booked for the clinic day', value: s.today, icon: 'calendar', featured: true, to: '/admin/appointments', link: 'Open the day' },
-    { key: 'pending', label: 'New pending requests', sub: 'Waiting for a decision', value: s.pending, icon: 'bell', to: '/admin/appointments?status=PENDING', link: 'Review requests' },
-    { key: 'confirmed', label: 'Confirmed', sub: 'Across all dates', value: s.confirmed, icon: 'check', to: '/admin/appointments?status=CONFIRMED', link: 'View confirmed' },
-    { key: 'cancelled', label: 'Cancelled', sub: 'Across all dates', value: s.cancelled, icon: 'close', to: '/admin/appointments?status=CANCELLED', link: 'View cancelled' },
+    { key: 'today', label: t('statToday'), sub: t('statTodaySub'), value: s.today, icon: 'calendar', featured: true, to: '/admin/appointments', link: t('linkOpenDay') },
+    { key: 'pending', label: t('statPending'), sub: t('statPendingSub'), value: s.pending, icon: 'bell', to: '/admin/appointments?status=PENDING', link: t('linkReview') },
+    { key: 'confirmed', label: t('statConfirmed'), sub: t('statConfirmedSub'), value: s.confirmed, icon: 'check', to: '/admin/appointments?status=CONFIRMED', link: t('linkViewConfirmed') },
+    { key: 'cancelled', label: t('statCancelled'), sub: t('statCancelledSub'), value: s.cancelled, icon: 'close', to: '/admin/appointments?status=CANCELLED', link: t('linkViewCancelled') },
   ]
 })
 
@@ -67,10 +68,10 @@ const snapshot = computed(() => {
   const d = data.value
   if (!d) return []
   return [
-    { label: 'Active services', value: d.counts.services, hint: 'Published on the booking page', to: '/admin/services' },
-    { label: 'Patients on file', value: d.counts.patients, hint: 'Everyone who has booked', to: '/admin/patients' },
-    { label: 'Next 7 days', value: d.stats.upcoming, hint: 'Pending and confirmed', to: '/admin/calendar' },
-    { label: 'Completed all time', value: d.stats.completed, hint: 'Finished appointments', to: '/admin/appointments?status=COMPLETED' },
+    { label: t('snapshotServices'), value: d.counts.services, hint: t('snapshotServicesHint'), to: '/admin/services' },
+    { label: t('snapshotPatients'), value: d.counts.patients, hint: t('snapshotPatientsHint'), to: '/admin/patients' },
+    { label: t('snapshotUpcoming'), value: d.stats.upcoming, hint: t('snapshotUpcomingHint'), to: '/admin/calendar' },
+    { label: t('snapshotCompleted'), value: d.stats.completed, hint: t('snapshotCompletedHint'), to: '/admin/appointments?status=COMPLETED' },
   ]
 })
 
@@ -83,20 +84,26 @@ const statusKey: Record<string, string> = {
   NO_SHOW: 'no_show',
 }
 
+const STATUS_KEY: Record<string, string> = {
+  PENDING: 'statusPending',
+  CONFIRMED: 'statusConfirmed',
+  COMPLETED: 'statusCompleted',
+  CANCELLED: 'statusCancelled',
+  REJECTED: 'statusRejected',
+  NO_SHOW: 'statusNoShow',
+}
+
 function statusLabel(status: string) {
-  return status.replace('_', ' ').toLowerCase().replace(/^\w/, (c) => c.toUpperCase())
+  return t((STATUS_KEY[status] ?? 'statusPending') as never)
 }
 
 function fmt(iso: string) {
-  return new Intl.DateTimeFormat('en-GB', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'Africa/Cairo',
-  }).format(new Date(iso))
+  return formatDate(iso)
 }
 
 function dayLabel(day: string) {
-  return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short' }).format(new Date(`${day}T12:00:00`))
+  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short' })
+    .format(new Date(`${day}T12:00:00`))
 }
 </script>
 
@@ -104,28 +111,28 @@ function dayLabel(day: string) {
   <div>
     <header class="adm-page-head">
       <div>
-        <h1 class="adm-page-title">Overview</h1>
+        <h1 class="adm-page-title">{{ t('overviewTitle') }}</h1>
         <p class="adm-page-sub">
-          Where the clinic stands today<template v-if="data"> · {{ data.today }}</template>
+          {{ t('overviewSub') }}<template v-if="data"> · {{ data.today }}</template>
         </p>
       </div>
       <div class="adm-page-actions">
-        <span class="adm-btn adm-btn--pill" aria-hidden="true">Last 14 days</span>
+        <span class="adm-btn adm-btn--pill" aria-hidden="true">{{ t('last14') }}</span>
         <button class="adm-btn" type="button" :disabled="loading" @click="load">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
           </svg>
-          Refresh
+          {{ t('refresh') }}
         </button>
       </div>
     </header>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-5">
       {{ error }}
-      <button class="font-semibold underline ms-2" type="button" @click="load">Retry</button>
+      <button class="font-semibold underline ms-2" type="button" @click="load">{{ t('retry') }}</button>
     </p>
 
-    <p v-if="loading && !data" class="adm-alert">Loading the dashboard…</p>
+    <p v-if="loading && !data" class="adm-alert">{{ t('loading') }}</p>
 
     <template v-if="data">
       <section class="adm-stats">
@@ -157,8 +164,8 @@ function dayLabel(day: string) {
       <section class="adm-grid mt-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
         <article class="adm-card">
           <div class="adm-card-head">
-            <h2 class="adm-card-title">Clinic snapshot</h2>
-            <NuxtLink to="/admin/patients" class="adm-btn adm-btn--sm adm-btn--pill">Patients</NuxtLink>
+            <h2 class="adm-card-title">{{ t('snapshot') }}</h2>
+            <NuxtLink to="/admin/patients" class="adm-btn adm-btn--sm adm-btn--pill">{{ t('patients') }}</NuxtLink>
           </div>
           <div class="adm-card-body pt-1">
             <NuxtLink
@@ -179,10 +186,10 @@ function dayLabel(day: string) {
         <article class="adm-card">
           <div class="adm-card-head">
             <div>
-              <h2 class="adm-card-title">Appointments per day</h2>
-              <p class="text-[13px] adm-muted mt-1">{{ periodTotal }} booked in the last 14 days</p>
+              <h2 class="adm-card-title">{{ t('chartTitle') }}</h2>
+              <p class="text-[13px] adm-muted mt-1">{{ periodTotal }} {{ t('chartSub') }}</p>
             </div>
-            <span class="adm-delta adm-delta--flat">Peak {{ chart.max }} / day</span>
+            <span class="adm-delta adm-delta--flat">{{ t('chartPeak') }} {{ chart.max }}</span>
           </div>
           <div class="adm-card-body">
             <div class="adm-chart">
@@ -204,21 +211,21 @@ function dayLabel(day: string) {
 
       <section class="adm-card mt-5">
         <div class="adm-card-head">
-          <h2 class="adm-card-title">Recent appointments</h2>
-          <NuxtLink to="/admin/appointments" class="adm-btn adm-btn--sm">All appointments</NuxtLink>
+          <h2 class="adm-card-title">{{ t('recent') }}</h2>
+          <NuxtLink to="/admin/appointments" class="adm-btn adm-btn--sm">{{ t('allAppointments') }}</NuxtLink>
         </div>
         <p v-if="data.recent.length === 0" class="adm-empty">
-          No appointments yet. New booking requests will appear here.
+          {{ t('recentEmpty') }}
         </p>
         <div v-else class="overflow-x-auto">
           <table class="adm-table">
             <thead>
               <tr>
-                <th>Patient</th>
-                <th>Service</th>
-                <th>When</th>
-                <th>Reference</th>
-                <th>Status</th>
+                <th>{{ t('colPatient') }}</th>
+                <th>{{ t('colService') }}</th>
+                <th>{{ t('colWhen') }}</th>
+                <th>{{ t('colReference') }}</th>
+                <th>{{ t('colStatus') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -232,7 +239,7 @@ function dayLabel(day: string) {
                     </div>
                   </div>
                 </td>
-                <td>{{ item.serviceNameEn }}</td>
+                <td>{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
                 <td class="adm-num whitespace-nowrap">{{ fmt(item.startsAt) }}</td>
                 <td class="adm-muted text-[13px]">{{ item.reference }}</td>
                 <td>

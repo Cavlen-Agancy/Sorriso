@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { user, logout } = useAdminAuth()
+const { locale, dir, t, setLocale } = useAdminI18n()
 const route = useRoute()
 
 interface NavItem { to: string; label: string; icon: string }
@@ -23,31 +24,31 @@ const ICONS: Record<string, string> = {
 
 const groups: NavGroup[] = [
   {
-    label: 'Main menu',
+    label: 'mainMenu',
     items: [
-      { to: '/admin', label: 'Overview', icon: 'grid' },
-      { to: '/admin/appointments', label: 'Appointments', icon: 'check' },
-      { to: '/admin/calendar', label: 'Calendar', icon: 'calendar' },
-      { to: '/admin/patients', label: 'Patients', icon: 'users' },
+      { to: '/admin', label: 'navOverview', icon: 'grid' },
+      { to: '/admin/appointments', label: 'navAppointments', icon: 'check' },
+      { to: '/admin/calendar', label: 'navCalendar', icon: 'calendar' },
+      { to: '/admin/patients', label: 'navPatients', icon: 'users' },
     ],
   },
   {
-    label: 'Clinic',
+    label: 'clinicGroup',
     items: [
-      { to: '/admin/services', label: 'Services', icon: 'tooth' },
-      { to: '/admin/availability', label: 'Working hours', icon: 'clock' },
-      { to: '/admin/staff', label: 'Staff & roles', icon: 'shield' },
-      { to: '/admin/marketing', label: 'Marketing', icon: 'megaphone' },
+      { to: '/admin/services', label: 'navServices', icon: 'tooth' },
+      { to: '/admin/availability', label: 'navHours', icon: 'clock' },
+      { to: '/admin/staff', label: 'navStaff', icon: 'shield' },
+      { to: '/admin/marketing', label: 'navMarketing', icon: 'megaphone' },
     ],
   },
   {
-    label: 'System',
-    items: [{ to: '/admin/audit-logs', label: 'Audit log', icon: 'list' }],
+    label: 'systemGroup',
+    items: [{ to: '/admin/audit-logs', label: 'navAudit', icon: 'list' }],
   },
 ]
 
 const open = ref(false)
-const currentLabel = computed(() => groups.flatMap((g) => g.items).find((i) => i.to === route.path)?.label ?? 'Overview')
+const currentLabel = computed(() => t((groups.flatMap((g) => g.items).find((i) => i.to === route.path)?.label ?? 'navOverview') as never))
 const initials = computed(() =>
   (user.value?.fullName ?? 'Sorriso Owner')
     .split(' ')
@@ -65,17 +66,17 @@ watch(() => route.path, () => { open.value = false })
 </script>
 
 <template>
-  <div class="adm min-h-[100dvh]" dir="ltr">
+  <div class="adm min-h-[100dvh]" :dir="dir">
     <div class="adm-shell">
       <aside class="adm-sidebar" :class="{ 'is-open': open }">
         <div class="adm-brand">
           <img src="/brand/logo.png" alt="Sorriso Clinics">
-          <span class="adm-brand-tag">Admin</span>
+          <span class="adm-brand-tag">{{ t('admin') }}</span>
         </div>
 
         <nav class="adm-nav">
           <template v-for="group in groups" :key="group.label">
-            <p class="adm-nav-label">{{ group.label }}</p>
+            <p class="adm-nav-label">{{ t(group.label as never) }}</p>
             <NuxtLink
               v-for="item in group.items"
               :key="item.to"
@@ -86,7 +87,7 @@ watch(() => route.path, () => { open.value = false })
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path :d="icon(item.icon)" />
               </svg>
-              <span>{{ item.label }}</span>
+              <span>{{ t(item.label as never) }}</span>
             </NuxtLink>
           </template>
         </nav>
@@ -99,7 +100,7 @@ watch(() => route.path, () => { open.value = false })
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path :d="icon('logout')" />
               </svg>
-              Sign out
+              {{ t('signOut') }}
             </button>
           </div>
         </div>
@@ -113,17 +114,21 @@ watch(() => route.path, () => { open.value = false })
             </svg>
           </button>
           <div class="adm-crumbs">
-            <span>Sorriso</span>
+            <span>{{ t('brand') }}</span>
             <span>/</span>
             <strong>{{ currentLabel }}</strong>
           </div>
           <div class="adm-topbar-actions">
+            <div class="adm-lang" role="group" :aria-label="locale === 'ar' ? 'اللغة' : 'Language'">
+              <button type="button" :class="{ 'is-on': locale === 'ar' }" @click="setLocale('ar')">AR</button>
+              <button type="button" :class="{ 'is-on': locale === 'en' }" @click="setLocale('en')">EN</button>
+            </div>
             <AdminNotificationBell />
             <NuxtLink to="/" target="_blank" class="adm-btn adm-btn--sm adm-hide-sm">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path :d="icon('external')" />
               </svg>
-              View site
+              {{ t('viewSite') }}
             </NuxtLink>
             <span class="adm-avatar" :title="user?.email ?? ''">{{ initials }}</span>
           </div>
