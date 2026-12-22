@@ -160,7 +160,7 @@ onMounted(load)
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
     <p v-if="notice" class="adm-alert adm-alert--ok mb-3">{{ notice }}</p>
-    <p v-if="loading" class="adm-page-sub">Loading…</p>
+    <p v-if="loading" class="adm-page-sub">{{ t('apLoading') }}</p>
 
     <template v-else>
       <section class="adm-card p-4">

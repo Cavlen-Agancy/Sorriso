@@ -74,7 +74,8 @@ async function save() {
 }
 
 async function archive(service: ServiceDto) {
-  if (!confirm(`Deactivate “${service.nameEn}”? Existing appointments keep their record.`)) return
+  const label = serviceName(service)
+  if (!confirm(`${t('svcConfirmDeactivate')} “${label}”? ${t('svcConfirmNote')}`)) return
   try {
     await api.del(`/admin/services/${service.id}`)
     await load()
@@ -99,21 +100,21 @@ onMounted(load)
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
       <table v-else class="adm-table">
         <thead><tr><th>{{ t('svcName') }}</th><th>{{ t('svcDuration') }}</th><th>{{ t('svcPrice') }}</th><th>{{ t('svcOrder') }}</th><th>{{ t('colStatus') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="service in services" :key="service.id">
             <td>
-              <p class="font-semibold">{{ service.nameEn }}</p>
+              <p class="font-semibold">{{ serviceName(service) }}</p>
               <p class="text-xs adm-muted">{{ service.slug }}</p>
             </td>
-            <td>{{ service.durationMinutes }} min</td>
+            <td>{{ service.durationMinutes }} {{ t('apMin') }}</td>
             <td>{{ service.price === null ? '—' : service.price }}</td>
             <td>{{ service.sortOrder }}</td>
             <td>
               <span class="adm-badge" :class="service.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
-                {{ service.isActive ? 'Active' : 'Inactive' }}
+                {{ service.isActive ? t('svcActive') : t('svcInactive') }}
               </span>
             </td>
             <td class="text-end">
@@ -158,12 +159,12 @@ onMounted(load)
             <input v-model="editing.sortOrder" class="adm-input" type="number" min="0">
           </div>
           <label class="mt-6 flex items-center gap-2 text-sm font-semibold">
-            <input v-model="editing.isActive" type="checkbox"> Active
+            <input v-model="editing.isActive" type="checkbox"> {{ t('svcActive') }}
           </label>
         </div>
         <div class="mt-5 flex justify-end gap-2">
           <button type="button" class="adm-btn" @click="editing = null">{{ t('apCancel') }}</button>
-          <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save' }}</button>
+          <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? t('svcSaving') : t('svcSave') }}</button>
         </div>
       </form>
     </div>

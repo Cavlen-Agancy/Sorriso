@@ -98,7 +98,7 @@ onMounted(load)
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
       <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">{{ t('ptEmpty') }}</p>
       <table v-else class="adm-table">
         <thead><tr><th>{{ t('ptName') }}</th><th>{{ t('ptPhone') }}</th><th>{{ t('ptEmail') }}</th><th>{{ t('ptVisits') }}</th><th /></tr></thead>
@@ -115,7 +115,7 @@ onMounted(load)
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">{{ t('apPage') }} {{ page }} {{ t('apOf') }} {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">{{ t('apPrev') }}</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">{{ t('apNext') }}</button>

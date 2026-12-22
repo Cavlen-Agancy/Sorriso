@@ -192,7 +192,7 @@ onMounted(load)
         </label>
         <div class="flex justify-end gap-2">
           <button type="button" class="adm-btn" @click="editingUser = null">{{ t('apCancel') }}</button>
-          <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save' }}</button>
+          <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? t('svcSaving') : t('svcSave') }}</button>
         </div>
       </form>
     </div>
@@ -213,7 +213,7 @@ onMounted(load)
         </div>
         <div class="mt-4 flex justify-end gap-2">
           <button type="button" class="adm-btn" @click="editingRole = null">{{ t('apCancel') }}</button>
-          <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save' }}</button>
+          <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? t('svcSaving') : t('svcSave') }}</button>
         </div>
       </form>
     </div>

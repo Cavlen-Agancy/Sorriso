@@ -129,7 +129,7 @@ const title = computed(() =>
     </header>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
-    <p v-if="loading" class="mb-3 text-sm adm-muted">Loading…</p>
+    <p v-if="loading" class="mb-3 text-sm adm-muted">{{ t('apLoading') }}</p>
 
     <div class="adm-card overflow-x-auto p-4">
       <div class="grid min-w-[720px] gap-2" :class="view === 'day' ? 'grid-cols-1' : 'grid-cols-7'">
