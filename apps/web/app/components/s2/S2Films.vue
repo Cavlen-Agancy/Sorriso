@@ -149,7 +149,17 @@ onBeforeUnmount(() => {
           :style="slideStyle(i)"
         >
           <div class="film-frame" :class="{ 'is-playing': playing[i] }">
-            <img class="film-poster" :src="f.poster" alt="" width="720" height="1280" loading="lazy" decoding="async">
+            <img
+              class="film-poster"
+              :src="f.poster"
+              :srcset="`${f.poster.replace('.webp', '-360.webp')} 360w, ${f.poster.replace('.webp', '-540.webp')} 540w, ${f.poster} 720w`"
+              sizes="(max-width: 860px) 74vw, 320px"
+              alt=""
+              width="720"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+            >
             <button class="film-play" type="button" :tabindex="i === index ? 0 : -1" :aria-label="`${t('s2.video_play')}: ${capOf(f)}`" @click="play(i, $event)">
               <span aria-hidden="true">&#9658;</span>
             </button>
