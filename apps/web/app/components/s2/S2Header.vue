@@ -41,10 +41,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   <header class="site-header">
     <div class="shell header-inner">
       <NuxtLink class="brand" to="/" :aria-label="t('s2.brandName')">
-        <picture>
-            <source type="image/webp" srcset="/brand/logo.webp">
-            <img class="logo__img" src="/brand/logo.png" :alt="t('s2.brandName')" width="354" height="96" decoding="async">
-          </picture>
+        <img class="logo__img" src="/brand/logo.png" :alt="t('s2.brandName')" width="354" height="96" decoding="async">
       </NuxtLink>
       <nav class="nav" :class="{ 'is-open': open }" id="s2-nav">
         <NuxtLink
