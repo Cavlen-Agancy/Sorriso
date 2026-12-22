@@ -33,6 +33,7 @@ services:
       PORT: "4000"
       DATABASE_URL: "postgresql://sorriso:${POSTGRES_PASSWORD}@db:5432/sorriso_db?schema=public"
       WEB_ORIGIN: "${PUBLIC_ORIGIN:-http://sorriso.2.24.50.216.sslip.io}"
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-http://sorriso.2.24.50.216.sslip.io}"
       CLINIC_TIMEZONE: "Africa/Cairo"
     depends_on:
       db:

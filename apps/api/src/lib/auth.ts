@@ -68,7 +68,7 @@ export function sessionCookieOptions(): CookieOptions {
   return {
     httpOnly: true,
     sameSite: 'lax',
-    secure: env.isProduction,
+    secure: env.cookieSecure,
     path: '/',
     maxAge: env.sessionTtlHours * 3_600_000,
   }
