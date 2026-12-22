@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { z } from 'zod'
 import rateLimit from 'express-rate-limit'
 import { loginSchema } from '@sorriso/shared'
 import { prisma } from '../../lib/prisma.js'
@@ -54,6 +55,7 @@ authRouter.post(
         email: user.email,
         fullName: user.fullName,
         roleName: user.role.name,
+        locale: user.locale,
         permissions: user.role.permissions.map((p) => p.permission.code),
       },
     })
@@ -74,5 +76,26 @@ authRouter.get(
   requireAuth,
   asyncHandler(async (req, res) => {
     return ok(res, { user: req.user })
+  }),
+)
+
+/** The staff member's own interface preference; it is stored on the user, so it
+ *  follows them to any browser instead of living in one device's storage. */
+authRouter.patch(
+  '/me',
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const input = parseInput(z.object({ locale: z.enum(['ar', 'en']) }), req.body)
+    const user = await prisma.user.update({ where: { id: req.user!.id }, data: { locale: input.locale } })
+    await writeAudit(prisma, {
+      userId: req.user!.id,
+      action: 'AUTH_PREFERENCES_UPDATED',
+      entityType: 'User',
+      entityId: req.user!.id,
+      ip: req.ip,
+      userAgent: req.get('user-agent') ?? null,
+      next: { locale: input.locale },
+    })
+    return ok(res, { user: { ...req.user, locale: user.locale } })
   }),
 )

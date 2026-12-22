@@ -1621,7 +1621,11 @@
     "duration": "Duration",
     "minutes": "min",
     "optional": "optional",
-    "required": "required"
+    "required": "required",
+    "notes": "Notes (optional)",
+    "notes_hint": "Anything we should know before your visit",
+    "consent": "I agree to receive messages and offers from the clinic",
+    "form_title": "Your details"
   },
   "cookieConsent": {
     "body": "We use essential cookies to run the site. With your permission we also use analytics and advertising cookies to understand how the site is used. We never send your name, phone number or appointment details to those services.",

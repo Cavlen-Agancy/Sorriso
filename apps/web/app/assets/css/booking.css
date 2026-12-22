@@ -89,3 +89,46 @@
 .adm-table td { padding: 12px; border-bottom: 1px solid #F0EADD; vertical-align: middle; }
 .adm-table tr:last-child td { border-bottom: 0; }
 .adm-badge { display: inline-block; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; }
+
+/* ---------------------------------------------------------------- booking form
+   Shape from the reference: one calm card, stacked labelled fields, a single
+   submit action. Colours stay Sorriso: navy, ink, paper, sand, yellow. */
+.s2 .bk-panel--card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+  padding: 32px; gap: 22px; box-shadow: 0 1px 2px rgba(15,35,48,.04);
+}
+.s2 .bk-form { display: grid; gap: 18px; }
+.s2 .bk-form-title { font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: -.2px; }
+.s2 .bk-field { display: grid; gap: 7px; margin: 0; }
+.s2 .bk-field label { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: .01em; }
+.s2 .bk-field input,
+.s2 .bk-field textarea {
+  width: 100%; min-height: 52px; padding: 14px 16px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  font-size: 16.5px; font-weight: 600; color: var(--ink); font-family: inherit;
+}
+.s2 .bk-field textarea { min-height: 96px; font-weight: 400; line-height: 1.5; resize: vertical; }
+.s2 .bk-field input::placeholder, .s2 .bk-field textarea::placeholder { color: #9AA6AD; font-weight: 400; }
+.s2 .bk-field input:focus, .s2 .bk-field textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.s2 .bk-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.s2 .bk-hint { font-size: 12.5px; color: var(--caption); }
+.s2 .bk-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--navy); cursor: pointer; }
+.s2 .bk-consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy); }
+.s2 .bk-actions--form { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; margin-top: 4px; }
+.s2 .bk-submit {
+  grid-column: 2; width: 100%; min-height: 54px; border: 1px solid var(--navy); border-radius: 12px;
+  background: var(--navy); color: var(--paper); font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.s2 .bk-submit:hover { background: var(--ink); border-color: var(--ink); }
+.s2 .bk-submit[disabled] { opacity: .6; cursor: progress; }
+.s2 .bk-back { min-height: 54px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 15px; font-weight: 600; color: var(--navy); cursor: pointer; }
+.s2 .bk-back:hover { border-color: var(--navy); }
+.s2 .bk-privacy { font-size: 12.5px; color: var(--caption); text-align: center; }
+
+@media (max-width: 720px) {
+  .s2 .bk-panel--card { padding: 22px 18px; border-radius: 16px; }
+  .s2 .bk-field-row { grid-template-columns: 1fr; gap: 18px; }
+  .s2 .bk-actions--form { grid-template-columns: 1fr; }
+  .s2 .bk-submit { grid-column: 1; }
+  .s2 .bk-back { order: 2; }
+}

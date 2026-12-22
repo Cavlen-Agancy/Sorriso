@@ -39,7 +39,7 @@ const dayClosed = ref(false)
 const submitting = ref(false)
 const errorMessage = ref('')
 const result = ref<{ reference: string; startsAt: string; serviceNameAr: string; serviceNameEn: string; durationMinutes: number } | null>(null)
-const form = reactive({ fullName: '', phone: '', email: '' })
+const form = reactive({ fullName: '', phone: '', email: '', notes: '', marketingConsent: false })
 const fieldErrors = reactive<{ fullName?: string; phone?: string }>({})
 
 const clinicTz = 'Africa/Cairo'
@@ -198,6 +198,9 @@ async function submit() {
       fullName: form.fullName.trim(),
       phone: form.phone.trim(),
       email: form.email.trim() || null,
+      notes: form.notes.trim() || null,
+      marketingConsent: form.marketingConsent,
+      locale: locale.value,
       locale: locale.value,
     })
     result.value = data
@@ -314,7 +317,7 @@ onMounted(loadServices)
       </div>
 
       <!-- Step 3: details -->
-      <div v-else-if="step === 3 && !result" class="bk-panel">
+      <div v-else-if="step === 3 && !result" class="bk-panel bk-panel--card">
         <div class="bk-summary">
           <dl>
             <dt>{{ t('book.service') }}</dt>
@@ -324,30 +327,41 @@ onMounted(loadServices)
           </dl>
         </div>
 
-        <form novalidate @submit.prevent="submit">
+        <form class="bk-form" novalidate @submit.prevent="submit">
+          <h2 class="bk-form-title">{{ t('book.form_title') }}</h2>
           <div class="bk-field">
             <label for="bk-name">{{ t('book.name') }}</label>
             <input id="bk-name" v-model="form.fullName" type="text" autocomplete="name" required>
             <span v-if="fieldErrors.fullName" class="bk-error">{{ fieldErrors.fullName }}</span>
           </div>
-          <div class="bk-field">
-            <label for="bk-phone">{{ t('book.phone') }}</label>
-            <input id="bk-phone" v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
-            <span v-if="fieldErrors.phone" class="bk-error">{{ fieldErrors.phone }}</span>
+          <div class="bk-field-row">
+            <div class="bk-field">
+              <label for="bk-phone">{{ t('book.phone') }}</label>
+              <input id="bk-phone" v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+              <span v-if="fieldErrors.phone" class="bk-error">{{ fieldErrors.phone }}</span>
+            </div>
+            <div class="bk-field">
+              <label for="bk-email">{{ t('book.email') }}</label>
+              <input id="bk-email" v-model="form.email" type="email" autocomplete="email" dir="ltr">
+              <small class="bk-hint">{{ t('book.email_hint') }}</small>
+            </div>
           </div>
           <div class="bk-field">
-            <label for="bk-email">{{ t('book.email') }}</label>
-            <input id="bk-email" v-model="form.email" type="email" autocomplete="email" dir="ltr">
-            <small style="color:var(--caption); font-size:12px">{{ t('book.email_hint') }}</small>
+            <label for="bk-notes">{{ t('book.notes') }}</label>
+            <textarea id="bk-notes" v-model="form.notes" rows="3" :placeholder="t('book.notes_hint')" />
           </div>
+          <label class="bk-consent">
+            <input v-model="form.marketingConsent" type="checkbox">
+            <span>{{ t('book.consent') }}</span>
+          </label>
 
-          <div class="bk-actions">
-            <button type="button" class="btn btn-outline" @click="step = 2">{{ t('book.back') }}</button>
-            <button type="submit" class="btn btn-primary" :disabled="submitting">
+          <div class="bk-actions bk-actions--form">
+            <button type="button" class="bk-back" @click="step = 2">{{ t('book.back') }}</button>
+            <button type="submit" class="bk-submit" :disabled="submitting">
               {{ submitting ? t('book.submitting') : t('book.submit') }}
             </button>
-            <span class="note" style="font-size:12px; color:var(--caption)">{{ t('book.privacy_note') }}</span>
           </div>
+          <p class="bk-privacy">{{ t('book.privacy_note') }}</p>
         </form>
       </div>
 
