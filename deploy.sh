@@ -88,7 +88,11 @@ compose run --rm --no-deps -T -e SEED_OWNER_PASSWORD="${SEED_OWNER_PASSWORD:-}" 
 }
 
 step "recreate api and web"
-compose up -d --no-deps api web
+# The previous version of the site ran in a container with the same name
+# (sorriso_app) but was created by an older compose file, so compose refuses to
+# take the name over. Remove it explicitly; it is being replaced right now.
+docker rm -f sorriso_app >/dev/null 2>&1 || true
+compose up -d --remove-orphans --no-deps api web
 
 step "wait for health"
 for container in "$API_CONTAINER" "$WEB_CONTAINER"; do
