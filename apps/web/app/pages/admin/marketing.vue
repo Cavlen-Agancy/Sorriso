@@ -78,23 +78,23 @@ onMounted(load)
 
 <template>
   <div>
-    <header class="mb-5">
-      <h1 class="text-2xl font-bold">Marketing &amp; tracking</h1>
-      <p class="text-sm text-ink-muted">
+    <header class="adm-page-head">
+      <h1 class="adm-page-title">Marketing &amp; tracking</h1>
+      <p class="adm-page-sub">
         Pixels load only after a visitor accepts marketing cookies. Patient names, phone numbers and appointment
         details are never sent to these platforms.
       </p>
     </header>
 
-    <p v-if="error" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
-    <p v-if="notice" class="mb-3 rounded border border-[#cfe6d8] bg-[#E7F5EC] p-3 text-sm text-[#14532d]">{{ notice }}</p>
-    <p v-if="loading" class="text-sm text-ink-muted">Loading…</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
+    <p v-if="notice" class="adm-alert adm-alert--ok mb-3">{{ notice }}</p>
+    <p v-if="loading" class="adm-page-sub">Loading…</p>
 
     <div class="grid gap-4 md:grid-cols-2">
       <section v-for="integration in integrations" :key="integration.provider" class="adm-card p-4">
         <div class="mb-3 flex items-center justify-between">
           <h2 class="font-bold">{{ LABELS[integration.provider] }}</h2>
-          <span class="adm-badge" :class="integration.isEnabled ? 'bg-[#D8F0E0] text-[#14532d]' : 'bg-sand text-ink-muted'">
+          <span class="adm-badge" :class="integration.isEnabled ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
             {{ integration.isEnabled ? 'Enabled' : 'Disabled' }}
           </span>
         </div>
@@ -112,7 +112,7 @@ onMounted(load)
           </button>
           <button class="adm-btn" @click="test(integration)">Test</button>
         </div>
-        <p v-if="integration.updatedAt" class="mt-2 text-xs text-ink-muted">
+        <p v-if="integration.updatedAt" class="mt-2 text-xs adm-muted">
           Updated {{ new Date(integration.updatedAt).toLocaleString() }}
         </p>
       </section>

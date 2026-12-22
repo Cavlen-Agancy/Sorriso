@@ -87,31 +87,31 @@ onMounted(load)
 
 <template>
   <div>
-    <header class="mb-5 flex items-center justify-between">
+    <header class="adm-page-head items-center">
       <div>
-        <h1 class="text-2xl font-bold">Services</h1>
-        <p class="text-sm text-ink-muted">Only active services can be booked on the website.</p>
+        <h1 class="adm-page-title">Services</h1>
+        <p class="adm-page-sub">Only active services can be booked on the website.</p>
       </div>
       <button v-if="can('MANAGE_SERVICES')" class="adm-btn adm-btn--primary" @click="newService">New service</button>
     </header>
 
-    <p v-if="error" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm text-ink-muted">Loading…</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
       <table v-else class="adm-table">
         <thead><tr><th>Name</th><th>Duration</th><th>Price</th><th>Order</th><th>Status</th><th /></tr></thead>
         <tbody>
           <tr v-for="service in services" :key="service.id">
             <td>
               <p class="font-semibold">{{ service.nameEn }}</p>
-              <p class="text-xs text-ink-muted">{{ service.slug }}</p>
+              <p class="text-xs adm-muted">{{ service.slug }}</p>
             </td>
             <td>{{ service.durationMinutes }} min</td>
             <td>{{ service.price === null ? '—' : service.price }}</td>
             <td>{{ service.sortOrder }}</td>
             <td>
-              <span class="adm-badge" :class="service.isActive ? 'bg-[#D8F0E0] text-[#14532d]' : 'bg-sand text-ink-muted'">
+              <span class="adm-badge" :class="service.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
                 {{ service.isActive ? 'Active' : 'Inactive' }}
               </span>
             </td>
@@ -124,8 +124,8 @@ onMounted(load)
       </table>
     </div>
 
-    <div v-if="editing" class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" @click.self="editing = null">
-      <form class="adm-card w-full max-w-[520px] p-5" @submit.prevent="save">
+    <div v-if="editing" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editing = null">
+      <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="save">
         <h2 class="mb-4 text-lg font-bold">{{ editing.id ? 'Edit service' : 'New service' }}</h2>
         <div class="grid grid-cols-2 gap-3">
           <div>

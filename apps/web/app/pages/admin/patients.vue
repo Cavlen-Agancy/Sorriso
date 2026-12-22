@@ -84,9 +84,9 @@ onMounted(load)
 
 <template>
   <div>
-    <header class="mb-5">
-      <h1 class="text-2xl font-bold">Patients</h1>
-      <p class="text-sm text-ink-muted">{{ total }} records · contact details and visit history only</p>
+    <header class="adm-page-head">
+      <h1 class="adm-page-title">Patients</h1>
+      <p class="adm-page-sub">{{ total }} records · contact details and visit history only</p>
     </header>
 
     <form class="adm-card mb-4 flex gap-2 p-4" @submit.prevent="page = 1; load()">
@@ -94,11 +94,11 @@ onMounted(load)
       <button class="adm-btn adm-btn--primary" type="submit">Search</button>
     </form>
 
-    <p v-if="error" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm text-ink-muted">Loading…</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm text-ink-muted">No patients yet.</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
+      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">No patients yet.</p>
       <table v-else class="adm-table">
         <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Visits</th><th /></tr></thead>
         <tbody>
@@ -114,20 +114,20 @@ onMounted(load)
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="text-ink-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">Previous</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">Next</button>
       </div>
     </div>
 
-    <div v-if="selected" class="fixed inset-0 z-50 flex justify-end bg-ink/40" @click.self="selected = null">
-      <div class="h-full w-full max-w-[520px] overflow-y-auto bg-paper p-5">
+    <div v-if="selected" class="adm-modal-backdrop flex justify-end" @click.self="selected = null">
+      <div class="adm-modal h-full w-full max-w-[520px] overflow-y-auto rounded-none rounded-s-2xl p-6">
         <div class="mb-4 flex items-start justify-between">
           <div>
             <h2 class="text-xl font-bold">{{ selected.patient.fullName }}</h2>
-            <p class="text-sm text-ink-muted" dir="ltr">{{ selected.patient.phone }}</p>
-            <p v-if="selected.patient.email" class="text-sm text-ink-muted" dir="ltr">{{ selected.patient.email }}</p>
+            <p class="adm-page-sub" dir="ltr">{{ selected.patient.phone }}</p>
+            <p v-if="selected.patient.email" class="adm-page-sub" dir="ltr">{{ selected.patient.email }}</p>
           </div>
           <button class="adm-btn !px-2 !py-1" @click="selected = null">Close</button>
         </div>
@@ -140,11 +140,11 @@ onMounted(load)
 
         <section class="adm-card p-4">
           <h3 class="mb-3 font-bold">Appointment history</h3>
-          <p v-if="selected.appointments.length === 0" class="text-sm text-ink-muted">No appointments yet.</p>
+          <p v-if="selected.appointments.length === 0" class="adm-page-sub">No appointments yet.</p>
           <ul v-else class="space-y-2 text-sm">
-            <li v-for="row in selected.appointments" :key="row.id" class="border-b border-line pb-2 last:border-0">
+            <li v-for="row in selected.appointments" :key="row.id" class="border-b border-[#E2E8EB] pb-2 last:border-0">
               <p class="font-semibold">{{ row.serviceNameEn }}</p>
-              <p class="text-xs text-ink-muted">{{ fmt(row.startsAt) }} · {{ row.status }} · {{ row.reference }}</p>
+              <p class="text-xs adm-muted">{{ fmt(row.startsAt) }} · {{ row.status }} · {{ row.reference }}</p>
             </li>
           </ul>
         </section>

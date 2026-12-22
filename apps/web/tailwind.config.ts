@@ -39,6 +39,30 @@ export default <Partial<Config>>{
           700: '#C99C00',
           100: '#FEF3C2',
         },
+        // Admin dashboard palette (Tidewell-derived: cool slate canvas, white
+        // cards, deep petrol accent). Used only inside the admin shell.
+        adm: {
+          canvas: '#F3F6F7',
+          surface: '#FDFEFE',
+          'surface-alt': '#F5F8F9',
+          border: '#E2E8EB',
+          'border-strong': '#D5DDE1',
+          ink: '#0F1B21',
+          muted: '#44535C',
+          faint: '#7B8A92',
+          ghost: '#AEBDC3',
+          accent: '#0D5C72',
+          'accent-deep': '#0A4A5C',
+          'accent-tint': '#E2EFF2',
+          'accent-soft': '#F3F9FA',
+          success: '#23805A',
+          'success-tint': '#E3F2EA',
+          danger: '#C4452F',
+          'danger-tint': '#FBE7E1',
+          warn: '#9A6A00',
+          'warn-tint': '#FBF3DF',
+        },
+
         // Semantic aliases for templates
         navy: {
           DEFAULT: '#123A52',

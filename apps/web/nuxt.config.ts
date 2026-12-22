@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
-  css: ['~/assets/css/redesign.css', '~/assets/css/booking.css'],
+  css: ['~/assets/css/redesign.css', '~/assets/css/booking.css', '~/assets/css/admin.css'],
   app: {
     head: {
       htmlAttrs: { lang: 'ar', dir: 'rtl' },

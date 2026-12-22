@@ -65,12 +65,12 @@ const editReason = ref('')
 const STATUSES = ['PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED', 'REJECTED', 'NO_SHOW']
 
 const statusTone: Record<string, string> = {
-  PENDING: 'bg-yellow text-ink',
-  CONFIRMED: 'bg-[#D8F0E0] text-[#14532d]',
-  COMPLETED: 'bg-[#DCEAF2] text-[#123A52]',
-  CANCELLED: 'bg-[#FBE0DD] text-[#8a1c14]',
-  REJECTED: 'bg-[#FBE0DD] text-[#8a1c14]',
-  NO_SHOW: 'bg-[#EEE6D8] text-[#5b4a2f]',
+  PENDING: 'adm-badge--pending',
+  CONFIRMED: 'adm-badge--confirmed',
+  COMPLETED: 'adm-badge--confirmed',
+  CANCELLED: 'adm-badge--cancelled',
+  REJECTED: 'adm-badge--cancelled',
+  NO_SHOW: 'adm-badge--no_show',
 }
 
 function fmt(iso: string) {
@@ -197,10 +197,10 @@ onMounted(async () => {
 
 <template>
   <div>
-    <header class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <header class="adm-page-head items-end">
       <div>
-        <h1 class="text-2xl font-bold">Appointments</h1>
-        <p class="text-sm text-ink-muted">{{ total }} total</p>
+        <h1 class="adm-page-title">Appointments</h1>
+        <p class="adm-page-sub">{{ total }} total</p>
       </div>
     </header>
 
@@ -237,11 +237,11 @@ onMounted(async () => {
       </div>
     </form>
 
-    <p v-if="error" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm text-ink-muted">Loading…</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm text-ink-muted">No appointments match these filters.</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
+      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">No appointments match these filters.</p>
       <table v-else class="adm-table">
         <thead>
           <tr><th>Reference</th><th>Patient</th><th>Service</th><th>When</th><th>Status</th><th /></tr>
@@ -251,7 +251,7 @@ onMounted(async () => {
             <td class="font-mono text-xs">{{ item.reference }}</td>
             <td>
               <p class="font-semibold">{{ item.patient.fullName }}</p>
-              <p class="text-xs text-ink-muted" dir="ltr">{{ item.patient.phone }}</p>
+              <p class="text-xs adm-muted" dir="ltr">{{ item.patient.phone }}</p>
             </td>
             <td>{{ item.serviceNameEn }}</td>
             <td class="whitespace-nowrap">{{ fmt(item.startsAt) }}</td>
@@ -265,7 +265,7 @@ onMounted(async () => {
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="text-ink-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">Previous</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">Next</button>
@@ -273,27 +273,27 @@ onMounted(async () => {
     </div>
 
     <!-- detail panel -->
-    <div v-if="selected || detailLoading" class="fixed inset-0 z-50 flex justify-end bg-ink/40" @click.self="selected = null">
-      <div class="h-full w-full max-w-[560px] overflow-y-auto bg-paper p-5 shadow-2xl">
-        <p v-if="detailLoading" class="text-sm text-ink-muted">Loading…</p>
+    <div v-if="selected || detailLoading" class="adm-modal-backdrop flex justify-end" @click.self="selected = null">
+      <div class="adm-modal h-full w-full max-w-[560px] overflow-y-auto rounded-none rounded-s-2xl p-6">
+        <p v-if="detailLoading" class="adm-page-sub">Loading…</p>
         <template v-else-if="selected">
           <div class="mb-4 flex items-start justify-between gap-3">
             <div>
-              <p class="font-mono text-xs text-ink-muted">{{ selected.reference }}</p>
+              <p class="font-mono text-xs adm-muted">{{ selected.reference }}</p>
               <h2 class="text-xl font-bold">{{ selected.patient.fullName }}</h2>
-              <p class="text-sm text-ink-muted" dir="ltr">{{ selected.patient.phone }}</p>
-              <p v-if="selected.patient.email" class="text-sm text-ink-muted" dir="ltr">{{ selected.patient.email }}</p>
+              <p class="adm-page-sub" dir="ltr">{{ selected.patient.phone }}</p>
+              <p v-if="selected.patient.email" class="adm-page-sub" dir="ltr">{{ selected.patient.email }}</p>
             </div>
             <button class="adm-btn !px-2 !py-1" @click="selected = null">Close</button>
           </div>
 
           <div class="mb-4 flex flex-wrap gap-2">
             <span class="adm-badge" :class="statusTone[selected.status]">{{ selected.status }}</span>
-            <span class="adm-badge bg-sand">{{ selected.serviceNameEn }}</span>
-            <span class="adm-badge bg-sand">{{ selected.serviceDurationMinutes }} min</span>
+            <span class="adm-badge bg-[#F5F8F9]">{{ selected.serviceNameEn }}</span>
+            <span class="adm-badge bg-[#F5F8F9]">{{ selected.serviceDurationMinutes }} min</span>
           </div>
 
-          <p v-if="actionError" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-2 text-sm text-[#8a1c14]">{{ actionError }}</p>
+          <p v-if="actionError" class="adm-alert adm-alert--error mb-3">{{ actionError }}</p>
 
           <div class="mb-4 flex flex-wrap gap-2">
             <button v-if="can('UPDATE_APPOINTMENTS') && selected.status === 'PENDING'" class="adm-btn adm-btn--primary" :disabled="busy" @click="changeStatus('CONFIRMED')">Confirm</button>
@@ -334,11 +334,11 @@ onMounted(async () => {
 
           <section class="adm-card p-4">
             <h3 class="mb-3 font-bold">History</h3>
-            <p v-if="selected.history.length === 0" class="text-sm text-ink-muted">No history yet.</p>
+            <p v-if="selected.history.length === 0" class="adm-page-sub">No history yet.</p>
             <ul v-else class="space-y-3 text-sm">
-              <li v-for="row in selected.history" :key="row.id" class="border-b border-line pb-2 last:border-0">
+              <li v-for="row in selected.history" :key="row.id" class="border-b border-[#E2E8EB] pb-2 last:border-0">
                 <p class="font-semibold">{{ row.action }}</p>
-                <p class="text-xs text-ink-muted">
+                <p class="text-xs adm-muted">
                   {{ new Date(row.createdAt).toLocaleString() }}
                   <template v-if="row.changedBy"> · {{ row.changedBy.fullName }}</template>
                   <template v-if="row.reason"> · {{ row.reason }}</template>

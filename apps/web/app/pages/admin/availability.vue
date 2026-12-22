@@ -148,25 +148,25 @@ onMounted(load)
 
 <template>
   <div class="space-y-6">
-    <header>
-      <h1 class="text-2xl font-bold">Working hours &amp; availability</h1>
-      <p class="text-sm text-ink-muted">These rules drive the slots the website offers. Times are clinic time (Africa/Cairo).</p>
+    <header class="adm-page-head">
+      <h1 class="adm-page-title">Working hours &amp; availability</h1>
+      <p class="adm-page-sub">These rules drive the slots the website offers. Times are clinic time (Africa/Cairo).</p>
     </header>
 
-    <p v-if="error" class="rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
-    <p v-if="notice" class="rounded border border-[#cfe6d8] bg-[#E7F5EC] p-3 text-sm text-[#14532d]">{{ notice }}</p>
-    <p v-if="loading" class="text-sm text-ink-muted">Loading…</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
+    <p v-if="notice" class="adm-alert adm-alert--ok mb-3">{{ notice }}</p>
+    <p v-if="loading" class="adm-page-sub">Loading…</p>
 
     <template v-else>
       <section class="adm-card p-4">
         <h2 class="mb-3 font-bold">Opening hours</h2>
         <div class="space-y-2">
-          <div v-for="day in hours" :key="day.dayOfWeek" class="flex flex-wrap items-center gap-3 border-b border-line pb-2 last:border-0">
+          <div v-for="day in hours" :key="day.dayOfWeek" class="flex flex-wrap items-center gap-3 border-b border-[#E2E8EB] pb-2 last:border-0">
             <label class="flex w-32 items-center gap-2 text-sm font-semibold">
               <input v-model="day.isOpen" type="checkbox" :disabled="!canEdit"> {{ DAYS[day.dayOfWeek] }}
             </label>
             <input v-model="day.openTime" class="adm-input !w-28" type="time" :disabled="!canEdit || !day.isOpen">
-            <span class="text-sm text-ink-muted">to</span>
+            <span class="adm-page-sub">to</span>
             <input v-model="day.closeTime" class="adm-input !w-28" type="time" :disabled="!canEdit || !day.isOpen">
             <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs" @click="saveDay(day)">Save</button>
           </div>
@@ -179,10 +179,10 @@ onMounted(load)
           <li v-for="row in breaks" :key="row.id" class="flex items-center gap-2">
             <span class="font-semibold">{{ DAYS[row.dayOfWeek] }}</span>
             <span>{{ row.startTime }}–{{ row.endTime }}</span>
-            <span v-if="row.label" class="text-ink-muted">· {{ row.label }}</span>
+            <span v-if="row.label" class="adm-muted">· {{ row.label }}</span>
             <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeBreak(row.id)">Remove</button>
           </li>
-          <li v-if="breaks.length === 0" class="text-ink-muted">No breaks configured.</li>
+          <li v-if="breaks.length === 0" class="adm-muted">No breaks configured.</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
           <select v-model="newBreak.dayOfWeek" class="adm-input !w-36">
@@ -203,7 +203,7 @@ onMounted(load)
             <span>{{ row.nameEn }}</span>
             <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeHoliday(row.id)">Remove</button>
           </li>
-          <li v-if="holidays.length === 0" class="text-ink-muted">No holidays configured.</li>
+          <li v-if="holidays.length === 0" class="adm-muted">No holidays configured.</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
           <input v-model="newHoliday.date" class="adm-input !w-40" type="date">
@@ -219,10 +219,10 @@ onMounted(load)
           <li v-for="row in closed" :key="row.id" class="flex items-center gap-2">
             <span class="font-semibold">{{ new Date(row.startsAt).toLocaleString() }}</span>
             <span>→ {{ new Date(row.endsAt).toLocaleString() }}</span>
-            <span v-if="row.reason" class="text-ink-muted">· {{ row.reason }}</span>
+            <span v-if="row.reason" class="adm-muted">· {{ row.reason }}</span>
             <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeClosed(row.id)">Remove</button>
           </li>
-          <li v-if="closed.length === 0" class="text-ink-muted">No closures configured.</li>
+          <li v-if="closed.length === 0" class="adm-muted">No closures configured.</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
           <input v-model="newClosed.startsAt" class="adm-input !w-52" type="datetime-local">

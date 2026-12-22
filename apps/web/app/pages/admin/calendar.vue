@@ -85,12 +85,12 @@ function time(iso: string) {
 }
 
 const statusTone: Record<string, string> = {
-  PENDING: 'bg-yellow text-ink',
-  CONFIRMED: 'bg-[#D8F0E0] text-[#14532d]',
-  COMPLETED: 'bg-[#DCEAF2] text-[#123A52]',
-  CANCELLED: 'bg-[#FBE0DD] text-[#8a1c14]',
-  REJECTED: 'bg-[#FBE0DD] text-[#8a1c14]',
-  NO_SHOW: 'bg-[#EEE6D8] text-[#5b4a2f]',
+  PENDING: 'adm-badge--pending',
+  CONFIRMED: 'adm-badge--confirmed',
+  COMPLETED: 'adm-badge--confirmed',
+  CANCELLED: 'adm-badge--cancelled',
+  REJECTED: 'adm-badge--cancelled',
+  NO_SHOW: 'adm-badge--no_show',
 }
 
 function shift(step: number) {
@@ -111,10 +111,10 @@ const title = computed(() =>
 
 <template>
   <div>
-    <header class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="adm-page-head items-center">
       <div>
-        <h1 class="text-2xl font-bold">Calendar</h1>
-        <p class="text-sm text-ink-muted">{{ title }}</p>
+        <h1 class="adm-page-title">Calendar</h1>
+        <p class="adm-page-sub">{{ title }}</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button class="adm-btn" @click="shift(-1)">‹</button>
@@ -128,13 +128,13 @@ const title = computed(() =>
       </div>
     </header>
 
-    <p v-if="error" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
-    <p v-if="loading" class="mb-3 text-sm text-ink-muted">Loading…</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
+    <p v-if="loading" class="mb-3 text-sm adm-muted">Loading…</p>
 
-    <div class="adm-card overflow-x-auto p-3">
+    <div class="adm-card overflow-x-auto p-4">
       <div class="grid min-w-[720px] gap-2" :class="view === 'day' ? 'grid-cols-1' : 'grid-cols-7'">
-        <div v-for="day in days" :key="day" class="min-h-[120px] rounded border border-line p-2">
-          <p class="mb-2 text-xs font-bold text-ink-muted">
+        <div v-for="day in days" :key="day" class="min-h-[132px] rounded-xl border border-[#E2E8EB] bg-white p-2.5">
+          <p class="mb-2 text-[11.5px] font-semibold uppercase tracking-wide adm-muted">
             {{ new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' }) }}
           </p>
           <ul class="space-y-1">

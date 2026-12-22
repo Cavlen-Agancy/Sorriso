@@ -47,9 +47,9 @@ onMounted(load)
 
 <template>
   <div>
-    <header class="mb-5">
-      <h1 class="text-2xl font-bold">Audit log</h1>
-      <p class="text-sm text-ink-muted">{{ total }} entries · passwords, tokens and patient medical data are never logged</p>
+    <header class="adm-page-head">
+      <h1 class="adm-page-title">Audit log</h1>
+      <p class="adm-page-sub">{{ total }} entries · passwords, tokens and patient medical data are never logged</p>
     </header>
 
     <form class="adm-card mb-4 flex flex-wrap gap-2 p-4" @submit.prevent="page = 1; load()">
@@ -59,11 +59,11 @@ onMounted(load)
       <button class="adm-btn" type="button" @click="filters.action = ''; filters.entityType = ''; page = 1; load()">Clear</button>
     </form>
 
-    <p v-if="error" class="mb-3 rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm text-ink-muted">Loading…</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm text-ink-muted">Nothing logged yet.</p>
+      <p v-if="loading" class="p-6 text-sm adm-muted">Loading…</p>
+      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">Nothing logged yet.</p>
       <table v-else class="adm-table">
         <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Entity</th><th /></tr></thead>
         <tbody>
@@ -72,7 +72,7 @@ onMounted(load)
               <td class="whitespace-nowrap text-xs">{{ new Date(row.createdAt).toLocaleString() }}</td>
               <td class="text-sm">{{ row.user ? row.user.fullName : 'Public / system' }}</td>
               <td class="font-mono text-xs">{{ row.action }}</td>
-              <td class="text-xs text-ink-muted">{{ row.entityType }}</td>
+              <td class="text-xs adm-muted">{{ row.entityType }}</td>
               <td class="text-end">
                 <button
                   v-if="row.previous || row.next"
@@ -82,7 +82,7 @@ onMounted(load)
               </td>
             </tr>
             <tr v-if="expanded === row.id">
-              <td colspan="5" class="bg-sand">
+              <td colspan="5" class="bg-[#F5F8F9]">
                 <pre class="overflow-x-auto p-2 text-[11px]">{{ JSON.stringify({ previous: row.previous, next: row.next }, null, 2) }}</pre>
               </td>
             </tr>
@@ -92,7 +92,7 @@ onMounted(load)
     </div>
 
     <div class="mt-4 flex items-center justify-between text-sm">
-      <span class="text-ink-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
+      <span class="adm-muted">Page {{ page }} of {{ Math.max(1, Math.ceil(total / pageSize)) }}</span>
       <div class="flex gap-2">
         <button class="adm-btn" :disabled="page === 1" @click="page -= 1; load()">Previous</button>
         <button class="adm-btn" :disabled="page * pageSize >= total" @click="page += 1; load()">Next</button>

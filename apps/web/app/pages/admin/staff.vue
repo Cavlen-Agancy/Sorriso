@@ -116,16 +116,16 @@ onMounted(load)
 
 <template>
   <div class="space-y-6">
-    <header class="flex items-center justify-between">
+    <header class="adm-page-head items-center">
       <div>
-        <h1 class="text-2xl font-bold">Staff &amp; roles</h1>
-        <p class="text-sm text-ink-muted">Permissions are enforced on the server, not just hidden in the interface.</p>
+        <h1 class="adm-page-title">Staff &amp; roles</h1>
+        <p class="adm-page-sub">Permissions are enforced on the server, not just hidden in the interface.</p>
       </div>
       <button v-if="can('MANAGE_STAFF')" class="adm-btn adm-btn--primary" @click="newUser">New staff member</button>
     </header>
 
-    <p v-if="error" class="rounded border border-[#f0c9c6] bg-[#FDECEA] p-3 text-sm text-[#8a1c14]">{{ error }}</p>
-    <p v-if="loading" class="text-sm text-ink-muted">Loading…</p>
+    <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
+    <p v-if="loading" class="adm-page-sub">Loading…</p>
 
     <section class="adm-card overflow-x-auto">
       <table class="adm-table">
@@ -135,9 +135,9 @@ onMounted(load)
             <td class="font-semibold">{{ row.fullName }}</td>
             <td dir="ltr">{{ row.email }}</td>
             <td>{{ row.role.name }}</td>
-            <td class="text-xs text-ink-muted">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
+            <td class="text-xs adm-muted">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
             <td>
-              <span class="adm-badge" :class="row.isActive ? 'bg-[#D8F0E0] text-[#14532d]' : 'bg-sand text-ink-muted'">
+              <span class="adm-badge" :class="row.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
                 {{ row.isActive ? 'Active' : 'Disabled' }}
               </span>
             </td>
@@ -160,10 +160,10 @@ onMounted(load)
         <button v-if="can('MANAGE_ROLES')" class="adm-btn" @click="newRole">New role</button>
       </div>
       <ul class="space-y-2 text-sm">
-        <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b border-line pb-2 last:border-0">
+        <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b border-[#E2E8EB] pb-2 last:border-0">
           <span class="font-semibold">{{ role.name }}</span>
-          <span class="text-xs text-ink-muted">{{ role.userCount }} staff · {{ role.permissions.length }} permissions</span>
-          <span v-if="role.isSystem" class="adm-badge bg-sand text-ink-muted">built-in</span>
+          <span class="text-xs adm-muted">{{ role.userCount }} staff · {{ role.permissions.length }} permissions</span>
+          <span v-if="role.isSystem" class="adm-badge bg-[#F5F8F9] adm-muted">built-in</span>
           <div class="ms-auto flex gap-1">
             <button v-if="can('MANAGE_ROLES') && role.name !== 'OWNER'" class="adm-btn !px-2 !py-0.5 text-xs" @click="editRole(role)">Edit</button>
             <button v-if="can('MANAGE_ROLES') && !role.isSystem" class="adm-btn adm-btn--danger !px-2 !py-0.5 text-xs" @click="removeRole(role)">Delete</button>
@@ -173,8 +173,8 @@ onMounted(load)
     </section>
 
     <!-- user modal -->
-    <div v-if="editingUser" class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" @click.self="editingUser = null">
-      <form class="adm-card w-full max-w-[460px] p-5" @submit.prevent="saveUser">
+    <div v-if="editingUser" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingUser = null">
+      <form class="adm-modal w-full max-w-[460px] p-6" @submit.prevent="saveUser">
         <h2 class="mb-4 text-lg font-bold">{{ editingUser.id ? 'Edit staff member' : 'New staff member' }}</h2>
         <label class="adm-label">Full name</label>
         <input v-model="editingUser.fullName" class="adm-input mb-3" required>
@@ -197,15 +197,15 @@ onMounted(load)
     </div>
 
     <!-- role modal -->
-    <div v-if="editingRole" class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" @click.self="editingRole = null">
-      <form class="adm-card w-full max-w-[520px] p-5" @submit.prevent="saveRole">
+    <div v-if="editingRole" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingRole = null">
+      <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="saveRole">
         <h2 class="mb-4 text-lg font-bold">{{ editingRole.id ? 'Edit role' : 'New role' }}</h2>
         <label class="adm-label">Name</label>
         <input v-model="editingRole.name" class="adm-input mb-3" required>
         <label class="adm-label">Description</label>
         <input v-model="editingRole.description" class="adm-input mb-3">
         <label class="adm-label">Permissions</label>
-        <div class="grid max-h-[220px] grid-cols-1 gap-1 overflow-auto rounded border border-line p-3 text-sm">
+        <div class="grid max-h-[220px] grid-cols-1 gap-1 overflow-auto rounded border border-[#E2E8EB] p-3 text-sm">
           <label v-for="permission in allPermissions" :key="permission" class="flex items-center gap-2">
             <input v-model="editingRole.permissions" type="checkbox" :value="permission"> {{ permission }}
           </label>

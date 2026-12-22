@@ -25,12 +25,15 @@ async function submit() {
 </script>
 
 <template>
-  <div class="flex min-h-[100dvh] items-center justify-center bg-paper px-4" :dir="locale === 'ar' ? 'rtl' : 'ltr'">
-    <div class="w-full max-w-[380px]">
-      <img src="/brand/logo.png" alt="Sorriso" class="mx-auto mb-6 h-12 w-auto">
-      <form class="adm-card p-6" @submit.prevent="submit">
-        <h1 class="mb-1 text-xl font-bold">Staff sign in</h1>
-        <p class="mb-5 text-sm text-ink-muted">Manage appointments for Sorriso Dental Clinics.</p>
+  <div class="adm flex min-h-[100dvh] items-center justify-center bg-[#F3F6F7] px-4" :dir="locale === 'ar' ? 'rtl' : 'ltr'">
+    <div class="w-full max-w-[400px]">
+      <div class="mb-6 flex items-center justify-center gap-2">
+        <img src="/brand/logo.png" alt="Sorriso" class="h-12 w-auto">
+        <span class="adm-brand-tag">Admin</span>
+      </div>
+      <form class="adm-card p-7" @submit.prevent="submit">
+        <h1 class="adm-page-title">Staff sign in</h1>
+        <p class="adm-page-sub mb-6">Manage appointments for Sorriso Dental Clinics.</p>
 
         <label class="adm-label" for="email">Email</label>
         <input id="email" v-model="email" class="adm-input mb-4" type="email" autocomplete="username" required>
@@ -38,14 +41,14 @@ async function submit() {
         <label class="adm-label" for="password">Password</label>
         <input id="password" v-model="password" class="adm-input mb-4" type="password" autocomplete="current-password" required>
 
-        <p v-if="error" class="mb-3 text-sm font-semibold text-[#b3261e]">{{ error }}</p>
+        <p v-if="error" class="adm-alert adm-alert--error mb-4">{{ error }}</p>
 
         <button class="adm-btn adm-btn--primary w-full" type="submit" :disabled="submitting">
           {{ submitting ? 'Signing in…' : 'Sign in' }}
         </button>
       </form>
-      <p class="mt-4 text-center text-xs text-ink-muted">
-        <NuxtLink to="/" class="font-semibold text-blue-700 hover:underline">Back to the website</NuxtLink>
+      <p class="mt-4 text-center text-xs adm-muted">
+        <NuxtLink to="/" class="font-semibold text-[#0A4A5C] hover:underline">Back to the website</NuxtLink>
       </p>
     </div>
   </div>
