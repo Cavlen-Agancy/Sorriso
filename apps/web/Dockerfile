@@ -4,10 +4,10 @@ RUN corepack enable
 WORKDIR /app
 
 FROM base AS deps
-COPY pnpm-workspace.yaml package.json ./
+COPY pnpm-workspace.yaml package.json .npmrc ./
 COPY apps/web/package.json apps/web/
 COPY packages/shared/package.json packages/shared/
-RUN pnpm install --frozen-lockfile=false --filter @sorriso/web... --filter @sorriso/shared...
+RUN pnpm install --config.strict-dep-builds=false --frozen-lockfile=false --filter @sorriso/web... --filter @sorriso/shared...
 
 FROM deps AS build
 COPY packages/shared packages/shared

@@ -3,6 +3,8 @@ packages:
   - packages/*
 
 # Packages allowed to run install scripts (Prisma engines, esbuild binary).
+strictDepBuilds: false
+
 onlyBuiltDependencies:
   - '@prisma/client'
   - '@prisma/engines'
