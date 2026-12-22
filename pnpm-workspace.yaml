@@ -1,3 +1,10 @@
 packages:
   - apps/*
   - packages/*
+
+# Packages allowed to run install scripts (Prisma engines, esbuild binary).
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - esbuild
+  - prisma
