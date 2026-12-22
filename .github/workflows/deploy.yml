@@ -55,6 +55,7 @@ jobs:
           push: true
           build-args: |
             NUXT_PUBLIC_SITE_URL=${{ vars.PUBLIC_ORIGIN }}
+            API_ORIGIN=http://api:4000
           tags: |
             ${{ env.WEB_IMAGE }}:${{ github.sha }}
             ${{ env.WEB_IMAGE }}:latest
