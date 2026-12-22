@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/i18n'],
-  css: ['~/assets/css/redesign.css', '~/assets/css/booking.css', '~/assets/css/admin.css'],
+  css: ['~/assets/css/fonts.css', '~/assets/css/redesign.css', '~/assets/css/booking.css', '~/assets/css/admin.css'],
   // Emit classic `@media (max-width: ...)` instead of the modern range syntax
   // (`@media (width<=860px)`), which older engines ignore — ignoring it drops
   // every mobile rule and leaves the desktop layout at phone widths.
@@ -26,7 +26,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ar', dir: 'rtl' },
-      link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/cairo-700-arabic.woff2', crossorigin: 'anonymous' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/cairo-400-arabic.woff2', crossorigin: 'anonymous' },
+      ],
     },
   },
   runtimeConfig: {
