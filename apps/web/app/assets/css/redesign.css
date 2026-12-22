@@ -400,3 +400,10 @@
 .s2 .map-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px 20px; }
 .s2 .map-fallback svg { width: 34px; height: 34px; color: var(--blue); }
 .s2 .map-note { font-size: 12.5px; color: var(--caption); }
+
+/* Reserve room for the cookie banner while it is open, so it can never sit on top
+   of the last screenful of a form (the booking submit, for example). */
+.s2 { padding-bottom: calc(78px + var(--consent-h, 0px)); }
+@media (min-width: 861px) {
+  .s2 { padding-bottom: var(--consent-h, 0px); }
+}

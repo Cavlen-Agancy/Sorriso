@@ -7,6 +7,29 @@ const marketing = ref(state.value.marketing)
 
 const visible = computed(() => !state.value.decided)
 
+// Publish the banner's height so the page can reserve room for it: otherwise the
+// banner sits over the last screenful of content and can hide a submit button.
+const el = ref<HTMLElement | null>(null)
+let observer: ResizeObserver | null = null
+function publishHeight() {
+  const height = visible.value ? el.value?.offsetHeight ?? 0 : 0
+  document.documentElement.style.setProperty('--consent-h', `${height}px`)
+}
+onMounted(() => {
+  publishHeight()
+  if (el.value && typeof ResizeObserver !== 'undefined') {
+    observer = new ResizeObserver(publishHeight)
+    observer.observe(el.value)
+  }
+  window.addEventListener('resize', publishHeight)
+})
+watch(visible, () => nextTick(publishHeight))
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  window.removeEventListener('resize', publishHeight)
+  document.documentElement.style.removeProperty('--consent-h')
+})
+
 function confirmChoices() {
   void save({ analytics: analytics.value, marketing: marketing.value })
 }
@@ -15,6 +38,7 @@ function confirmChoices() {
 <template>
   <div
     v-if="visible"
+    ref="el"
     class="consent-banner fixed inset-x-0 z-[90] max-h-[85dvh] overflow-y-auto border-t border-line bg-paper/98 px-4 py-4 shadow-[0_-12px_30px_-20px_rgba(15,35,48,0.5)] backdrop-blur sm:px-6"
     style="bottom: var(--mobile-bar-h, 0px)"
     role="dialog"
