@@ -9,6 +9,15 @@ export default defineNuxtConfig({
   // Emit classic `@media (max-width: ...)` instead of the modern range syntax
   // (`@media (width<=860px)`), which older engines ignore — ignoring it drops
   // every mobile rule and leaves the desktop layout at phone widths.
+  // HTML must always be revalidated: a cached document that points at a
+  // hashed stylesheet from the previous build renders completely unstyled.
+  // Hashed assets keep their immutable cache.
+  nitro: {
+    routeRules: {
+      '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/**': { headers: { 'cache-control': 'no-cache, must-revalidate' } },
+    },
+  },
   vite: {
     build: {
       cssTarget: ['chrome87', 'firefox78', 'safari14', 'edge88'],
