@@ -218,7 +218,7 @@ onMounted(async () => {
         <label class="adm-label" for="status">{{ t('apStatus') }}</label>
         <select id="status" v-model="filters.status" class="adm-input">
           <option value="">{{ t('apAny') }}</option>
-          <option v-for="s in STATUSES" :key="s" :value="s">{{ s }}</option>
+          <option v-for="s in STATUSES" :key="s" :value="s">{{ statusLabel(s) }}</option>
         </select>
       </div>
       <div>

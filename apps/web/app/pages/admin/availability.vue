@@ -21,7 +21,11 @@ const { t, locale: adminLocale } = useAdminI18n()
 const { can } = useAdminAuth()
 const canEdit = computed(() => can('MANAGE_WORKING_HOURS'))
 
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const WEEKDAYS: Record<string, string[]> = {
+  ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+}
+const DAYS = computed(() => WEEKDAYS[adminLocale.value] ?? WEEKDAYS.en)
 
 const hours = ref<WorkingHours[]>([])
 const breaks = ref<BreakPeriod[]>([])
@@ -47,7 +51,7 @@ async function load() {
       api.get<{ closedPeriods: ClosedPeriod[] }>('/admin/availability/closed-periods'),
       api.get<{ settings: Settings }>('/admin/availability/settings'),
     ])
-    hours.value = DAYS.map((_, index) => h.workingHours.find((row) => row.dayOfWeek === index) ?? {
+    hours.value = DAYS.value.map((_, index) => h.workingHours.find((row) => row.dayOfWeek === index) ?? {
       id: `new-${index}`, dayOfWeek: index, isOpen: index !== 5, openTime: '14:00', closeTime: '22:00',
     })
     breaks.value = b.breaks

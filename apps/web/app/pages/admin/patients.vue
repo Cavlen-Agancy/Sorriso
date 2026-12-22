@@ -87,7 +87,7 @@ onMounted(load)
   <div>
     <header class="adm-page-head">
       <h1 class="adm-page-title">{{ t('ptTitle') }}</h1>
-      <p class="adm-page-sub">{{ total }} records · contact details and visit history only</p>
+      <p class="adm-page-sub">{{ total }} {{ t('ptSubWord') }}</p>
     </header>
 
     <form class="adm-card mb-4 flex gap-2 p-4" @submit.prevent="page = 1; load()">

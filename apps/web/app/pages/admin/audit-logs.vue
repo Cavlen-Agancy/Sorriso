@@ -50,7 +50,7 @@ onMounted(load)
   <div>
     <header class="adm-page-head">
       <h1 class="adm-page-title">{{ t('auTitle') }}</h1>
-      <p class="adm-page-sub">{{ total }} entries · passwords, tokens and patient medical data are never logged</p>
+      <p class="adm-page-sub">{{ total }} {{ t('auSub') }}</p>
     </header>
 
     <form class="adm-card mb-4 flex flex-wrap gap-2 p-4" @submit.prevent="page = 1; load()">
