@@ -48,7 +48,7 @@ function fmtDate(iso: string): string {
 </script>
 
 <template>
-  <div class="min-h-[80dvh] bg-paper px-4 py-12 text-ink dark:bg-bg dark:text-white sm:px-6 sm:py-16">
+  <div class="booking-s2 min-h-[80dvh] bg-paper px-4 py-12 text-ink dark:bg-bg dark:text-white sm:px-6 sm:py-16">
     <div class="mx-auto max-w-xl text-center">
       <div v-if="pending" role="status" class="rounded-2xl border border-line bg-sand/30 p-8 shadow-sm dark:border-white/10 dark:bg-surface">
         <div class="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-brand-blue border-t-transparent dark:border-accent" aria-hidden="true" />
