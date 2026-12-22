@@ -5,6 +5,7 @@ interface RoleRow { id: string; name: string; description: string | null; isSyst
 interface UserRow { id: string; email: string; fullName: string; isActive: boolean; lastLoginAt: string | null; role: { id: string; name: string } }
 
 const api = useApi()
+const { t, locale: adminLocale, formatDate } = useAdminI18n()
 const { can, user: me } = useAdminAuth()
 
 const users = ref<UserRow[]>([])
@@ -118,18 +119,18 @@ onMounted(load)
   <div class="space-y-6">
     <header class="adm-page-head items-center">
       <div>
-        <h1 class="adm-page-title">Staff &amp; roles</h1>
-        <p class="adm-page-sub">Permissions are enforced on the server, not just hidden in the interface.</p>
+        <h1 class="adm-page-title">{{ t('stTitle') }}</h1>
+        <p class="adm-page-sub">{{ t('stSub') }}</p>
       </div>
-      <button v-if="can('MANAGE_STAFF')" class="adm-btn adm-btn--primary" @click="newUser">New staff member</button>
+      <button v-if="can('MANAGE_STAFF')" class="adm-btn adm-btn--primary" @click="newUser">{{ t('stNew') }}</button>
     </header>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
-    <p v-if="loading" class="adm-page-sub">Loading…</p>
+    <p v-if="loading" class="adm-page-sub">{{ t('stLoading') }}</p>
 
     <section class="adm-card overflow-x-auto">
       <table class="adm-table">
-        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last login</th><th>Status</th><th /></tr></thead>
+        <thead><tr><th>{{ t('stName') }}</th><th>{{ t('stEmail') }}</th><th>{{ t('stRole') }}</th><th>{{ t('stLastLogin') }}</th><th>{{ t('stStatus') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="row in users" :key="row.id">
             <td class="font-semibold">{{ row.fullName }}</td>
@@ -142,12 +143,12 @@ onMounted(load)
               </span>
             </td>
             <td class="text-end">
-              <button v-if="can('MANAGE_STAFF')" class="adm-btn !px-2.5 !py-1 text-xs" @click="editUser(row)">Edit</button>
+              <button v-if="can('MANAGE_STAFF')" class="adm-btn !px-2.5 !py-1 text-xs" @click="editUser(row)">{{ t('stEdit') }}</button>
               <button
                 v-if="can('MANAGE_STAFF') && row.role.name !== 'OWNER' && row.id !== me?.id"
                 class="adm-btn adm-btn--danger ms-1 !px-2.5 !py-1 text-xs"
                 @click="removeUser(row)"
-              >Delete</button>
+              >{{ t('stDelete') }}</button>
             </td>
           </tr>
         </tbody>
@@ -156,8 +157,8 @@ onMounted(load)
 
     <section class="adm-card p-4">
       <div class="mb-3 flex items-center justify-between">
-        <h2 class="font-bold">Roles</h2>
-        <button v-if="can('MANAGE_ROLES')" class="adm-btn" @click="newRole">New role</button>
+        <h2 class="font-bold">{{ t('stRoles') }}</h2>
+        <button v-if="can('MANAGE_ROLES')" class="adm-btn" @click="newRole">{{ t('stNewRole') }}</button>
       </div>
       <ul class="space-y-2 text-sm">
         <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b border-[#E2E8EB] pb-2 last:border-0">
@@ -165,8 +166,8 @@ onMounted(load)
           <span class="text-xs adm-muted">{{ role.userCount }} staff · {{ role.permissions.length }} permissions</span>
           <span v-if="role.isSystem" class="adm-badge bg-[#F5F8F9] adm-muted">built-in</span>
           <div class="ms-auto flex gap-1">
-            <button v-if="can('MANAGE_ROLES') && role.name !== 'OWNER'" class="adm-btn !px-2 !py-0.5 text-xs" @click="editRole(role)">Edit</button>
-            <button v-if="can('MANAGE_ROLES') && !role.isSystem" class="adm-btn adm-btn--danger !px-2 !py-0.5 text-xs" @click="removeRole(role)">Delete</button>
+            <button v-if="can('MANAGE_ROLES') && role.name !== 'OWNER'" class="adm-btn !px-2 !py-0.5 text-xs" @click="editRole(role)">{{ t('stEdit') }}</button>
+            <button v-if="can('MANAGE_ROLES') && !role.isSystem" class="adm-btn adm-btn--danger !px-2 !py-0.5 text-xs" @click="removeRole(role)">{{ t('stDelete') }}</button>
           </div>
         </li>
       </ul>
@@ -175,14 +176,14 @@ onMounted(load)
     <!-- user modal -->
     <div v-if="editingUser" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingUser = null">
       <form class="adm-modal w-full max-w-[460px] p-6" @submit.prevent="saveUser">
-        <h2 class="mb-4 text-lg font-bold">{{ editingUser.id ? 'Edit staff member' : 'New staff member' }}</h2>
-        <label class="adm-label">Full name</label>
+        <h2 class="mb-4 text-lg font-bold">{{ editingUser.id ? t('stEditUser') : t('stNewUserTitle') }}</h2>
+        <label class="adm-label">{{ t('stFullName') }}</label>
         <input v-model="editingUser.fullName" class="adm-input mb-3" required>
-        <label class="adm-label">Email</label>
+        <label class="adm-label">{{ t('stEmail') }}</label>
         <input v-model="editingUser.email" class="adm-input mb-3" type="email" required>
-        <label class="adm-label">{{ editingUser.id ? 'New password (leave empty to keep)' : 'Password' }}</label>
+        <label class="adm-label">{{ editingUser.id ? t('stNewPassword') : t('stPassword') }}</label>
         <input v-model="editingUser.password" class="adm-input mb-3" type="password" :required="!editingUser.id" minlength="10">
-        <label class="adm-label">Role</label>
+        <label class="adm-label">{{ t('stRole') }}</label>
         <select v-model="editingUser.role" class="adm-input mb-3">
           <option v-for="role in roles" :key="role.id" :value="{ id: role.id, name: role.name }">{{ role.name }}</option>
         </select>
@@ -190,7 +191,7 @@ onMounted(load)
           <input v-model="editingUser.isActive" type="checkbox"> Active
         </label>
         <div class="flex justify-end gap-2">
-          <button type="button" class="adm-btn" @click="editingUser = null">Cancel</button>
+          <button type="button" class="adm-btn" @click="editingUser = null">{{ t('apCancel') }}</button>
           <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save' }}</button>
         </div>
       </form>
@@ -199,19 +200,19 @@ onMounted(load)
     <!-- role modal -->
     <div v-if="editingRole" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingRole = null">
       <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="saveRole">
-        <h2 class="mb-4 text-lg font-bold">{{ editingRole.id ? 'Edit role' : 'New role' }}</h2>
-        <label class="adm-label">Name</label>
+        <h2 class="mb-4 text-lg font-bold">{{ editingRole.id ? t('stEditRole') : t('stNewRoleTitle') }}</h2>
+        <label class="adm-label">{{ t('stName') }}</label>
         <input v-model="editingRole.name" class="adm-input mb-3" required>
-        <label class="adm-label">Description</label>
+        <label class="adm-label">{{ t('stDescription') }}</label>
         <input v-model="editingRole.description" class="adm-input mb-3">
-        <label class="adm-label">Permissions</label>
+        <label class="adm-label">{{ t('stPermissions') }}</label>
         <div class="grid max-h-[220px] grid-cols-1 gap-1 overflow-auto rounded border border-[#E2E8EB] p-3 text-sm">
           <label v-for="permission in allPermissions" :key="permission" class="flex items-center gap-2">
             <input v-model="editingRole.permissions" type="checkbox" :value="permission"> {{ permission }}
           </label>
         </div>
         <div class="mt-4 flex justify-end gap-2">
-          <button type="button" class="adm-btn" @click="editingRole = null">Cancel</button>
+          <button type="button" class="adm-btn" @click="editingRole = null">{{ t('apCancel') }}</button>
           <button type="submit" class="adm-btn adm-btn--primary" :disabled="saving">{{ saving ? 'Saving…' : 'Save' }}</button>
         </div>
       </form>
