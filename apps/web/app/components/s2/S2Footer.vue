@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { t, locale, tm, rt } = useI18n()
+const { t, locale } = useI18n()
+const copy = useCopy()
 
 const nav = computed(() => [
   { to: '/', label: t('s2.navHome') },
@@ -9,28 +10,11 @@ const nav = computed(() => [
 ])
 
 const services = computed(() => {
-  const list = tm('s2.services') as unknown
-  if (!Array.isArray(list)) return [] as Array<{ slug: string, title: string }>
-  return list.slice(0, 6).map((item) => {
-    const row = item as Record<string, unknown>
-    return { slug: String(row.slug ?? ''), title: rt(row.title as never) }
-  })
+  const list = copy.value?.s2?.services
+  return Array.isArray(list) ? list.slice(0, 6) : []
 })
 
-const contact = computed(() => ({
-  address_ar: rt('s2.contact.address_ar'),
-  address_en: rt('s2.contact.address_en'),
-  phone_local: rt('s2.contact.phone_local'),
-  phone_intl: rt('s2.contact.phone_intl'),
-  email: rt('s2.contact.email'),
-  hours_ar: rt('s2.contact.hours_ar'),
-  hours_en: rt('s2.contact.hours_en'),
-  whatsapp: rt('s2.contact.whatsapp'),
-  maps: rt('s2.contact.maps'),
-  facebook: rt('s2.contact.facebook'),
-  instagram: rt('s2.contact.instagram'),
-  tiktok: rt('s2.contact.tiktok'),
-}))
+const contact = computed(() => copy.value?.s2?.contact ?? {})
 const socials = computed(() => {
   const c = contact.value || {}
   return [

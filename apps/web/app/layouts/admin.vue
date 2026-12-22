@@ -1,9 +1,7 @@
 <script setup lang="ts">
-const { user, logout, ensureSession } = useAdminAuth()
+const { user, logout } = useAdminAuth()
 const { locale } = useI18n()
 const route = useRoute()
-
-await ensureSession()
 
 const nav = computed(() => [
   { to: '/admin', label: 'Overview' },

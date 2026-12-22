@@ -1,9 +1,8 @@
 <script setup lang="ts">
-const { tm, rt } = useI18n()
+const copy = useCopy()
 const facts = computed(() => {
-  const list = tm('s2.facts') as unknown
-  if (!Array.isArray(list)) return []
-  return list.map((pair) => (Array.isArray(pair) ? pair.map((item) => rt(item as never)) : [rt(pair as never), '']))
+  const list = copy.value?.s2?.facts
+  return Array.isArray(list) ? list : []
 })
 </script>
 

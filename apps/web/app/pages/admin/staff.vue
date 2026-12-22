@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'admin' })
+definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
 
 interface RoleRow { id: string; name: string; description: string | null; isSystem: boolean; userCount: number; permissions: string[] }
 interface UserRow { id: string; email: string; fullName: string; isActive: boolean; lastLoginAt: string | null; role: { id: string; name: string } }

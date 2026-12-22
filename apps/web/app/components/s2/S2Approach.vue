@@ -1,8 +1,9 @@
 <script setup lang="ts">
-const { t, tm, rt } = useI18n()
+const { t } = useI18n()
+const copy = useCopy()
 const steps = computed(() => {
-  const list = tm('s2.approach') as unknown
-  return Array.isArray(list) ? list.map((item) => rt(item as never)) : []
+  const list = copy.value?.s2?.approach
+  return Array.isArray(list) ? list : []
 })
 </script>
 

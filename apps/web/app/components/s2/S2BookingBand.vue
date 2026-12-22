@@ -1,19 +1,7 @@
 <script setup lang="ts">
-const { t, rt } = useI18n()
-const contact = computed(() => ({
-  address_ar: rt('s2.contact.address_ar'),
-  address_en: rt('s2.contact.address_en'),
-  phone_local: rt('s2.contact.phone_local'),
-  phone_intl: rt('s2.contact.phone_intl'),
-  email: rt('s2.contact.email'),
-  hours_ar: rt('s2.contact.hours_ar'),
-  hours_en: rt('s2.contact.hours_en'),
-  whatsapp: rt('s2.contact.whatsapp'),
-  maps: rt('s2.contact.maps'),
-  facebook: rt('s2.contact.facebook'),
-  instagram: rt('s2.contact.instagram'),
-  tiktok: rt('s2.contact.tiktok'),
-}))
+const { t } = useI18n()
+const copy = useCopy()
+const contact = computed(() => copy.value?.s2?.contact ?? {})
 const triggerBooking = inject<((slug?: string) => void) | null>('homeBookingTrigger', null)
 function goBook() {
   if (triggerBooking) triggerBooking()

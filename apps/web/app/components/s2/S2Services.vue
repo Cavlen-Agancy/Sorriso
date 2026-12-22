@@ -6,15 +6,12 @@ const props = withDefaults(defineProps<{
   asH1?: boolean
 }>(), { limit: 0, withLink: true, asH1: false })
 
-const { t, tm, rt } = useI18n()
+const { t } = useI18n()
+const copy = useCopy()
 
 const fallback = computed(() => {
-  const list = tm('s2.services') as unknown
-  if (!Array.isArray(list)) return [] as Array<{ slug: string, title: string, desc: string }>
-  return list.map((item) => {
-    const row = item as Record<string, unknown>
-    return { slug: String(row.slug ?? ''), title: rt(row.title as never), desc: rt(row.desc as never) }
-  })
+  const list = copy.value?.s2?.services
+  return Array.isArray(list) ? list : []
 })
 
 const items = computed(() => {
