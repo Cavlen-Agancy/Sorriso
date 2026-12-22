@@ -13,7 +13,12 @@ export const env = {
   isProduction: (process.env.NODE_ENV ?? 'development') === 'production',
   port: Number(process.env.PORT ?? 4000),
   databaseUrl: required('DATABASE_URL'),
-  webOrigin: (process.env.WEB_ORIGIN ?? 'http://localhost:3000').split(',').map((o) => o.trim()).filter(Boolean),
+  webOrigin: [
+    ...(process.env.WEB_ORIGIN ?? 'http://localhost:3000').split(','),
+    ...(process.env.PUBLIC_ORIGIN ?? '').split(','),
+  ]
+    .map((o) => o.trim())
+    .filter(Boolean),
   clinicTimezone: process.env.CLINIC_TIMEZONE ?? 'Africa/Cairo',
   sessionCookie: process.env.SESSION_COOKIE ?? 'sorriso_session',
   sessionTtlHours: Number(process.env.SESSION_TTL_HOURS ?? 168),

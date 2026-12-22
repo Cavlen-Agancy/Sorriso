@@ -112,4 +112,7 @@ done
 step "prune old Sorriso images (keep the current two)"
 docker image prune -f --filter "label=org.opencontainers.image.source=https://github.com/Cavlen-Agancy/Sorriso" >/dev/null 2>&1 || true
 
+step "api origin config"
+compose exec -T api printenv | grep -E '^(PUBLIC_ORIGIN|WEB_ORIGIN|NODE_ENV)=' || true
+
 echo "Deploy OK: api and web are healthy."
