@@ -407,3 +407,11 @@
   line-height: 1.5;
   color: var(--adm-danger);
 }
+
+/* On a wide screen the day head and its times share one line, so the card is
+   not a mostly empty box with the controls pushed to one edge. */
+@media (min-width: 721px) {
+  .av-day { display: flex; align-items: center; gap: 24px; }
+  .av-day__head { margin-bottom: 0; min-width: 120px; }
+  .av-day__times { margin-inline-start: auto; }
+}
