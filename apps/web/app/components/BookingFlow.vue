@@ -91,27 +91,26 @@ function addDaysIso(iso: string, days: number): string {
   return date.toISOString().slice(0, 10)
 }
 
-type StripItem =
-  | { kind: 'month'; key: string; label: string }
-  | { kind: 'day'; key: string; date: string; isOpen: boolean; count: number }
+interface StripDay { date: string; isOpen: boolean; count: number }
+interface StripGroup { month: string; label: string; days: StripDay[] }
 
-/** Fourteen days from today, with a month heading wherever the month turns over. */
-const strip = computed<StripItem[]>(() => {
+/** Fourteen days from today, grouped under the month they belong to. */
+const stripGroups = computed<StripGroup[]>(() => {
   const byDate = new Map(monthDays.value.map((d) => [d.date, d]))
   const start = todayIso()
-  const items: StripItem[] = []
-  let currentMonth = ''
+  const groups: StripGroup[] = []
   for (let index = 0; index < 14; index += 1) {
     const date = addDaysIso(start, index)
     const month = date.slice(0, 7)
-    if (month !== currentMonth) {
-      currentMonth = month
-      items.push({ kind: 'month', key: `month-${month}`, label: monthLabel(date) })
+    let group = groups.find((entry) => entry.month === month)
+    if (!group) {
+      group = { month, label: monthLabel(date), days: [] }
+      groups.push(group)
     }
     const info = byDate.get(date)
-    items.push({ kind: 'day', key: date, date, isOpen: info?.isOpen ?? false, count: info?.availableCount ?? 0 })
+    group.days.push({ date, isOpen: info?.isOpen ?? false, count: info?.availableCount ?? 0 })
   }
-  return items
+  return groups
 })
 
 function monthLabel(iso: string) {
@@ -325,21 +324,24 @@ onMounted(loadServices)
           <h2 class="bkq-q">{{ t('book.day_q') }} *</h2>
           <p v-if="!selectedServiceId" class="bkq-hint">{{ t('book.pick_service_first') }}</p>
           <div v-else class="bkq-days">
-            <template v-for="item in strip" :key="item.key">
-              <p v-if="item.kind === 'month'" class="bkq-month">{{ item.label }}</p>
-              <button
-                v-else
-                type="button"
-                class="bkq-day"
-                :class="{ 'is-selected': selectedDate === item.date }"
-                :disabled="!item.isOpen || item.count === 0"
-                @click="chooseDay({ date: item.date, count: item.count })"
-              >
-                <span>{{ dayLabel(item.date) }}</span>
-                <b>{{ dayNumber(item.date) }}</b>
-                <small v-if="!item.isOpen || item.count === 0">—</small>
-              </button>
-            </template>
+            <div v-for="group in stripGroups" :key="group.month" class="bkq-monthgroup">
+              <p class="bkq-month">{{ group.label }}</p>
+              <div class="bkq-daygrid">
+                <button
+                  v-for="day in group.days"
+                  :key="day.date"
+                  type="button"
+                  class="bkq-day"
+                  :class="{ 'is-selected': selectedDate === day.date }"
+                  :disabled="!day.isOpen || day.count === 0"
+                  @click="chooseDay(day)"
+                >
+                  <span>{{ dayLabel(day.date) }}</span>
+                  <b>{{ dayNumber(day.date) }}</b>
+                  <small v-if="!day.isOpen || day.count === 0">—</small>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -437,13 +439,13 @@ onMounted(loadServices)
 .bkq-q { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #0F2330; }
 .bkq-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #4A5D6B; }
 
-.bkq-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.bkq-days { display: flex; flex-direction: column; gap: 14px; }
 .bkq-month {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 6px 0 0;
-  font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #246C95;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 8px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #246C95; line-height: 1.8;
 }
 .bkq-month::after { content: ''; flex: 1; height: 1px; background: #E6DFCF; }
-.bkq-month:first-child { margin-top: 0; }
+.bkq-daygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
 .bkq-day {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 66px; padding: 8px 4px; border: 1.5px solid #E6DFCF; border-radius: 12px;
@@ -495,7 +497,7 @@ onMounted(loadServices)
 
 @media (max-width: 640px) {
   .bkq-row { grid-template-columns: 1fr; }
-  .bkq-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bkq-daygrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .bkq-card { border-radius: 18px; }
 }
 </style>
