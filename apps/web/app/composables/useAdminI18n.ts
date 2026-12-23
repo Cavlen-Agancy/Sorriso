@@ -539,12 +539,29 @@ export function useAdminI18n() {
   const cookie = useCookie<AdminLocale>('sorriso-admin-locale', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax', path: '/' })
   const locale = useState<AdminLocale>('admin-locale', () => (user.value?.locale as AdminLocale) ?? cookie.value ?? 'ar')
 
-  // Keep the state in step with the user record once /auth/me resolves.
+  /**
+   * The device choice wins. When /auth/me resolves, an empty cookie adopts the
+   * account's language; a cookie that differs is the choice someone just made
+   * here, so it is applied and saved back to the account instead of being
+   * overwritten by it.
+   */
   watch(
     () => user.value?.locale,
     (value) => {
-      if (value === 'ar' || value === 'en') locale.value = value
+      if (value !== 'ar' && value !== 'en') return
+      if (!cookie.value) {
+        cookie.value = value
+        locale.value = value
+        return
+      }
+      if (cookie.value === value) return
+      locale.value = cookie.value
+      const api = useApi()
+      api.patch('/auth/me', { locale: cookie.value }).catch(() => {
+        // The choice still applies on this device; only the save failed.
+      })
     },
+    { immediate: true },
   )
 
   const dir = computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr'))
