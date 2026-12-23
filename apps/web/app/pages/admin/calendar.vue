@@ -108,7 +108,9 @@ function clinicInstant(dateKey: string, time: string): string {
 
 /* ---------------------------------- state ---------------------------------- */
 
-const view = ref<'week' | 'month' | 'day'>('week')
+// A seven-column week grid does not fit a phone, so the calendar opens on the
+// day that matters there. Wide screens keep the week.
+const view = ref<'week' | 'month' | 'day'>(typeof window !== 'undefined' && window.innerWidth < 720 ? 'day' : 'week')
 const todayKey = ref(isoDate(new Date()))
 const cursorKey = ref(todayKey.value)
 const appointments = ref<AppointmentDto[]>([])
