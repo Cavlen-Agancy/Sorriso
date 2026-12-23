@@ -6,6 +6,15 @@ const direction = computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr'))
 // The document itself follows the chosen language, so the scroll bar, focus
 // order and any portal sit on the right side in Arabic and the left in English.
 useHead({
+  // Set before first paint so a revealed section never flashes its final state
+  // first. The observer in plugins/motion.client.ts removes it when motion is
+  // reduced or unavailable.
+  script: [
+    {
+      tagPosition: 'head',
+      innerHTML: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ready')",
+    },
+  ],
   htmlAttrs: {
     lang: computed(() => (locale.value === 'ar' ? 'ar' : 'en')),
     dir: computed(() => direction.value),
@@ -19,7 +28,7 @@ provide('homeBookingTrigger', (slug?: string) => {
 </script>
 
 <template>
-  <div class="s2 relative min-h-[100dvh] bg-paper text-ink" :dir="direction">
+  <div class="s2 relative min-h-[100dvh] bg-paper text-ink" :dir="direction" data-motion>
     <a
       href="#main-content"
       class="skip-link"
