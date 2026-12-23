@@ -54,10 +54,6 @@ const NAV: NavGroup[] = [
       { to: '/admin/marketing', label: 'navMarketing', icon: 'megaphone', perm: 'MANAGE_MARKETING' },
     ],
   },
-  {
-    label: 'systemGroup',
-    items: [{ to: '/admin/audit-logs', label: 'navAudit', icon: 'list', perm: 'VIEW_AUDIT_LOGS' }],
-  },
 ]
 
 const groups = computed<NavGroup[]>(() =>
