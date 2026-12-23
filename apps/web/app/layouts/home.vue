@@ -3,6 +3,15 @@ const localePath = useLocalePath()
 const { locale } = useI18n()
 const direction = computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr'))
 
+// The document itself follows the chosen language, so the scroll bar, focus
+// order and any portal sit on the right side in Arabic and the left in English.
+useHead({
+  htmlAttrs: {
+    lang: computed(() => (locale.value === 'ar' ? 'ar' : 'en')),
+    dir: computed(() => direction.value),
+  },
+})
+
 // Every CTA on the public site opens the booking flow at /booking.
 provide('homeBookingTrigger', (slug?: string) => {
   navigateTo(localePath(slug ? `/booking?service=${slug}` : '/booking'))
