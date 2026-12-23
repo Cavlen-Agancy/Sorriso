@@ -370,3 +370,22 @@
 @media (max-width: 480px) {
   .av-day__save { margin-inline-start: 0; width: 100%; justify-content: center; }
 }
+
+/* ---------------------------------------------------------------- appointment filters
+   Search stays visible; the other four sit behind one toggle that counts the
+   active ones. Above 720px everything is always open, as before. */
+.ap-filter-toggle-wrap { display: none; }
+.ap-filters-extra { display: contents; }
+@media (max-width: 720px) {
+  .ap-filter-toggle-wrap { display: block; }
+  .ap-filters-extra { display: block; }
+  .ap-filters-extra.is-collapsed { display: none; }
+  .ap-filters-extra > div { margin-bottom: 12px; }
+  .ap-filters-extra .ap-apply { margin-bottom: 0; }
+  .ap-filter-toggle { display: flex; align-items: center; gap: 8px; }
+  .ap-filter-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+    background: var(--adm-accent); color: #fff; font-size: 11.5px; font-weight: 700;
+  }
+}

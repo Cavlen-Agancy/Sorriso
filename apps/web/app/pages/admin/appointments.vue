@@ -44,6 +44,12 @@ const loading = ref(false)
 const error = ref('')
 const services = ref<ServiceDto[]>([])
 
+/** On phones the filter form is taller than the list, so only search stays out. */
+const filtersOpen = ref(false)
+const activeFilters = computed(
+  () => [filters.status, filters.serviceId, filters.from, filters.to].filter(Boolean).length,
+)
+
 const filters = reactive({
   q: typeof route.query.q === 'string' ? route.query.q : '',
   status: typeof route.query.status === 'string' ? route.query.status : '',
@@ -214,6 +220,18 @@ onMounted(async () => {
         <label class="adm-label" for="q">{{ t('apSearch') }}</label>
         <input id="q" v-model="filters.q" class="adm-input" :placeholder="t('apSearchHint')">
       </div>
+      <div class="ap-filter-toggle-wrap">
+        <button
+          class="adm-btn ap-filter-toggle"
+          type="button"
+          :aria-expanded="filtersOpen ? 'true' : 'false'"
+          @click="filtersOpen = !filtersOpen"
+        >
+          {{ t('apFilters') }}
+          <span v-if="activeFilters" class="ap-filter-count">{{ num(activeFilters) }}</span>
+        </button>
+      </div>
+      <div class="ap-filters-extra" :class="{ 'is-collapsed': !filtersOpen }">
       <div>
         <label class="adm-label" for="status">{{ t('apStatus') }}</label>
         <select id="status" v-model="filters.status" class="adm-input">
@@ -236,9 +254,10 @@ onMounted(async () => {
         <label class="adm-label" for="to">{{ t('apTo') }}</label>
         <AdminDateField input-id="to" v-model="filters.to" :label="t('apTo')" :placeholder="t('apAnyDate')" />
       </div>
-      <div class="flex items-end gap-2 md:col-span-6">
+      <div class="flex items-end gap-2 ap-apply">
         <button class="adm-btn adm-btn--primary" type="submit">{{ t('apApply') }}</button>
         <button class="adm-btn" type="button" @click="clearFilters">{{ t('apClear') }}</button>
+      </div>
       </div>
     </form>
 
