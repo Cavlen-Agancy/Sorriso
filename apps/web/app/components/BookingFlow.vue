@@ -131,13 +131,12 @@ const calendarCells = computed<CalCell[]>(() => {
   return cells
 })
 
-const monthTitle = computed(() => {
+const monthName = computed(() => {
   const [year, month] = viewMonth.value.split('-').map(Number)
-  const name = new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
     month: 'long',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year as number, (month as number) - 1, 1, 12)))
-  return `${name} ${yearNum(year as number)}`
 })
 
 const canGoPrev = computed(() => viewMonth.value > todayIso().slice(0, 7))
@@ -349,7 +348,7 @@ onMounted(loadServices)
               <button type="button" class="bkq-cal-nav" :disabled="!canGoPrev" :aria-label="t('book.prevMonth')" @click="shiftMonth(-1)">
                 {{ locale === 'ar' ? '›' : '‹' }}
               </button>
-              <p class="bkq-cal-title">{{ monthTitle }}</p>
+              <p class="bkq-cal-title">{{ monthName }}<span class="bkq-cal-year">{{ yearNum(Number(viewMonth.slice(0, 4))) }}</span></p>
               <button type="button" class="bkq-cal-nav" :disabled="!canGoNext" :aria-label="t('book.nextMonth')" @click="shiftMonth(1)">
                 {{ locale === 'ar' ? '‹' : '›' }}
               </button>
@@ -475,7 +474,8 @@ onMounted(loadServices)
 
 .bkq-cal { width: 100%; max-width: 480px; margin-inline: auto; border: 1.5px solid #E6DFCF; border-radius: 16px; background: #fff; padding: 12px 12px 14px; }
 .bkq-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.bkq-cal-title { margin: 0; font-size: 16px; font-weight: 800; color: #123A52; line-height: 1.8; }
+.bkq-cal-title { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; font-weight: 800; color: #123A52; line-height: 1.8; }
+.bkq-cal-year { font-size: 12.5px; font-weight: 700; color: #4A5D6B; letter-spacing: .01em; }
 .bkq-cal-nav {
   width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
   border: 1.5px solid #E6DFCF; border-radius: 10px; background: #FFFCF5; color: #123A52;
