@@ -216,7 +216,8 @@
 }
 @media (max-width: 860px) {
 .s2 {--header-h: 64px; --pad: 20px;}
-.s2 .nav {position: fixed; inset: var(--header-h) 0 auto 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 20px; transform: translateY(-130%); transition: transform .25s ease; margin: 0;}
+.s2 .nav {position: fixed; inset: var(--header-h) 0 auto 0; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 20px; transform: translateY(-130%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; margin: 0;}
+.s2 .nav.is-open {visibility: visible; transition: transform .25s ease, visibility 0s;}
 .s2 .nav.is-open {transform: none;}
 .s2 .nav a {padding-block: 14px; border-bottom: 1px solid var(--line);}
 .s2 .nav-toggle {display: flex;}

@@ -43,6 +43,7 @@ const errorMessage = ref('')
 const result = ref<{ reference: string; startsAt: string; serviceNameAr: string; serviceNameEn: string; durationMinutes: number } | null>(null)
 const form = reactive({ fullName: '', phone: '', email: '', notes: '', marketingConsent: false })
 const fieldErrors = reactive<{ fullName?: string; phone?: string }>({})
+const formEl = ref<HTMLFormElement | null>(null)
 
 const clinicTz = 'Africa/Cairo'
 
@@ -228,9 +229,28 @@ function validate(): boolean {
   return !fieldErrors.fullName && !fieldErrors.phone && Boolean(selectedServiceId.value) && Boolean(selectedSlot.value)
 }
 
+/** Focus the first control the visitor still has to fix, so the error is not just red text. */
+function focusFirstInvalid() {
+  const target = fieldErrors.fullName
+    ? formEl.value?.querySelector<HTMLElement>('input[autocomplete="name"]')
+    : fieldErrors.phone
+      ? formEl.value?.querySelector<HTMLElement>('input[autocomplete="tel"]')
+      : !selectedServiceId.value
+        ? formEl.value?.querySelector<HTMLElement>('select')
+        : !selectedSlot.value
+          ? formEl.value?.querySelector<HTMLElement>('.bkq-slot')
+          : null
+  target?.focus({ preventScroll: false })
+  target?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+}
+
 async function submit() {
   errorMessage.value = ''
-  if (!validate()) return
+  if (!validate()) {
+    await nextTick()
+    focusFirstInvalid()
+    return
+  }
   submitting.value = true
   try {
     const data = await api.post<{
@@ -315,18 +335,18 @@ onMounted(loadServices)
       </div>
 
       <!-- Form -->
-      <form v-else class="bkq-card" novalidate @submit.prevent="submit">
+      <form v-else ref="formEl" class="bkq-card" novalidate @submit.prevent="submit">
         <div class="bkq-row">
           <label class="bkq-fl">
-            <input v-model="form.fullName" type="text" autocomplete="name" :placeholder="t('book.name')" required>
+            <input v-model="form.fullName" type="text" autocomplete="name" :placeholder="t('book.name')" :aria-invalid="fieldErrors.fullName ? 'true' : undefined" required>
             <span>{{ t('book.name') }} *</span>
           </label>
           <label class="bkq-fl">
-            <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+            <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" :aria-invalid="fieldErrors.phone ? 'true' : undefined" required>
             <span>{{ t('book.phone') }} *</span>
           </label>
         </div>
-        <p v-if="fieldErrors.fullName || fieldErrors.phone" class="bkq-error">{{ fieldErrors.fullName || fieldErrors.phone }}</p>
+        <p v-if="fieldErrors.fullName || fieldErrors.phone" class="bkq-error" role="alert">{{ fieldErrors.fullName || fieldErrors.phone }}</p>
 
         <div class="bkq-row bkq-row--single">
           <label class="bkq-fl">
@@ -419,7 +439,7 @@ onMounted(loadServices)
           <span>{{ t('book.consent') }}</span>
         </label>
 
-        <p v-if="errorMessage" class="bkq-error bkq-error--box">{{ errorMessage }}</p>
+        <p v-if="errorMessage" class="bkq-error bkq-error--box" role="alert">{{ errorMessage }}</p>
 
         <div class="bkq-actions">
           <button type="submit" class="bkq-submit" :disabled="submitting">
