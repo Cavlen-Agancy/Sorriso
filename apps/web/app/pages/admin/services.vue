@@ -17,6 +17,8 @@ interface ServiceDto {
 
 const api = useApi()
 const { t, locale: adminLocale, serviceName, num, errorText } = useAdminI18n()
+const { errors, check, clear: clearErrors, focusFirst } = useAdminFormErrors()
+const formEl = ref<HTMLFormElement | null>(null)
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -40,15 +42,26 @@ async function load() {
 }
 
 function newService() {
+  clearErrors()
   editing.value = { nameAr: '', nameEn: '', durationMinutes: 30, price: null, isActive: true, sortOrder: services.value.length + 1 }
 }
 
 function edit(service: ServiceDto) {
+  clearErrors()
   editing.value = { ...service }
 }
 
 async function save() {
   if (!editing.value) return
+  const ok = check({
+    nameAr: { value: editing.value.nameAr, label: t('svcNameAr') },
+    nameEn: { value: editing.value.nameEn, label: t('svcNameEn') },
+    durationMinutes: { value: editing.value.durationMinutes, label: t('svcDurationMin'), kind: 'number', min: 5 },
+  })
+  if (!ok) {
+    await focusFirst(formEl.value)
+    return
+  }
   saving.value = true
   error.value = ''
   try {
@@ -127,16 +140,18 @@ onMounted(load)
     </div>
 
     <div v-if="editing" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editing = null">
-      <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="save">
+      <form ref="formEl" class="adm-modal w-full max-w-[520px] p-6" novalidate @submit.prevent="save">
         <h2 class="mb-4 text-lg font-bold">{{ editing.id ? t('svcEditTitle') : t('svcNewTitle') }}</h2>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="adm-label">{{ t('svcNameAr') }}</label>
-            <input v-model="editing.nameAr" class="adm-input" required>
+            <input v-model="editing.nameAr" class="adm-input" :class="{ 'is-invalid': errors.nameAr }" data-field="nameAr">
+            <p v-if="errors.nameAr" class="adm-field-error" role="alert">{{ errors.nameAr }}</p>
           </div>
           <div>
             <label class="adm-label">{{ t('svcNameEn') }}</label>
-            <input v-model="editing.nameEn" class="adm-input" required>
+            <input v-model="editing.nameEn" class="adm-input" :class="{ 'is-invalid': errors.nameEn }" data-field="nameEn">
+            <p v-if="errors.nameEn" class="adm-field-error" role="alert">{{ errors.nameEn }}</p>
           </div>
           <div class="col-span-2">
             <label class="adm-label">{{ t('svcDescAr') }}</label>
@@ -148,7 +163,8 @@ onMounted(load)
           </div>
           <div>
             <label class="adm-label">{{ t('svcDurationMin') }}</label>
-            <input v-model="editing.durationMinutes" class="adm-input" type="number" min="5" step="5" required>
+            <input v-model="editing.durationMinutes" class="adm-input" :class="{ 'is-invalid': errors.durationMinutes }" data-field="durationMinutes" type="number" min="5" step="5">
+            <p v-if="errors.durationMinutes" class="adm-field-error" role="alert">{{ errors.durationMinutes }}</p>
           </div>
           <div>
             <label class="adm-label">{{ t('svcPriceOptional') }}</label>

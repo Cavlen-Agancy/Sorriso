@@ -6,6 +6,9 @@ interface UserRow { id: string; email: string; fullName: string; isActive: boole
 
 const api = useApi()
 const { t, locale: adminLocale, formatDate, num, errorText, roleName } = useAdminI18n()
+const { errors, check, clear: clearErrors, focusFirst } = useAdminFormErrors()
+const userFormEl = ref<HTMLFormElement | null>(null)
+const roleFormEl = ref<HTMLFormElement | null>(null)
 const { can, user: me } = useAdminAuth()
 
 const users = ref<UserRow[]>([])
@@ -41,15 +44,31 @@ async function load() {
 }
 
 function newUser() {
+  clearErrors()
   editingUser.value = { fullName: '', email: '', password: '', isActive: true, role: roles.value[0] ? { id: roles.value[0].id, name: roles.value[0].name } : undefined }
 }
 
 function editUser(row: UserRow) {
+  clearErrors()
   editingUser.value = { ...row, password: '' }
 }
 
 async function saveUser() {
   if (!editingUser.value) return
+  const ok = check({
+    fullName: { value: editingUser.value.fullName, label: t('stFullName') },
+    email: { value: editingUser.value.email, label: t('stEmail'), kind: 'email' },
+    password: {
+      value: editingUser.value.id && !editingUser.value.password ? 'unchanged' : editingUser.value.password,
+      label: t('stPassword'),
+      kind: 'password',
+      minLength: editingUser.value.id ? undefined : 10,
+    },
+  })
+  if (!ok) {
+    await focusFirst(userFormEl.value)
+    return
+  }
   saving.value = true
   error.value = ''
   try {
@@ -82,15 +101,22 @@ async function removeUser(row: UserRow) {
 }
 
 function newRole() {
+  clearErrors()
   editingRole.value = { name: '', description: '', permissions: ['VIEW_DASHBOARD', 'VIEW_APPOINTMENTS'] }
 }
 
 function editRole(row: RoleRow) {
+  clearErrors()
   editingRole.value = { id: row.id, name: row.name, description: row.description ?? '', permissions: [...row.permissions] }
 }
 
 async function saveRole() {
   if (!editingRole.value) return
+  const ok = check({ name: { value: editingRole.value.name, label: t('stName') } })
+  if (!ok) {
+    await focusFirst(roleFormEl.value)
+    return
+  }
   saving.value = true
   error.value = ''
   try {
@@ -179,14 +205,17 @@ onMounted(load)
 
     <!-- user modal -->
     <div v-if="editingUser" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingUser = null">
-      <form class="adm-modal w-full max-w-[460px] p-6" @submit.prevent="saveUser">
+      <form ref="userFormEl" class="adm-modal w-full max-w-[460px] p-6" novalidate @submit.prevent="saveUser">
         <h2 class="mb-4 text-lg font-bold">{{ editingUser.id ? t('stEditUser') : t('stNewUserTitle') }}</h2>
         <label class="adm-label">{{ t('stFullName') }}</label>
-        <input v-model="editingUser.fullName" class="adm-input mb-3" required>
+        <input v-model="editingUser.fullName" class="adm-input" :class="{ 'is-invalid': errors.fullName, 'mb-3': !errors.fullName }" data-field="fullName">
+        <p v-if="errors.fullName" class="adm-field-error mb-3" role="alert">{{ errors.fullName }}</p>
         <label class="adm-label">{{ t('stEmail') }}</label>
-        <input v-model="editingUser.email" class="adm-input mb-3" type="email" required>
+        <input v-model="editingUser.email" class="adm-input" :class="{ 'is-invalid': errors.email, 'mb-3': !errors.email }" data-field="email" type="email">
+        <p v-if="errors.email" class="adm-field-error mb-3" role="alert">{{ errors.email }}</p>
         <label class="adm-label">{{ editingUser.id ? t('stNewPassword') : t('stPassword') }}</label>
-        <input v-model="editingUser.password" class="adm-input mb-3" type="password" :required="!editingUser.id" minlength="10">
+        <input v-model="editingUser.password" class="adm-input" :class="{ 'is-invalid': errors.password, 'mb-3': !errors.password }" data-field="password" type="password">
+        <p v-if="errors.password" class="adm-field-error mb-3" role="alert">{{ errors.password }}</p>
         <label class="adm-label">{{ t('stRole') }}</label>
         <select v-model="editingUser.role" class="adm-input mb-3">
           <option v-for="role in roles" :key="role.id" :value="{ id: role.id, name: role.name }">{{ roleName(role.name) }}</option>
@@ -203,10 +232,11 @@ onMounted(load)
 
     <!-- role modal -->
     <div v-if="editingRole" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingRole = null">
-      <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="saveRole">
+      <form ref="roleFormEl" class="adm-modal w-full max-w-[520px] p-6" novalidate @submit.prevent="saveRole">
         <h2 class="mb-4 text-lg font-bold">{{ editingRole.id ? t('stEditRole') : t('stNewRoleTitle') }}</h2>
         <label class="adm-label">{{ t('stName') }}</label>
-        <input v-model="editingRole.name" class="adm-input mb-3" required>
+        <input v-model="editingRole.name" class="adm-input" :class="{ 'is-invalid': errors.name, 'mb-3': !errors.name }" data-field="name">
+        <p v-if="errors.name" class="adm-field-error mb-3" role="alert">{{ errors.name }}</p>
         <label class="adm-label">{{ t('stDescription') }}</label>
         <input v-model="editingRole.description" class="adm-input mb-3">
         <label class="adm-label">{{ t('stPermissions') }}</label>

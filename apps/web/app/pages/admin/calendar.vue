@@ -32,6 +32,8 @@ interface WorkingHourDto {
 
 const api = useApi()
 const { t, locale: adminLocale, serviceName, num, formatDay, errorText } = useAdminI18n()
+const { errors: fieldErrors, check, clear: clearFieldErrors, focusFirst } = useAdminFormErrors()
+const draftFormEl = ref<HTMLFormElement | null>(null)
 const { can } = useAdminAuth()
 
 const tz = 'Africa/Cairo'
@@ -377,6 +379,7 @@ function openCreate(dateKey: string, minutes: number) {
   draft.value = { date: dateKey, time }
   form.value = { serviceId: defaultServiceId(), fullName: '', phone: '', email: '', status: 'CONFIRMED', notes: '' }
   formError.value = ''
+  clearFieldErrors()
 }
 
 /** Display values for the create form: Arabic-Indic digits and Arabic order, ISO kept underneath. */
@@ -416,6 +419,16 @@ function onMonthCellClick(cell: MonthCell, event: MouseEvent) {
 
 async function save() {
   if (!draft.value) return
+  const ok = check({
+    serviceId: { value: form.value.serviceId, label: t('calService') },
+    fullName: { value: form.value.fullName, label: t('calName'), minLength: 2 },
+    phone: { value: form.value.phone.replace(/[^\d]/g, ''), label: t('calPhone'), minLength: 8 },
+    email: { value: form.value.email.trim(), label: t('calEmail'), kind: 'email' },
+  })
+  if (!ok) {
+    await focusFirst(draftFormEl.value)
+    return
+  }
   saving.value = true
   formError.value = ''
   try {
@@ -558,27 +571,31 @@ function openAppointment(item: AppointmentDto) {
 
     <!-- Create form, opened by a slot click with that time already filled in. -->
     <div v-if="draft" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="draft = null">
-      <form class="adm-modal w-full max-w-[520px] p-6" @submit.prevent="save">
+      <form ref="draftFormEl" class="adm-modal w-full max-w-[520px] p-6" novalidate @submit.prevent="save">
         <h2 class="mb-1 text-lg font-bold">{{ t('calCreate') }}</h2>
         <p class="mb-4 text-xs adm-muted">{{ weekdayName(draft.date) }} · {{ dateDisplay }}</p>
         <div class="grid grid-cols-2 gap-3">
           <div class="col-span-2">
             <label class="adm-label">{{ t('calService') }}</label>
-            <select v-model="form.serviceId" class="adm-input" required>
+            <select v-model="form.serviceId" class="adm-input" :class="{ 'is-invalid': fieldErrors.serviceId }" data-field="serviceId">
               <option v-for="svc in services" :key="svc.id" :value="svc.id">{{ serviceName(svc) }}</option>
             </select>
+            <p v-if="fieldErrors.serviceId" class="adm-field-error" role="alert">{{ fieldErrors.serviceId }}</p>
           </div>
           <div>
             <label class="adm-label">{{ t('calName') }}</label>
-            <input v-model="form.fullName" class="adm-input" required minlength="2">
+            <input v-model="form.fullName" class="adm-input" :class="{ 'is-invalid': fieldErrors.fullName }" data-field="fullName">
+            <p v-if="fieldErrors.fullName" class="adm-field-error" role="alert">{{ fieldErrors.fullName }}</p>
           </div>
           <div>
             <label class="adm-label">{{ t('calPhone') }}</label>
-            <input v-model="form.phone" class="adm-input" required inputmode="tel">
+            <input v-model="form.phone" class="adm-input" :class="{ 'is-invalid': fieldErrors.phone }" data-field="phone" inputmode="tel">
+            <p v-if="fieldErrors.phone" class="adm-field-error" role="alert">{{ fieldErrors.phone }}</p>
           </div>
           <div class="col-span-2">
             <label class="adm-label">{{ t('calEmail') }}</label>
-            <input v-model="form.email" class="adm-input" type="email">
+            <input v-model="form.email" class="adm-input" :class="{ 'is-invalid': fieldErrors.email }" data-field="email" type="email">
+            <p v-if="fieldErrors.email" class="adm-field-error" role="alert">{{ fieldErrors.email }}</p>
           </div>
           <div>
             <label class="adm-label" for="cal-date-btn">{{ t('apDate') }}</label>
