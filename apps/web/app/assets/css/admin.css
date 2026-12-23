@@ -368,7 +368,9 @@
 .av-day__to { font-size: 13px; color: var(--adm-muted); }
 .av-day__save { margin-inline-start: auto; }
 @media (max-width: 480px) {
-  .av-day__save { margin-inline-start: 0; width: 100%; justify-content: center; }
+  .av-day__times { gap: 6px; }
+  .av-day__times .adm-field { flex: 1 1 0; min-width: 0; }
+  .av-day__save { margin-inline-start: auto; }
 }
 
 /* ---------------------------------------------------------------- appointment filters
