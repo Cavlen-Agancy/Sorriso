@@ -51,6 +51,11 @@ function num(value: number): string {
   return digits.value.format(value)
 }
 
+/** Years are never grouped: ٢٠٢٦, not ٢٬٠٢٦. */
+function yearNum(value: number): string {
+  return new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { useGrouping: false }).format(value)
+}
+
 const selectedService = computed(() => services.value.find((s) => s.id === selectedServiceId.value) || null)
 
 function serviceName(service: ServiceDto | null): string {
@@ -132,7 +137,7 @@ const monthTitle = computed(() => {
     month: 'long',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year as number, (month as number) - 1, 1, 12)))
-  return `${name} ${num(year as number)}`
+  return `${name} ${yearNum(year as number)}`
 })
 
 const canGoPrev = computed(() => viewMonth.value > todayIso().slice(0, 7))

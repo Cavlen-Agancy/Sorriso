@@ -543,11 +543,18 @@ export function useAdminI18n() {
     return year && month && day ? { day, month, year } : null
   }
 
+  /** Years are never grouped: ٢٠٢٦, not ٢٬٠٢٦. */
+  function yearDigits(value: string | number): string {
+    const parsed = typeof value === 'number' ? value : Number(value)
+    if (!Number.isFinite(parsed)) return String(value)
+    return new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { useGrouping: false }).format(parsed)
+  }
+
   /** ٢٣/١٢/٢٠٢٦ in Arabic, 23/12/2026 in English. */
   function formatDay(iso: string): string {
     const parts = dayParts(iso)
     if (!parts) return ''
-    return `${num(parts.day)}/${num(parts.month)}/${num(parts.year)}`
+    return `${num(parts.day)}/${num(parts.month)}/${yearDigits(parts.year)}`
   }
 
   /** ٢:٠٠ م in Arabic, 2:00 pm in English. */
@@ -574,5 +581,5 @@ export function useAdminI18n() {
     return locale.value === 'ar' ? service.nameAr || service.nameEn || '' : service.nameEn || service.nameAr || ''
   }
 
-  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, numberFormat, num }
+  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, numberFormat, num, yearDigits }
 }
