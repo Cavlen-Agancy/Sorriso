@@ -155,7 +155,8 @@ marketingRouter.post(
     return ok(res, {
       token,
       expiresAt: expiresAt.toISOString(),
-      url: `${site}/?tracking_test=${encodeURIComponent(token)}&provider=${encodeURIComponent(provider)}`,
+      // A non-root page: the language redirect on / would drop the query string.
+      url: `${site}/booking?tracking_test=${encodeURIComponent(token)}&provider=${encodeURIComponent(provider)}`,
       note: 'Open this URL, accept marketing cookies if asked, and keep the page open for a few seconds.',
     })
   }),
