@@ -207,9 +207,9 @@ onMounted(load)
               <span>{{ DAYS[day.dayOfWeek] }}</span>
             </label>
             <div class="av-day__times">
-              <AdminTimeField v-model="day.openTime" class="!w-[122px]" :label="t('avOpens')" :disabled="!canEdit || !day.isOpen" />
+              <AdminTimeField v-model="day.openTime" class="!w-[104px]" :label="t('avOpens')" :disabled="!canEdit || !day.isOpen" />
               <span class="av-day__to">{{ t('avTo') }}</span>
-              <AdminTimeField v-model="day.closeTime" class="!w-[122px]" :label="t('avCloses')" :disabled="!canEdit || !day.isOpen" />
+              <AdminTimeField v-model="day.closeTime" class="!w-[104px]" :label="t('avCloses')" :disabled="!canEdit || !day.isOpen" />
               <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs av-day__save" @click="saveDay(day)">{{ t('avSave') }}</button>
             </div>
           </div>
