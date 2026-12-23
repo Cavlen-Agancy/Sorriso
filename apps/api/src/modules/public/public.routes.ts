@@ -9,7 +9,7 @@ import {
 import { asyncHandler } from '../../http/async-handler.js'
 import { created, ok } from '../../http/respond.js'
 import { parseInput } from '../../http/validate.js'
-import { listServices, getService } from '../services/services.service.js'
+import { listServices, getServiceByRef } from '../services/services.service.js'
 import { getDayAvailability, getClinicSettings, getMonthAvailability } from '../availability/availability.service.js'
 import { createPublicBooking } from '../appointments/appointments.service.js'
 import { prisma } from '../../lib/prisma.js'
@@ -32,7 +32,7 @@ publicRouter.get(
 
 publicRouter.get(
   '/services/:id',
-  asyncHandler(async (req, res) => ok(res, { service: await getService(String(req.params.id)) })),
+  asyncHandler(async (req, res) => ok(res, { service: await getServiceByRef(String(req.params.id)) })),
 )
 
 publicRouter.get(

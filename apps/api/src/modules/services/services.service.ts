@@ -54,6 +54,15 @@ export async function getService(id: string, options: { includeInactive?: boolea
   return toServiceDto(row)
 }
 
+/** Public service pages address a service by its slug, the dashboard by its id. */
+export async function getServiceByRef(ref: string): Promise<ServiceDto> {
+  const row = await prisma.service.findFirst({
+    where: { deletedAt: null, isActive: true, OR: [{ slug: ref }, { id: ref }] },
+  })
+  if (!row) throw notFound('Service not found')
+  return toServiceDto(row)
+}
+
 async function uniqueSlug(base: string, ignoreId?: string): Promise<string> {
   const root = slugify(base) || 'service'
   let candidate = root
