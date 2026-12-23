@@ -188,6 +188,11 @@ export const trackingUpdateSchema = z.object({
   settings: z.record(z.string(), z.unknown()).optional().nullable(),
 })
 
+export const trackingVerifySchema = z.object({
+  token: z.string().trim().min(10).max(120),
+  event: z.string().trim().min(2).max(60),
+})
+
 export const consentInputSchema = z.object({
   visitorId: z.string().trim().min(8).max(64).optional(),
   essential: z.boolean().default(true),

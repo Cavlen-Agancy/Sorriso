@@ -1,12 +1,16 @@
 import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
+import { createHash } from 'node:crypto'
 import {
   availabilityMonthQuerySchema,
   availabilityQuerySchema,
   bookingCreateSchema,
   consentInputSchema,
+  trackingVerifySchema,
 } from '@sorriso/shared'
 import { asyncHandler } from '../../http/async-handler.js'
+import { badRequest, notFound } from '../../http/errors.js'
+import { writeAudit } from '../../lib/audit.js'
 import { created, ok } from '../../http/respond.js'
 import { parseInput } from '../../http/validate.js'
 import { listServices, getServiceByRef } from '../services/services.service.js'
@@ -86,13 +90,64 @@ publicRouter.get(
 /** Tracking IDs the site may load, and only after marketing consent. */
 publicRouter.get(
   '/tracking',
-  asyncHandler(async (_req, res) => {
+  asyncHandler(async (req, res) => {
     const rows = await prisma.trackingIntegration.findMany({ where: { isEnabled: true } })
+    // A verification token from the dashboard turns on the test event.
+    const token = typeof req.query.token === 'string' ? req.query.token : ''
+    let test: { token: string; provider: string } | null = null
+    if (token) {
+      const row = await prisma.trackingVerification.findUnique({ where: { token } })
+      if (row && !row.consumedAt && row.expiresAt > new Date()) {
+        test = { token, provider: row.provider }
+      }
+    }
     return ok(res, {
       integrations: rows
         .filter((row) => Boolean(row.trackingId))
         .map((row) => ({ provider: row.provider, trackingId: row.trackingId, settings: row.settings })),
+      test,
     })
+  }),
+)
+
+/**
+ * The public site reports that a pixel really loaded and sent an event. Only
+ * this report can mark an integration connected; the dashboard cannot do it.
+ */
+publicRouter.post(
+  '/tracking/verify',
+  asyncHandler(async (req, res) => {
+    const input = parseInput(trackingVerifySchema, req.body)
+    const verification = await prisma.trackingVerification.findUnique({ where: { token: input.token } })
+    if (!verification) throw notFound('Verification not found')
+    if (verification.consumedAt) throw badRequest('This test already reported')
+    if (verification.expiresAt < new Date()) throw badRequest('This test expired; start a new one')
+    const integration = await prisma.trackingIntegration.findUnique({ where: { provider: verification.provider } })
+    if (!integration?.trackingId) throw badRequest('Nothing configured to verify')
+    const config = createHash('sha256')
+      .update(`${integration.provider}:${integration.trackingId}`)
+      .digest('hex')
+      .slice(0, 32)
+    const now = new Date()
+    await prisma.$transaction([
+      prisma.trackingVerification.update({
+        where: { id: verification.id },
+        data: { consumedAt: now, event: input.event, ip: req.ip },
+      }),
+      prisma.trackingIntegration.update({
+        where: { id: integration.id },
+        data: { verifiedAt: now, verifiedEvent: input.event, verifiedConfig: config },
+      }),
+    ])
+    await writeAudit(prisma, {
+      userId: null,
+      action: 'TRACKING_VERIFIED',
+      entityType: 'TrackingIntegration',
+      entityId: integration.id,
+      next: { provider: integration.provider, trackingId: integration.trackingId, event: input.event },
+      ip: req.ip,
+    })
+    return ok(res, { provider: integration.provider, verifiedAt: now.toISOString(), event: input.event })
   }),
 )
 

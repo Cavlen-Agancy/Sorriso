@@ -250,6 +250,14 @@ async function submit() {
       locale: locale.value,
     })
     result.value = data
+    // Advertising pixels hear that a booking happened, never who made it.
+    if (import.meta.client) {
+      window.dispatchEvent(
+        new CustomEvent('sorriso:booking-submitted', {
+          detail: { service: selectedService.value?.slug, duration: selectedService.value?.durationMinutes },
+        }),
+      )
+    }
   } catch (error) {
     const apiError = error as { status?: number; message?: string }
     if (apiError.status === 409) {

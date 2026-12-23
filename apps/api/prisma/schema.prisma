@@ -45,7 +45,7 @@ model User {
   updatedAt    DateTime  @updatedAt
   deletedAt    DateTime?
 
-  sessions           Session[]
+  sessions            Session[]
   createdAppointments Appointment[]        @relation("AppointmentCreatedBy")
   staffAppointments   Appointment[]        @relation("AppointmentStaff")
   appointmentChanges  AppointmentHistory[]
@@ -136,27 +136,27 @@ model Service {
 }
 
 model Appointment {
-  id                     String            @id @default(cuid())
-  reference              String            @unique
+  id                     String               @id @default(cuid())
+  reference              String               @unique
   patientId              String
-  patient                Patient           @relation(fields: [patientId], references: [id])
+  patient                Patient              @relation(fields: [patientId], references: [id])
   serviceId              String
-  service                Service           @relation(fields: [serviceId], references: [id])
+  service                Service              @relation(fields: [serviceId], references: [id])
   staffId                String?
-  staff                  User?             @relation("AppointmentStaff", fields: [staffId], references: [id])
-  startsAt               DateTime          @db.Timestamptz(3)
-  endsAt                 DateTime          @db.Timestamptz(3)
-  status                 AppointmentStatus @default(PENDING)
+  staff                  User?                @relation("AppointmentStaff", fields: [staffId], references: [id])
+  startsAt               DateTime             @db.Timestamptz(3)
+  endsAt                 DateTime             @db.Timestamptz(3)
+  status                 AppointmentStatus    @default(PENDING)
   serviceNameAr          String
   serviceNameEn          String
   serviceDurationMinutes Int
-  servicePrice           Decimal?          @db.Decimal(10, 2)
+  servicePrice           Decimal?             @db.Decimal(10, 2)
   internalNotes          String?
   cancellationReason     String?
   createdById            String?
-  createdBy              User?             @relation("AppointmentCreatedBy", fields: [createdById], references: [id])
-  createdAt              DateTime          @default(now())
-  updatedAt              DateTime          @updatedAt
+  createdBy              User?                @relation("AppointmentCreatedBy", fields: [createdById], references: [id])
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
   history                AppointmentHistory[]
 
   @@index([startsAt])
@@ -220,13 +220,13 @@ model ClosedPeriod {
 }
 
 model Notification {
-  id         String           @id @default(cuid())
+  id         String             @id @default(cuid())
   type       NotificationType
   title      String
   body       String
   entityType String?
   entityId   String?
-  createdAt  DateTime         @default(now())
+  createdAt  DateTime           @default(now())
   reads      NotificationRead[]
 
   @@index([createdAt])
@@ -245,13 +245,33 @@ model NotificationRead {
 }
 
 model TrackingIntegration {
+  id                String           @id @default(cuid())
+  provider          TrackingProvider @unique
+  trackingId        String?
+  isEnabled         Boolean          @default(false)
+  settings          Json?
+  /// Set only when a real browser loaded the script and sent a test event.
+  verifiedAt        DateTime?
+  verifiedEvent     String?
+  /// Fingerprint of the configuration that was verified; a later edit voids it.
+  verifiedConfig    String?
+  verifyRequestedAt DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+/// One test run started from the dashboard. The public site reports back with
+/// the token after it has loaded the pixel and sent a real test event.
+model TrackingVerification {
   id         String           @id @default(cuid())
-  provider   TrackingProvider @unique
-  trackingId String?
-  isEnabled  Boolean          @default(false)
-  settings   Json?
+  provider   TrackingProvider
+  token      String           @unique
   createdAt  DateTime         @default(now())
-  updatedAt  DateTime         @updatedAt
+  expiresAt  DateTime
+  consumedAt DateTime?
+  event      String?
+  userAgent  String?
+  ip         String?
 }
 
 model AuditLog {
