@@ -472,7 +472,7 @@ onMounted(loadServices)
 .bkq-q { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #0F2330; }
 .bkq-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #4A5D6B; }
 
-.bkq-cal { width: 100%; max-width: 480px; margin-inline: auto; border: 1.5px solid #E6DFCF; border-radius: 16px; background: #fff; padding: 12px 12px 14px; }
+.bkq-cal { width: 100%; border: 1.5px solid #E6DFCF; border-radius: 16px; background: #fff; padding: 12px 12px 14px; }
 .bkq-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .bkq-cal-title { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; font-weight: 800; color: #123A52; line-height: 1.8; }
 .bkq-cal-year { font-family: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; color: #4A5D6B; letter-spacing: .01em; }
@@ -487,7 +487,7 @@ onMounted(loadServices)
 .bkq-cal-dow span { text-align: center; font-size: 10.5px; font-weight: 700; color: #4A5D6B; }
 .bkq-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .bkq-cal-day {
-  height: 40px; display: flex; align-items: center; justify-content: center;
+  height: 44px; display: flex; align-items: center; justify-content: center;
   border: 1.5px solid transparent; border-radius: 10px; background: transparent;
   font: inherit; font-size: 13px; font-weight: 700; color: #0F2330; cursor: pointer;
 }
