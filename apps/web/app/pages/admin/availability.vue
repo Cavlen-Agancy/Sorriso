@@ -207,6 +207,7 @@ onMounted(load)
               <span>{{ DAYS[day.dayOfWeek] }}</span>
             </label>
             <div class="av-day__times">
+              <span class="av-day__to">{{ t('avFrom') }}</span>
               <AdminTimeField v-model="day.openTime" class="!w-[104px]" :label="t('avOpens')" :disabled="!canEdit || !day.isOpen" />
               <span class="av-day__to">{{ t('avTo') }}</span>
               <AdminTimeField v-model="day.closeTime" class="!w-[104px]" :label="t('avCloses')" :disabled="!canEdit || !day.isOpen" />

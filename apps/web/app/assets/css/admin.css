@@ -366,10 +366,11 @@
 .av-day.is-closed .av-day__head { color: var(--adm-muted); }
 .av-day__times { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .av-day__to { font-size: 13px; color: var(--adm-muted); }
-.av-day__save { margin-inline-start: auto; }
+.av-day__save { margin-inline-start: 10px; }
 @media (max-width: 480px) {
   .av-day__times { gap: 6px; flex-wrap: nowrap; }
-  .av-day__save { margin-inline-start: auto; flex: 0 0 auto; }
+  .av-day__times .adm-field { width: 96px !important; }
+  .av-day__save { margin-inline-start: 6px; flex: 0 0 auto; }
 }
 
 /* ---------------------------------------------------------------- appointment filters
