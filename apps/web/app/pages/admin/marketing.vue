@@ -119,6 +119,18 @@ async function loadHistory(provider: string) {
   }
 }
 
+const EVENT_KEYS: Record<string, string> = {
+  PageView: 'mkEventPageView',
+  ViewService: 'mkEventViewService',
+  BookingStarted: 'mkEventBookingStarted',
+  BookingSubmitted: 'mkEventBookingSubmitted',
+}
+
+function eventWhen(event: string): string {
+  const key = EVENT_KEYS[event]
+  return key ? t(key as never) : event
+}
+
 function statusLabel(integration: Integration): string {
   if (integration.status === 'connected') return t('mkStatusConnected')
   if (integration.status === 'configured_unverified') return t('mkStatusConfigured')
@@ -232,7 +244,7 @@ onMounted(async () => {
         <ul class="space-y-2 text-sm">
           <li v-for="row in events" :key="row.event" class="flex flex-wrap items-baseline gap-2">
             <code class="rounded bg-[#F5F8F9] px-1.5 py-0.5 text-[12.5px] font-bold" dir="ltr">{{ row.event }}</code>
-            <span class="adm-muted">{{ row.when }}</span>
+            <span class="adm-muted">{{ eventWhen(row.event) }}</span>
           </li>
         </ul>
       </section>
