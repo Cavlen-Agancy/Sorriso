@@ -1,9 +1,9 @@
 <script setup lang="ts">
-const { user, logout } = useAdminAuth()
+const { user, logout, can } = useAdminAuth()
 const { locale, dir, t, setLocale } = useAdminI18n()
 const route = useRoute()
 
-interface NavItem { to: string; label: string; icon: string }
+interface NavItem { to: string; label: string; icon: string; perm: string }
 interface NavGroup { label: string; items: NavItem[] }
 
 // Icons are inline paths so the dashboard stays dependency-free.
@@ -22,33 +22,42 @@ const ICONS: Record<string, string> = {
   menu: 'M4 7h16M4 12h16M4 17h16',
 }
 
-const groups: NavGroup[] = [
+/**
+ * Each area names the permission it needs. The navigation is built from the
+ * signed-in account, so an area a staff member cannot use is not in their
+ * sidebar at all instead of sitting there and refusing them.
+ */
+const NAV: NavGroup[] = [
   {
     label: 'mainMenu',
     items: [
-      { to: '/admin', label: 'navOverview', icon: 'grid' },
-      { to: '/admin/appointments', label: 'navAppointments', icon: 'check' },
-      { to: '/admin/calendar', label: 'navCalendar', icon: 'calendar' },
-      { to: '/admin/patients', label: 'navPatients', icon: 'users' },
+      { to: '/admin', label: 'navOverview', icon: 'grid', perm: 'VIEW_DASHBOARD' },
+      { to: '/admin/appointments', label: 'navAppointments', icon: 'check', perm: 'VIEW_APPOINTMENTS' },
+      { to: '/admin/calendar', label: 'navCalendar', icon: 'calendar', perm: 'VIEW_APPOINTMENTS' },
+      { to: '/admin/patients', label: 'navPatients', icon: 'users', perm: 'MANAGE_PATIENTS' },
     ],
   },
   {
     label: 'clinicGroup',
     items: [
-      { to: '/admin/services', label: 'navServices', icon: 'tooth' },
-      { to: '/admin/availability', label: 'navHours', icon: 'clock' },
-      { to: '/admin/staff', label: 'navStaff', icon: 'shield' },
-      { to: '/admin/marketing', label: 'navMarketing', icon: 'megaphone' },
+      { to: '/admin/services', label: 'navServices', icon: 'tooth', perm: 'MANAGE_SERVICES' },
+      { to: '/admin/availability', label: 'navHours', icon: 'clock', perm: 'MANAGE_WORKING_HOURS' },
+      { to: '/admin/staff', label: 'navStaff', icon: 'shield', perm: 'MANAGE_STAFF' },
+      { to: '/admin/marketing', label: 'navMarketing', icon: 'megaphone', perm: 'MANAGE_MARKETING' },
     ],
   },
   {
     label: 'systemGroup',
-    items: [{ to: '/admin/audit-logs', label: 'navAudit', icon: 'list' }],
+    items: [{ to: '/admin/audit-logs', label: 'navAudit', icon: 'list', perm: 'VIEW_AUDIT_LOGS' }],
   },
 ]
 
+const groups = computed<NavGroup[]>(() =>
+  NAV.map((group) => ({ ...group, items: group.items.filter((item) => can(item.perm)) })).filter((group) => group.items.length > 0),
+)
+
 const open = ref(false)
-const currentLabel = computed(() => t((groups.flatMap((g) => g.items).find((i) => i.to === route.path)?.label ?? 'navOverview') as never))
+const currentLabel = computed(() => t((groups.value.flatMap((g) => g.items).find((i) => i.to === route.path)?.label ?? 'navOverview') as never))
 const initials = computed(() =>
   (user.value?.fullName ?? 'Sorriso Owner')
     .split(' ')

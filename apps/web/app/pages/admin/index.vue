@@ -20,6 +20,7 @@ interface Overview {
 
 const api = useApi()
 const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
+const { can } = useAdminAuth()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
 const error = ref('')
@@ -42,11 +43,11 @@ const stats = computed(() => {
   const s = data.value?.stats
   if (!s) return []
   return [
-    { key: 'today', label: t('statToday'), sub: t('statTodaySub'), value: s.today, icon: 'calendar', featured: true, to: '/admin/appointments', link: t('linkOpenDay') },
-    { key: 'pending', label: t('statPending'), sub: t('statPendingSub'), value: s.pending, icon: 'bell', to: '/admin/appointments?status=PENDING', link: t('linkReview') },
-    { key: 'confirmed', label: t('statConfirmed'), sub: t('statConfirmedSub'), value: s.confirmed, icon: 'check', to: '/admin/appointments?status=CONFIRMED', link: t('linkViewConfirmed') },
-    { key: 'cancelled', label: t('statCancelled'), sub: t('statCancelledSub'), value: s.cancelled, icon: 'close', to: '/admin/appointments?status=CANCELLED', link: t('linkViewCancelled') },
-  ]
+    { key: 'today', label: t('statToday'), sub: t('statTodaySub'), value: s.today, icon: 'calendar', featured: true, to: '/admin/appointments', link: t('linkOpenDay'), perm: 'VIEW_APPOINTMENTS' },
+    { key: 'pending', label: t('statPending'), sub: t('statPendingSub'), value: s.pending, icon: 'bell', to: '/admin/appointments?status=PENDING', link: t('linkReview'), perm: 'VIEW_APPOINTMENTS' },
+    { key: 'confirmed', label: t('statConfirmed'), sub: t('statConfirmedSub'), value: s.confirmed, icon: 'check', to: '/admin/appointments?status=CONFIRMED', link: t('linkViewConfirmed'), perm: 'VIEW_APPOINTMENTS' },
+    { key: 'cancelled', label: t('statCancelled'), sub: t('statCancelledSub'), value: s.cancelled, icon: 'close', to: '/admin/appointments?status=CANCELLED', link: t('linkViewCancelled'), perm: 'VIEW_APPOINTMENTS' },
+  ].filter((stat) => can(stat.perm))
 })
 
 const ICONS: Record<string, string> = {
@@ -68,11 +69,11 @@ const snapshot = computed(() => {
   const d = data.value
   if (!d) return []
   return [
-    { label: t('snapshotServices'), value: d.counts.services, hint: t('snapshotServicesHint'), to: '/admin/services' },
-    { label: t('snapshotPatients'), value: d.counts.patients, hint: t('snapshotPatientsHint'), to: '/admin/patients' },
-    { label: t('snapshotUpcoming'), value: d.stats.upcoming, hint: t('snapshotUpcomingHint'), to: '/admin/calendar' },
-    { label: t('snapshotCompleted'), value: d.stats.completed, hint: t('snapshotCompletedHint'), to: '/admin/appointments?status=COMPLETED' },
-  ]
+    { label: t('snapshotServices'), value: d.counts.services, hint: t('snapshotServicesHint'), to: '/admin/services', perm: 'MANAGE_SERVICES' },
+    { label: t('snapshotPatients'), value: d.counts.patients, hint: t('snapshotPatientsHint'), to: '/admin/patients', perm: 'MANAGE_PATIENTS' },
+    { label: t('snapshotUpcoming'), value: d.stats.upcoming, hint: t('snapshotUpcomingHint'), to: '/admin/calendar', perm: 'VIEW_APPOINTMENTS' },
+    { label: t('snapshotCompleted'), value: d.stats.completed, hint: t('snapshotCompletedHint'), to: '/admin/appointments?status=COMPLETED', perm: 'VIEW_APPOINTMENTS' },
+  ].filter((row) => can(row.perm))
 })
 
 const statusKey: Record<string, string> = {
@@ -165,7 +166,7 @@ function dayLabel(day: string) {
         <article class="adm-card">
           <div class="adm-card-head">
             <h2 class="adm-card-title">{{ t('snapshot') }}</h2>
-            <NuxtLink to="/admin/patients" class="adm-btn adm-btn--sm adm-btn--pill">{{ t('patients') }}</NuxtLink>
+            <NuxtLink v-if="can('MANAGE_PATIENTS')" to="/admin/patients" class="adm-btn adm-btn--sm adm-btn--pill">{{ t('patients') }}</NuxtLink>
           </div>
           <div class="adm-card-body pt-1">
             <NuxtLink
@@ -212,7 +213,7 @@ function dayLabel(day: string) {
       <section class="adm-card mt-5">
         <div class="adm-card-head">
           <h2 class="adm-card-title">{{ t('recent') }}</h2>
-          <NuxtLink to="/admin/appointments" class="adm-btn adm-btn--sm">{{ t('allAppointments') }}</NuxtLink>
+          <NuxtLink v-if="can('VIEW_APPOINTMENTS')" to="/admin/appointments" class="adm-btn adm-btn--sm">{{ t('allAppointments') }}</NuxtLink>
         </div>
         <p v-if="data.recent.length === 0" class="adm-empty">
           {{ t('recentEmpty') }}

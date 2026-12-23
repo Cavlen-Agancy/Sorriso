@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
+definePageMeta({ layout: 'admin', middleware: 'admin-auth', perm: 'MANAGE_WORKING_HOURS' })
 
 interface WorkingHours { id: string; dayOfWeek: number; isOpen: boolean; openTime: string; closeTime: string }
 interface BreakPeriod { id: string; dayOfWeek: number; startTime: string; endTime: string; label: string | null }
