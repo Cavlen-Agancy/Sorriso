@@ -407,3 +407,15 @@
 @media (min-width: 861px) {
   .s2 { padding-bottom: var(--consent-h, 0px); }
 }
+
+/* ── Touch targets on phones: footer links, social icons, slider controls and
+   the consent buttons were under 44px, which is hard to hit with a thumb.
+   The slider dots keep their 2px look and get a 44px hit area. ── */
+@media (max-width: 900px) {
+  .s2 .site-footer li a {display: inline-flex; align-items: center; min-height: 44px;}
+  .s2 .site-footer .social a {width: 44px; height: 44px;}
+  .s2 .fs-arrow {width: 44px; height: 44px;}
+  .s2 .fs-dots {gap: 0;}
+  .s2 .fs-dot {height: 44px; padding: 21px 4px; background-clip: content-box; box-sizing: border-box;}
+  .consent-banner .btn {min-height: 44px;}
+}
