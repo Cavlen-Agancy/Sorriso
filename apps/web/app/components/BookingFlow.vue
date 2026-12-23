@@ -475,7 +475,7 @@ onMounted(loadServices)
 .bkq-cal { width: 100%; max-width: 480px; margin-inline: auto; border: 1.5px solid #E6DFCF; border-radius: 16px; background: #fff; padding: 12px 12px 14px; }
 .bkq-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .bkq-cal-title { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; font-weight: 800; color: #123A52; line-height: 1.8; }
-.bkq-cal-year { font-size: 12.5px; font-weight: 700; color: #4A5D6B; letter-spacing: .01em; }
+.bkq-cal-year { font-family: 'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif; font-size: 12.5px; font-weight: 700; color: #4A5D6B; letter-spacing: .01em; }
 .bkq-cal-nav {
   width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
   border: 1.5px solid #E6DFCF; border-radius: 10px; background: #FFFCF5; color: #123A52;
