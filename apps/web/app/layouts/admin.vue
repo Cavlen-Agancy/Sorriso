@@ -51,7 +51,6 @@ const NAV: NavGroup[] = [
       { to: '/admin/services', label: 'navServices', icon: 'tooth', perm: 'MANAGE_SERVICES' },
       { to: '/admin/availability', label: 'navHours', icon: 'clock', perm: 'MANAGE_WORKING_HOURS' },
       { to: '/admin/staff', label: 'navStaff', icon: 'shield', perm: 'MANAGE_STAFF' },
-      { to: '/admin/marketing', label: 'navMarketing', icon: 'megaphone', perm: 'MANAGE_MARKETING' },
     ],
   },
 ]

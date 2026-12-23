@@ -30,7 +30,9 @@ async function load() {
     roles.value = r.roles
     // The audit log page was removed from the dashboard, so its permission is
     // no longer offered here. The API keeps enforcing it.
-    allPermissions.value = r.permissions.filter((permission) => permission !== 'VIEW_AUDIT_LOGS')
+    allPermissions.value = r.permissions.filter(
+      (permission) => permission !== 'VIEW_AUDIT_LOGS' && permission !== 'MANAGE_MARKETING',
+    )
   } catch (err) {
     error.value = errorText(err)
   } finally {
