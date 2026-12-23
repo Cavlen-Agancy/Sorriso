@@ -31,7 +31,7 @@ interface WorkingHourDto {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, serviceName, num } = useAdminI18n()
+const { t, locale: adminLocale, serviceName, num, formatDay } = useAdminI18n()
 const { can } = useAdminAuth()
 
 const tz = 'Africa/Cairo'
@@ -377,11 +377,7 @@ function openCreate(dateKey: string, minutes: number) {
 }
 
 /** Display values for the create form: Arabic-Indic digits and Arabic order, ISO kept underneath. */
-const dateDisplay = computed(() => {
-  if (!draft.value) return ''
-  return new Intl.DateTimeFormat(localeTag.value, { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(`${draft.value.date}T12:00:00Z`))
-})
+const dateDisplay = computed(() => (draft.value ? formatDay(draft.value.date) : ''))
 
 const timeDisplay = computed(() => {
   if (!draft.value) return ''

@@ -525,12 +525,47 @@ export function useAdminI18n() {
     return Number.isFinite(parsed) ? numberFormat.value.format(parsed) : String(value)
   }
 
-  function formatDate(iso: string, withTime = true): string {
-    return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
-      dateStyle: 'medium',
-      ...(withTime ? { timeStyle: 'short' } : {}),
+  /**
+   * The clinic-local calendar day of an ISO value, as digits. Arabic date styles
+   * carry right-to-left marks that flip the visual order, so the parts are put
+   * together here: one order everywhere, day/month/year, one digit style.
+   */
+  function dayParts(iso: string): { day: string; month: string; year: string } | null {
+    if (!iso) return null
+    const date = new Date(iso)
+    if (Number.isNaN(date.getTime())) return null
+    const [year, month, day] = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Africa/Cairo',
-    }).format(new Date(iso))
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(date).split('-')
+    return year && month && day ? { day, month, year } : null
+  }
+
+  /** ٢٣/١٢/٢٠٢٦ in Arabic, 23/12/2026 in English. */
+  function formatDay(iso: string): string {
+    const parts = dayParts(iso)
+    if (!parts) return ''
+    return `${num(parts.day)}/${num(parts.month)}/${num(parts.year)}`
+  }
+
+  /** ٢:٠٠ م in Arabic, 2:00 pm in English. */
+  function formatClock(iso: string): string {
+    const date = new Date(iso)
+    if (Number.isNaN(date.getTime())) return ''
+    return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Africa/Cairo',
+    }).format(date)
+  }
+
+  function formatDate(iso: string, withTime = true): string {
+    const day = formatDay(iso)
+    if (!day) return ''
+    return withTime ? `${day}، ${formatClock(iso)}` : day
   }
 
   /** Service names are bilingual in the database; show the one that matches the UI. */
@@ -539,5 +574,5 @@ export function useAdminI18n() {
     return locale.value === 'ar' ? service.nameAr || service.nameEn || '' : service.nameEn || service.nameAr || ''
   }
 
-  return { locale, dir, t, setLocale, formatDate, serviceName, numberFormat, num }
+  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, numberFormat, num }
 }

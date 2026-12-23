@@ -32,6 +32,8 @@ const selectedServiceId = ref<string>('')
 const selectedDate = ref<string>('')
 const selectedSlot = ref<string>('')
 const monthDays = ref<DayDto[]>([])
+const viewMonth = ref<string>(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit' }).format(new Date()))
+const monthLoading = ref(false)
 const slots = ref<SlotDto[]>([])
 const slotsLoading = ref(false)
 const dayClosed = ref(false)
@@ -91,38 +93,56 @@ function addDaysIso(iso: string, days: number): string {
   return date.toISOString().slice(0, 10)
 }
 
-interface StripDay { date: string; isOpen: boolean; count: number }
-interface StripGroup { month: string; label: string; days: StripDay[] }
+const WEEKDAYS: Record<string, string[]> = {
+  ar: ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'],
+  en: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+}
+const weekdayHeads = computed(() => WEEKDAYS[locale.value] ?? WEEKDAYS.en)
 
-/** Fourteen days from today, grouped under the month they belong to. */
-const stripGroups = computed<StripGroup[]>(() => {
+interface CalCell { date: string; inMonth: boolean; isOpen: boolean; count: number; isToday: boolean; isPast: boolean }
+
+/** The visible month as a six-week grid, so the height never jumps between months. */
+const calendarCells = computed<CalCell[]>(() => {
+  const [year, month] = viewMonth.value.split('-').map(Number)
+  const first = new Date(Date.UTC(year as number, (month as number) - 1, 1, 12))
+  const offset = first.getUTCDay()
+  const today = todayIso()
   const byDate = new Map(monthDays.value.map((d) => [d.date, d]))
-  const start = todayIso()
-  const groups: StripGroup[] = []
-  for (let index = 0; index < 14; index += 1) {
-    const date = addDaysIso(start, index)
-    const month = date.slice(0, 7)
-    let group = groups.find((entry) => entry.month === month)
-    if (!group) {
-      group = { month, label: monthLabel(date), days: [] }
-      groups.push(group)
-    }
-    const info = byDate.get(date)
-    group.days.push({ date, isOpen: info?.isOpen ?? false, count: info?.availableCount ?? 0 })
+  const cells: CalCell[] = []
+  for (let index = 0; index < 42; index += 1) {
+    const date = new Date(first)
+    date.setUTCDate(date.getUTCDate() + index - offset)
+    const iso = date.toISOString().slice(0, 10)
+    const info = byDate.get(iso)
+    cells.push({
+      date: iso,
+      inMonth: iso.slice(0, 7) === viewMonth.value,
+      isOpen: info?.isOpen ?? false,
+      count: info?.availableCount ?? 0,
+      isToday: iso === today,
+      isPast: iso < today,
+    })
   }
-  return groups
+  return cells
 })
 
-function monthLabel(iso: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+const monthTitle = computed(() => {
+  const [year, month] = viewMonth.value.split('-').map(Number)
+  const name = new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
     month: 'long',
-    year: 'numeric',
-    timeZone: clinicTz,
-  }).format(new Date(`${iso}T12:00:00Z`))
-}
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year as number, (month as number) - 1, 1, 12)))
+  return `${name} ${num(year as number)}`
+})
 
-function dayLabel(iso: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', timeZone: clinicTz }).format(new Date(`${iso}T12:00:00Z`))
+const canGoPrev = computed(() => viewMonth.value > todayIso().slice(0, 7))
+const canGoNext = computed(() => viewMonth.value < addDaysIso(todayIso(), 90).slice(0, 7))
+
+function shiftMonth(direction: number) {
+  const [year, month] = viewMonth.value.split('-').map(Number)
+  const next = new Date(Date.UTC(year as number, (month as number) - 1 + direction, 1, 12))
+  viewMonth.value = next.toISOString().slice(0, 7)
+  loadMonth()
 }
 
 function dayNumber(iso: string) {
@@ -148,20 +168,15 @@ async function loadServices() {
 
 async function loadMonth() {
   if (!selectedServiceId.value) return
-  const month = todayIso().slice(0, 7)
-  const data = await api.get<{ days: DayDto[] }>('/public/availability/month', {
-    serviceId: selectedServiceId.value,
-    month,
-  })
-  const nextMonth = addDaysIso(todayIso(), 20).slice(0, 7)
-  if (nextMonth !== month) {
-    const second = await api.get<{ days: DayDto[] }>('/public/availability/month', {
+  monthLoading.value = true
+  try {
+    const data = await api.get<{ days: DayDto[] }>('/public/availability/month', {
       serviceId: selectedServiceId.value,
-      month: nextMonth,
+      month: viewMonth.value,
     })
-    monthDays.value = [...data.days, ...second.days]
-  } else {
     monthDays.value = data.days
+  } finally {
+    monthLoading.value = false
   }
 }
 
@@ -184,6 +199,7 @@ async function onServiceChange() {
   selectedDate.value = ''
   selectedSlot.value = ''
   slots.value = []
+  viewMonth.value = todayIso().slice(0, 7)
   await loadMonth()
 }
 
@@ -323,25 +339,38 @@ onMounted(loadServices)
         <div class="bkq-group">
           <h2 class="bkq-q">{{ t('book.day_q') }} *</h2>
           <p v-if="!selectedServiceId" class="bkq-hint">{{ t('book.pick_service_first') }}</p>
-          <div v-else class="bkq-days">
-            <div v-for="group in stripGroups" :key="group.month" class="bkq-monthgroup">
-              <p class="bkq-month">{{ group.label }}</p>
-              <div class="bkq-daygrid">
-                <button
-                  v-for="day in group.days"
-                  :key="day.date"
-                  type="button"
-                  class="bkq-day"
-                  :class="{ 'is-selected': selectedDate === day.date }"
-                  :disabled="!day.isOpen || day.count === 0"
-                  @click="chooseDay(day)"
-                >
-                  <span>{{ dayLabel(day.date) }}</span>
-                  <b>{{ dayNumber(day.date) }}</b>
-                  <small v-if="!day.isOpen || day.count === 0">—</small>
-                </button>
-              </div>
+          <div v-else class="bkq-cal">
+            <div class="bkq-cal-head">
+              <button type="button" class="bkq-cal-nav" :disabled="!canGoPrev" :aria-label="t('book.prevMonth')" @click="shiftMonth(-1)">
+                {{ locale === 'ar' ? '›' : '‹' }}
+              </button>
+              <p class="bkq-cal-title">{{ monthTitle }}</p>
+              <button type="button" class="bkq-cal-nav" :disabled="!canGoNext" :aria-label="t('book.nextMonth')" @click="shiftMonth(1)">
+                {{ locale === 'ar' ? '‹' : '›' }}
+              </button>
             </div>
+            <div class="bkq-cal-dow">
+              <span v-for="(head, index) in weekdayHeads" :key="index">{{ head }}</span>
+            </div>
+            <div class="bkq-cal-grid">
+              <button
+                v-for="cell in calendarCells"
+                :key="cell.date"
+                type="button"
+                class="bkq-cal-day"
+                :class="{
+                  'is-outside': !cell.inMonth,
+                  'is-closed': cell.inMonth && (!cell.isOpen || cell.count === 0 || cell.isPast),
+                  'is-today': cell.isToday,
+                  'is-selected': selectedDate === cell.date,
+                }"
+                :disabled="!cell.inMonth || !cell.isOpen || cell.count === 0 || cell.isPast"
+                @click="chooseDay(cell)"
+              >
+                {{ dayNumber(cell.date) }}
+              </button>
+            </div>
+            <p v-if="monthLoading" class="bkq-hint">…</p>
           </div>
         </div>
 
@@ -439,25 +468,29 @@ onMounted(loadServices)
 .bkq-q { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: #0F2330; }
 .bkq-hint { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #4A5D6B; }
 
-.bkq-days { display: flex; flex-direction: column; gap: 14px; }
-.bkq-month {
-  display: flex; align-items: center; gap: 10px; margin: 0 0 8px;
-  font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #246C95; line-height: 1.8;
+.bkq-cal { border: 1.5px solid #E6DFCF; border-radius: 16px; background: #fff; padding: 12px 12px 14px; }
+.bkq-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.bkq-cal-title { margin: 0; font-size: 14px; font-weight: 800; color: #123A52; line-height: 1.6; }
+.bkq-cal-nav {
+  width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid #E6DFCF; border-radius: 10px; background: #FFFCF5; color: #123A52;
+  font: inherit; font-size: 16px; font-weight: 800; line-height: 1; cursor: pointer;
 }
-.bkq-month::after { content: ''; flex: 1; height: 1px; background: #E6DFCF; }
-.bkq-daygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
-.bkq-day {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 66px; padding: 8px 4px; border: 1.5px solid #E6DFCF; border-radius: 12px;
-  background: #fff; color: #0F2330; cursor: pointer; transition: border-color .15s, background .15s;
+.bkq-cal-nav:hover:not(:disabled) { border-color: #246C95; }
+.bkq-cal-nav:disabled { opacity: .35; cursor: not-allowed; }
+.bkq-cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
+.bkq-cal-dow span { text-align: center; font-size: 10.5px; font-weight: 700; color: #4A5D6B; }
+.bkq-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.bkq-cal-day {
+  aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid transparent; border-radius: 10px; background: transparent;
+  font: inherit; font-size: 13px; font-weight: 700; color: #0F2330; cursor: pointer;
 }
-.bkq-day span { font-size: 10.5px; font-weight: 700; color: #4A5D6B; }
-.bkq-day b { font-size: 15px; font-weight: 800; }
-.bkq-day small { font-size: 10px; color: #246C95; }
-.bkq-day:hover:not(:disabled) { border-color: #246C95; }
-.bkq-day.is-selected { background: #123A52; border-color: #123A52; }
-.bkq-day.is-selected span, .bkq-day.is-selected b, .bkq-day.is-selected small { color: #FFFCF5; }
-.bkq-day:disabled { opacity: .42; cursor: not-allowed; }
+.bkq-cal-day:hover:not(:disabled) { border-color: #246C95; background: #F6F0E3; }
+.bkq-cal-day.is-outside { visibility: hidden; }
+.bkq-cal-day.is-closed { color: #B9B3A4; cursor: not-allowed; }
+.bkq-cal-day.is-today { border-color: #246C95; }
+.bkq-cal-day.is-selected { background: #123A52; border-color: #123A52; color: #FFFCF5; }
 
 .bkq-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
 .bkq-slot {
@@ -497,7 +530,8 @@ onMounted(loadServices)
 
 @media (max-width: 640px) {
   .bkq-row { grid-template-columns: 1fr; }
-  .bkq-daygrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bkq-cal { padding: 10px 8px 12px; }
+  .bkq-cal-day { font-size: 12.5px; border-radius: 9px; }
   .bkq-card { border-radius: 18px; }
 }
 </style>

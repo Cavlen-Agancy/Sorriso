@@ -1580,6 +1580,8 @@
         "h1": "Visit the clinic"
       },
       "book": {
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
         "title": "Book an appointment · Sorriso Dental Clinics",
         "kicker": "Booking",
         "h1": "Book your appointment"

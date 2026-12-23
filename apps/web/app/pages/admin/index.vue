@@ -19,7 +19,7 @@ interface Overview {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, formatDay, serviceName, num } = useAdminI18n()
 const { can } = useAdminAuth()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
@@ -114,7 +114,7 @@ function dayLabel(day: string) {
       <div>
         <h1 class="adm-page-title">{{ t('overviewTitle') }}</h1>
         <p class="adm-page-sub">
-          {{ t('overviewSub') }}<template v-if="data"> · {{ data.today }}</template>
+          {{ t('overviewSub') }}<template v-if="data"> · {{ formatDay(data.today) }}</template>
         </p>
       </div>
       <div class="adm-page-actions">

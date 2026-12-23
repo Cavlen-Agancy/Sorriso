@@ -23,22 +23,10 @@ const emit = defineEmits<{
   (event: 'change', value: string): void
 }>()
 
-const { locale } = useAdminI18n()
+const { formatDay } = useAdminI18n()
 const native = ref<HTMLInputElement | null>(null)
-const localeTag = computed(() => (locale.value === 'ar' ? 'ar-EG' : 'en-GB'))
 
-const display = computed(() => {
-  const iso = (props.modelValue || '').slice(0, 10)
-  if (!iso) return props.placeholder || ''
-  const [year, month, day] = iso.split('-').map(Number)
-  if (!year || !month || !day) return props.placeholder || ''
-  return new Intl.DateTimeFormat(localeTag.value, {
-    day: 'numeric',
-    month: 'numeric',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(year, month - 1, day, 12)))
-})
+const display = computed(() => (props.modelValue ? formatDay(props.modelValue) : props.placeholder || ''))
 
 function openNative() {
   const input = native.value
