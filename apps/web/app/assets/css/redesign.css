@@ -413,7 +413,7 @@
    The slider dots keep their 2px look and get a 44px hit area. ── */
 @media (max-width: 900px) {
   .s2 .site-footer li a {display: inline-flex; align-items: center; min-height: 44px;}
-  .s2 .site-footer .social a {width: 44px; height: 44px;}
+  .s2 .socials a {width: 44px; height: 44px;}
   .s2 .fs-arrow {width: 44px; height: 44px;}
   .s2 .fs-dots {gap: 0;}
   .s2 .fs-dot {height: 44px; padding: 21px 4px; background-clip: content-box; box-sizing: border-box;}
