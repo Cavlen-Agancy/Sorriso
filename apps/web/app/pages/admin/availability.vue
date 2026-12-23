@@ -200,15 +200,18 @@ onMounted(load)
     <template v-else>
       <section class="adm-card p-4">
         <h2 class="mb-3 font-bold">{{ t('avHours') }}</h2>
-        <div class="space-y-2">
-          <div v-for="day in hours" :key="day.dayOfWeek" class="flex flex-wrap items-center gap-3 border-b border-[#E2E8EB] pb-2 last:border-0">
-            <label class="flex w-32 items-center gap-2 text-sm font-semibold">
-              <input v-model="day.isOpen" type="checkbox" :disabled="!canEdit"> {{ DAYS[day.dayOfWeek] }}
+        <div class="av-days">
+          <div v-for="day in hours" :key="day.dayOfWeek" class="av-day" :class="{ 'is-closed': !day.isOpen }">
+            <label class="av-day__head">
+              <input v-model="day.isOpen" type="checkbox" :disabled="!canEdit">
+              <span>{{ DAYS[day.dayOfWeek] }}</span>
             </label>
-            <AdminTimeField v-model="day.openTime" class="!w-32" :label="t('avOpens')" :disabled="!canEdit || !day.isOpen" />
-            <span class="adm-page-sub">{{ t('avTo') }}</span>
-            <AdminTimeField v-model="day.closeTime" class="!w-32" :label="t('avCloses')" :disabled="!canEdit || !day.isOpen" />
-            <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs" @click="saveDay(day)">{{ t('avSave') }}</button>
+            <div class="av-day__times">
+              <AdminTimeField v-model="day.openTime" class="!w-[122px]" :label="t('avOpens')" :disabled="!canEdit || !day.isOpen" />
+              <span class="av-day__to">{{ t('avTo') }}</span>
+              <AdminTimeField v-model="day.closeTime" class="!w-[122px]" :label="t('avCloses')" :disabled="!canEdit || !day.isOpen" />
+              <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs av-day__save" @click="saveDay(day)">{{ t('avSave') }}</button>
+            </div>
           </div>
         </div>
       </section>

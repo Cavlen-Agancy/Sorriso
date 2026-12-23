@@ -345,3 +345,28 @@
   .adm-table td > * { text-align: end; }
   .adm-table td[data-label=""] > * { text-align: end; }
 }
+
+/* ---------------------------------------------------------------- working hours
+   One card per day: the day and its checkbox on the first line, the two times
+   and Save on the second. At 390 the old single row wrapped into a ragged
+   two lines with "to" hanging off the end. */
+.av-days { display: grid; gap: 10px; }
+.av-day {
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--adm-surface);
+}
+.av-day.is-closed { background: var(--adm-canvas); }
+.av-day__head {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14.5px; font-weight: 600; color: var(--adm-ink);
+  margin-bottom: 10px;
+}
+.av-day.is-closed .av-day__head { color: var(--adm-muted); }
+.av-day__times { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.av-day__to { font-size: 13px; color: var(--adm-muted); }
+.av-day__save { margin-inline-start: auto; }
+@media (max-width: 480px) {
+  .av-day__save { margin-inline-start: 0; width: 100%; justify-content: center; }
+}
