@@ -110,6 +110,10 @@ const MESSAGES = {
     apTo: 'إلى',
     apAny: 'الكل',
     apAnyDate: 'أي تاريخ',
+    roleOwner: 'المالك',
+    roleAdmin: 'مدير',
+    roleManager: 'مشرف',
+    roleReceptionist: 'استقبال',
     errValidation: 'بعض البيانات ناقصة أو غير صحيحة.',
     errUnauthorized: 'انتهت الجلسة. سجّل الدخول من جديد.',
     errForbidden: 'لا تملك صلاحية لهذا الإجراء.',
@@ -367,6 +371,10 @@ const MESSAGES = {
     apTo: 'To',
     apAny: 'Any',
     apAnyDate: 'Any date',
+    roleOwner: 'Owner',
+    roleAdmin: 'Admin',
+    roleManager: 'Manager',
+    roleReceptionist: 'Receptionist',
     errValidation: 'Some details are missing or invalid.',
     errUnauthorized: 'Your session ended. Please sign in again.',
     errForbidden: 'You do not have permission for this action.',
@@ -638,6 +646,19 @@ export function useAdminI18n() {
     429: 'errRateLimited',
   }
 
+  const ROLE_KEYS: Record<string, Key> = {
+    OWNER: 'roleOwner',
+    ADMIN: 'roleAdmin',
+    MANAGER: 'roleManager',
+    RECEPTIONIST: 'roleReceptionist',
+  }
+
+  /** Built-in role codes read as words in the dashboard's language. */
+  function roleName(name: string | null | undefined): string {
+    const key = name ? ROLE_KEYS[name] : undefined
+    return key ? t(key) : (name ?? '')
+  }
+
   function errorText(error: unknown): string {
     const err = error as { code?: string; status?: number; message?: string } | null
     const byCode = err?.code ? ERROR_KEYS[err.code] : undefined
@@ -651,7 +672,7 @@ export function useAdminI18n() {
   function formatDate(iso: string, withTime = true): string {
     const day = formatDay(iso)
     if (!day) return ''
-    return withTime ? `${day}، ${formatClock(iso)}` : day
+    return withTime ? `${day}${locale.value === 'ar' ? '،' : ','} ${formatClock(iso)}` : day
   }
 
   /** Service names are bilingual in the database; show the one that matches the UI. */
@@ -660,5 +681,5 @@ export function useAdminI18n() {
     return locale.value === 'ar' ? service.nameAr || service.nameEn || '' : service.nameEn || service.nameAr || ''
   }
 
-  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, numberFormat, num, yearDigits, errorText }
+  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, roleName, numberFormat, num, yearDigits, errorText }
 }

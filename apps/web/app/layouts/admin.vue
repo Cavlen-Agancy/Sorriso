@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { user, logout, can } = useAdminAuth()
-const { locale, dir, t, setLocale } = useAdminI18n()
+const { locale, dir, t, setLocale, roleName } = useAdminI18n()
 const route = useRoute()
 
 // The document follows the dashboard language too, not just the wrapper.
@@ -112,7 +112,7 @@ watch(() => route.path, () => { open.value = false })
         <div class="adm-sidebar-foot">
           <div class="adm-user-card">
             <strong>{{ user?.fullName ?? 'Sorriso Owner' }}</strong>
-            <p>{{ user?.roleName ?? 'OWNER' }}</p>
+            <p>{{ roleName(user?.roleName) }}</p>
             <button class="adm-btn adm-btn--sm adm-btn--ghost mt-3 w-full justify-start" type="button" @click="logout">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path :d="icon('logout')" />

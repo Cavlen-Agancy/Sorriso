@@ -5,7 +5,7 @@ interface RoleRow { id: string; name: string; description: string | null; isSyst
 interface UserRow { id: string; email: string; fullName: string; isActive: boolean; lastLoginAt: string | null; role: { id: string; name: string } }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, num, errorText } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, num, errorText, roleName } = useAdminI18n()
 const { can, user: me } = useAdminAuth()
 
 const users = ref<UserRow[]>([])
@@ -135,7 +135,7 @@ onMounted(load)
           <tr v-for="row in users" :key="row.id">
             <td class="font-semibold">{{ row.fullName }}</td>
             <td dir="ltr">{{ row.email }}</td>
-            <td>{{ row.role.name }}</td>
+            <td>{{ roleName(row.role.name) }}</td>
             <td class="text-xs adm-muted">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
             <td>
               <span class="adm-badge" :class="row.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
@@ -162,7 +162,7 @@ onMounted(load)
       </div>
       <ul class="space-y-2 text-sm">
         <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b border-[#E2E8EB] pb-2 last:border-0">
-          <span class="font-semibold">{{ role.name }}</span>
+          <span class="font-semibold">{{ roleName(role.name) }}</span>
           <span class="text-xs adm-muted">{{ num(role.userCount) }} {{ t('stStaffWord') }} · {{ num(role.permissions.length) }} {{ t('stPermWord') }}</span>
           <span v-if="role.isSystem" class="adm-badge bg-[#F5F8F9] adm-muted">{{ t('stBuiltIn') }}</span>
           <div class="ms-auto flex gap-1">
@@ -185,7 +185,7 @@ onMounted(load)
         <input v-model="editingUser.password" class="adm-input mb-3" type="password" :required="!editingUser.id" minlength="10">
         <label class="adm-label">{{ t('stRole') }}</label>
         <select v-model="editingUser.role" class="adm-input mb-3">
-          <option v-for="role in roles" :key="role.id" :value="{ id: role.id, name: role.name }">{{ role.name }}</option>
+          <option v-for="role in roles" :key="role.id" :value="{ id: role.id, name: role.name }">{{ roleName(role.name) }}</option>
         </select>
         <label class="mb-3 flex items-center gap-2 text-sm font-semibold">
           <input v-model="editingUser.isActive" type="checkbox"> Active
