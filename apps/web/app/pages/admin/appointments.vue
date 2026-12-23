@@ -230,11 +230,11 @@ onMounted(async () => {
       </div>
       <div>
         <label class="adm-label" for="from">{{ t('apFrom') }}</label>
-        <input id="from" v-model="filters.from" class="adm-input" type="date">
+        <AdminDateField input-id="from" v-model="filters.from" :label="t('apFrom')" :placeholder="t('apAnyDate')" />
       </div>
       <div>
         <label class="adm-label" for="to">{{ t('apTo') }}</label>
-        <input id="to" v-model="filters.to" class="adm-input" type="date">
+        <AdminDateField input-id="to" v-model="filters.to" :label="t('apTo')" :placeholder="t('apAnyDate')" />
       </div>
       <div class="flex items-end gap-2 md:col-span-6">
         <button class="adm-btn adm-btn--primary" type="submit">{{ t('apApply') }}</button>
@@ -313,11 +313,11 @@ onMounted(async () => {
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="adm-label" for="d">{{ t('apDate') }}</label>
-                <input id="d" v-model="editDate" class="adm-input" type="date">
+                <AdminDateField input-id="d" v-model="editDate" :label="t('apDate')" />
               </div>
               <div>
                 <label class="adm-label" for="t">{{ t('apTime') }}</label>
-                <input id="t" v-model="editTime" class="adm-input" type="time" step="900">
+                <AdminTimeField input-id="t" v-model="editTime" :label="t('apTime')" step="900" />
               </div>
               <div class="col-span-2">
                 <label class="adm-label" for="sv">{{ t('apService') }}</label>

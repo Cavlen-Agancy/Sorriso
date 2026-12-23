@@ -26,6 +26,35 @@ const WEEKDAYS: Record<string, string[]> = {
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
 }
 const DAYS = computed(() => WEEKDAYS[adminLocale.value] ?? WEEKDAYS.en)
+const dateLocale = computed(() => (adminLocale.value === 'ar' ? 'ar-EG' : 'en-GB'))
+
+/** A calendar day as the dashboard language writes it; the value stays ISO underneath. */
+function dayDate(iso: string): string {
+  const [year, month, day] = iso.slice(0, 10).split('-').map(Number)
+  if (!year || !month || !day) return iso.slice(0, 10)
+  return new Intl.DateTimeFormat(dateLocale.value, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(year, month - 1, day, 12)))
+}
+
+/** An instant in clinic time, dashboard language. */
+function moment(iso: string): string {
+  return new Intl.DateTimeFormat(dateLocale.value, {
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'Africa/Cairo',
+  }).format(new Date(iso))
+}
+
+/** A stored "HH:mm" as 12-hour text. */
+function clock(value: string): string {
+  const [hour, minute] = value.slice(0, 5).split(':').map(Number)
+  if (Number.isNaN(hour)) return value
+  return new Intl.DateTimeFormat(dateLocale.value, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' })
+    .format(new Date(Date.UTC(2026, 0, 1, hour as number, (minute as number) || 0)))
+}
+
 
 const hours = ref<WorkingHours[]>([])
 const breaks = ref<BreakPeriod[]>([])
@@ -38,7 +67,7 @@ const notice = ref('')
 
 const newBreak = reactive({ dayOfWeek: 1, startTime: '16:00', endTime: '16:30', label: '' })
 const newHoliday = reactive({ date: '', nameAr: '', nameEn: '' })
-const newClosed = reactive({ startsAt: '', endsAt: '', reason: '' })
+const newClosed = reactive({ startDate: '', startTime: '', endDate: '', endTime: '', reason: '' })
 
 async function load() {
   loading.value = true
@@ -117,14 +146,20 @@ async function removeHoliday(id: string) {
 }
 
 async function addClosed() {
+  if (!newClosed.startDate || !newClosed.startTime || !newClosed.endDate || !newClosed.endTime) {
+    error.value = t('avClosureNeeds')
+    return
+  }
   try {
     await api.post('/admin/availability/closed-periods', {
-      startsAt: new Date(`${newClosed.startsAt}:00+02:00`).toISOString(),
-      endsAt: new Date(`${newClosed.endsAt}:00+02:00`).toISOString(),
+      startsAt: new Date(`${newClosed.startDate}T${newClosed.startTime}:00+02:00`).toISOString(),
+      endsAt: new Date(`${newClosed.endDate}T${newClosed.endTime}:00+02:00`).toISOString(),
       reason: newClosed.reason || null,
     })
-    newClosed.startsAt = ''
-    newClosed.endsAt = ''
+    newClosed.startDate = ''
+    newClosed.startTime = ''
+    newClosed.endDate = ''
+    newClosed.endTime = ''
     newClosed.reason = ''
     await load()
   } catch (err) {
@@ -170,9 +205,9 @@ onMounted(load)
             <label class="flex w-32 items-center gap-2 text-sm font-semibold">
               <input v-model="day.isOpen" type="checkbox" :disabled="!canEdit"> {{ DAYS[day.dayOfWeek] }}
             </label>
-            <input v-model="day.openTime" class="adm-input !w-28" type="time" :disabled="!canEdit || !day.isOpen">
-            <span class="adm-page-sub">to</span>
-            <input v-model="day.closeTime" class="adm-input !w-28" type="time" :disabled="!canEdit || !day.isOpen">
+            <AdminTimeField v-model="day.openTime" class="!w-32" :label="t('avOpens')" :disabled="!canEdit || !day.isOpen" />
+            <span class="adm-page-sub">{{ t('avTo') }}</span>
+            <AdminTimeField v-model="day.closeTime" class="!w-32" :label="t('avCloses')" :disabled="!canEdit || !day.isOpen" />
             <button v-if="canEdit" class="adm-btn !px-2.5 !py-1 text-xs" @click="saveDay(day)">{{ t('avSave') }}</button>
           </div>
         </div>
@@ -183,7 +218,7 @@ onMounted(load)
         <ul class="mb-3 space-y-1 text-sm">
           <li v-for="row in breaks" :key="row.id" class="flex items-center gap-2">
             <span class="font-semibold">{{ DAYS[row.dayOfWeek] }}</span>
-            <span>{{ row.startTime }}–{{ row.endTime }}</span>
+            <span>{{ clock(row.startTime) }} – {{ clock(row.endTime) }}</span>
             <span v-if="row.label" class="adm-muted">· {{ row.label }}</span>
             <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeBreak(row.id)">{{ t('avRemove') }}</button>
           </li>
@@ -193,8 +228,8 @@ onMounted(load)
           <select v-model="newBreak.dayOfWeek" class="adm-input !w-36">
             <option v-for="(day, index) in DAYS" :key="day" :value="index">{{ day }}</option>
           </select>
-          <input v-model="newBreak.startTime" class="adm-input !w-28" type="time">
-          <input v-model="newBreak.endTime" class="adm-input !w-28" type="time">
+          <AdminTimeField v-model="newBreak.startTime" class="!w-32" :label="t('avBreakFrom')" />
+          <AdminTimeField v-model="newBreak.endTime" class="!w-32" :label="t('avBreakTo')" />
           <input v-model="newBreak.label" class="adm-input !w-40" :placeholder="t('avLabelOptional')">
           <button class="adm-btn adm-btn--primary" @click="addBreak">{{ t('avAddBreak') }}</button>
         </div>
@@ -204,14 +239,14 @@ onMounted(load)
         <h2 class="mb-3 font-bold">{{ t('avHolidays') }}</h2>
         <ul class="mb-3 space-y-1 text-sm">
           <li v-for="row in holidays" :key="row.id" class="flex items-center gap-2">
-            <span class="font-semibold">{{ row.date.slice(0, 10) }}</span>
+            <span class="font-semibold">{{ dayDate(row.date) }}</span>
             <span>{{ row.nameEn }}</span>
             <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeHoliday(row.id)">{{ t('avRemove') }}</button>
           </li>
           <li v-if="holidays.length === 0" class="adm-muted">{{ t('avNoHolidays') }}</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
-          <input v-model="newHoliday.date" class="adm-input !w-40" type="date">
+          <AdminDateField v-model="newHoliday.date" class="!w-48" :label="t('avHolidayDate')" :placeholder="t('avPickDate')" />
           <input v-model="newHoliday.nameAr" class="adm-input !w-40" :placeholder="t('avNameAr')">
           <input v-model="newHoliday.nameEn" class="adm-input !w-40" :placeholder="t('avNameEn')">
           <button class="adm-btn adm-btn--primary" @click="addHoliday">{{ t('avAddHoliday') }}</button>
@@ -222,16 +257,21 @@ onMounted(load)
         <h2 class="mb-3 font-bold">{{ t('avClosures') }}</h2>
         <ul class="mb-3 space-y-1 text-sm">
           <li v-for="row in closed" :key="row.id" class="flex items-center gap-2">
-            <span class="font-semibold">{{ new Date(row.startsAt).toLocaleString() }}</span>
-            <span>→ {{ new Date(row.endsAt).toLocaleString() }}</span>
+            <span class="font-semibold">{{ moment(row.startsAt) }}</span>
+            <span>← {{ moment(row.endsAt) }}</span>
             <span v-if="row.reason" class="adm-muted">· {{ row.reason }}</span>
             <button v-if="canEdit" class="adm-btn adm-btn--danger ms-auto !px-2 !py-0.5 text-xs" @click="removeClosed(row.id)">{{ t('avRemove') }}</button>
           </li>
           <li v-if="closed.length === 0" class="adm-muted">{{ t('avNoClosures') }}</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
-          <input v-model="newClosed.startsAt" class="adm-input !w-52" type="datetime-local">
-          <input v-model="newClosed.endsAt" class="adm-input !w-52" type="datetime-local">
+          <div class="flex flex-wrap items-end gap-2 rounded-xl border border-[#E2E8EB] p-2">
+            <AdminDateField v-model="newClosed.startDate" class="!w-44" :label="t('avFrom')" :placeholder="t('avPickDate')" />
+            <AdminTimeField v-model="newClosed.startTime" class="!w-32" :label="t('avTime')" />
+            <span class="adm-page-sub">{{ t('avTo') }}</span>
+            <AdminDateField v-model="newClosed.endDate" class="!w-44" :label="t('avTo')" :placeholder="t('avPickDate')" />
+            <AdminTimeField v-model="newClosed.endTime" class="!w-32" :label="t('avTime')" />
+          </div>
           <input v-model="newClosed.reason" class="adm-input !w-48" :placeholder="t('avReason')">
           <button class="adm-btn adm-btn--primary" @click="addClosed">{{ t('avAddClosure') }}</button>
         </div>
