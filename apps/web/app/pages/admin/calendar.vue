@@ -108,9 +108,7 @@ function clinicInstant(dateKey: string, time: string): string {
 
 /* ---------------------------------- state ---------------------------------- */
 
-// A seven-column week grid does not fit a phone, so the calendar opens on the
-// day that matters there. Wide screens keep the week.
-const view = ref<'week' | 'month' | 'day'>(typeof window !== 'undefined' && window.innerWidth < 720 ? 'day' : 'week')
+const view = ref<'week' | 'month' | 'day'>('week')
 const todayKey = ref(isoDate(new Date()))
 const cursorKey = ref(todayKey.value)
 const appointments = ref<AppointmentDto[]>([])
@@ -158,6 +156,9 @@ async function loadSupport() {
 }
 
 onMounted(() => {
+  // A seven-column week grid does not fit a phone, so the calendar opens on the
+  // day that matters there. Done after hydration so the tab and the grid agree.
+  if (window.innerWidth < 720) view.value = 'day'
   load()
   loadSupport()
 })
