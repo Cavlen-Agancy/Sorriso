@@ -231,7 +231,7 @@ function dayLabel(day: string) {
             </thead>
             <tbody>
               <tr v-for="item in data.recent" :key="item.id">
-                <td>
+                <td :data-label="t('colPatient')">
                   <div class="flex items-center gap-3">
                     <span class="adm-chip-icon">{{ item.patient.fullName.slice(0, 2).toUpperCase() }}</span>
                     <div>
@@ -240,10 +240,10 @@ function dayLabel(day: string) {
                     </div>
                   </div>
                 </td>
-                <td>{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
-                <td class="adm-num whitespace-nowrap">{{ fmt(item.startsAt) }}</td>
-                <td class="adm-muted text-[13px]">{{ item.reference }}</td>
-                <td>
+                <td :data-label="t('colService')">{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
+                <td class="adm-num whitespace-nowrap" :data-label="t('colWhen')">{{ fmt(item.startsAt) }}</td>
+                <td class="adm-muted text-[13px]" :data-label="t('colReference')">{{ item.reference }}</td>
+                <td :data-label="t('colStatus')">
                   <span class="adm-badge" :class="`adm-badge--${statusKey[item.status] ?? ''}`">
                     <span class="adm-dot" />{{ statusLabel(item.status) }}
                   </span>

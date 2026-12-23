@@ -137,16 +137,16 @@ onMounted(load)
         <thead><tr><th>{{ t('stName') }}</th><th>{{ t('stEmail') }}</th><th>{{ t('stRole') }}</th><th>{{ t('stLastLogin') }}</th><th>{{ t('stStatus') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="row in users" :key="row.id">
-            <td class="font-semibold">{{ row.fullName }}</td>
-            <td dir="ltr">{{ row.email }}</td>
-            <td>{{ roleName(row.role.name) }}</td>
-            <td class="text-xs adm-muted">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
-            <td>
+            <td class="font-semibold" :data-label="t('stName')">{{ row.fullName }}</td>
+            <td dir="ltr" :data-label="t('stEmail')">{{ row.email }}</td>
+            <td :data-label="t('stRole')">{{ roleName(row.role.name) }}</td>
+            <td class="text-xs adm-muted" :data-label="t('stLastLogin')">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
+            <td :data-label="t('stStatus')">
               <span class="adm-badge" :class="row.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
                 {{ row.isActive ? 'Active' : 'Disabled' }}
               </span>
             </td>
-            <td class="text-end">
+            <td class="text-end" data-label="">
               <button v-if="can('MANAGE_STAFF')" class="adm-btn !px-2.5 !py-1 text-xs" @click="editUser(row)">{{ t('stEdit') }}</button>
               <button
                 v-if="can('MANAGE_STAFF') && row.role.name !== 'OWNER' && row.id !== me?.id"

@@ -104,11 +104,11 @@ onMounted(load)
         <thead><tr><th>{{ t('ptName') }}</th><th>{{ t('ptPhone') }}</th><th>{{ t('ptEmail') }}</th><th>{{ t('ptVisits') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="patient in items" :key="patient.id">
-            <td class="font-semibold">{{ patient.fullName }}</td>
-            <td dir="ltr">{{ patient.phone }}</td>
-            <td dir="ltr">{{ patient.email || '—' }}</td>
-            <td>{{ num(patient.appointmentCount ?? 0) }}</td>
-            <td class="text-end"><button class="adm-btn !px-2.5 !py-1 text-xs" @click="open(patient.id)">{{ t('apOpen') }}</button></td>
+            <td class="font-semibold" :data-label="t('ptName')">{{ patient.fullName }}</td>
+            <td dir="ltr" :data-label="t('ptPhone')">{{ patient.phone }}</td>
+            <td dir="ltr" :data-label="t('ptEmail')">{{ patient.email || '—' }}</td>
+            <td :data-label="t('ptVisits')">{{ num(patient.appointmentCount ?? 0) }}</td>
+            <td class="text-end" data-label=""><button class="adm-btn !px-2.5 !py-1 text-xs" @click="open(patient.id)">{{ t('apOpen') }}</button></td>
           </tr>
         </tbody>
       </table>

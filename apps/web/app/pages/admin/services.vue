@@ -105,19 +105,19 @@ onMounted(load)
         <thead><tr><th>{{ t('svcName') }}</th><th>{{ t('svcDuration') }}</th><th>{{ t('svcPrice') }}</th><th>{{ t('svcOrder') }}</th><th>{{ t('colStatus') }}</th><th /></tr></thead>
         <tbody>
           <tr v-for="service in services" :key="service.id">
-            <td>
+            <td :data-label="t('svcName')">
               <p class="font-semibold">{{ serviceName(service) }}</p>
               <p class="text-xs adm-muted">{{ service.slug }}</p>
             </td>
-            <td>{{ num(service.durationMinutes) }} {{ t('apMin') }}</td>
-            <td>{{ service.price === null ? '—' : num(service.price) }}</td>
-            <td>{{ num(service.sortOrder) }}</td>
-            <td>
+            <td :data-label="t('svcDuration')">{{ num(service.durationMinutes) }} {{ t('apMin') }}</td>
+            <td :data-label="t('svcPrice')">{{ service.price === null ? '—' : num(service.price) }}</td>
+            <td :data-label="t('svcOrder')">{{ num(service.sortOrder) }}</td>
+            <td :data-label="t('colStatus')">
               <span class="adm-badge" :class="service.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
                 {{ service.isActive ? t('svcActive') : t('svcInactive') }}
               </span>
             </td>
-            <td class="text-end">
+            <td class="text-end" data-label="">
               <button v-if="can('MANAGE_SERVICES')" class="adm-btn !px-2.5 !py-1 text-xs" @click="edit(service)">{{ t('svcEdit') }}</button>
               <button v-if="can('MANAGE_SERVICES') && service.isActive" class="adm-btn adm-btn--danger ms-1 !px-2.5 !py-1 text-xs" @click="archive(service)">{{ t('svcDeactivate') }}</button>
             </td>

@@ -253,15 +253,15 @@ onMounted(async () => {
         </thead>
         <tbody>
           <tr v-for="item in items" :key="item.id">
-            <td class="font-mono text-xs">{{ item.reference }}</td>
-            <td>
+            <td class="font-mono text-xs" :data-label="t('colReference')">{{ item.reference }}</td>
+            <td :data-label="t('colPatient')">
               <p class="font-semibold">{{ item.patient.fullName }}</p>
               <p class="text-xs adm-muted" dir="ltr">{{ item.patient.phone }}</p>
             </td>
-            <td>{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
-            <td class="whitespace-nowrap">{{ fmt(item.startsAt) }}</td>
-            <td><span class="adm-badge" :class="statusTone[item.status]">{{ statusLabel(item.status) }}</span></td>
-            <td class="text-end">
+            <td :data-label="t('colService')">{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
+            <td class="whitespace-nowrap" :data-label="t('colWhen')">{{ fmt(item.startsAt) }}</td>
+            <td :data-label="t('colStatus')"><span class="adm-badge" :class="statusTone[item.status]">{{ statusLabel(item.status) }}</span></td>
+            <td class="text-end" data-label="">
               <button class="adm-btn !px-2.5 !py-1 text-xs" @click="openDetail(item.id)">{{ t('apOpen') }}</button>
             </td>
           </tr>
