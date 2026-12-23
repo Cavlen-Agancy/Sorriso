@@ -275,15 +275,19 @@
   .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1024px) {
-  .adm-sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 40; height: 100dvh; overflow-y: auto; transform: translateX(-100%); transition: transform .2s ease; box-shadow: 0 20px 60px -30px rgba(15,27,33,.4); }
-  .adm-sidebar.is-open { transform: translateX(0); }
+  .adm-sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 40; height: 100dvh; overflow-y: auto; transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; box-shadow: 0 20px 60px -30px rgba(15,27,33,.4); }
+  .adm-sidebar.is-open { transform: translateX(0); visibility: visible; transition: transform .2s ease, visibility 0s; }
   /* In RTL the drawer is anchored to the right edge, so "closed" means off to the right. */
   [dir="rtl"] .adm-sidebar { transform: translateX(100%); }
-  [dir="rtl"] .adm-sidebar.is-open { transform: translateX(0); }
+  [dir="rtl"] .adm-sidebar.is-open { transform: translateX(0); visibility: visible; }
   .adm-topbar { padding-inline-start: 16px; }
   .adm-main { border-radius: 0; padding: 20px 16px 28px; }
 }
 @media (max-width: 720px) {
+  /* The breadcrumb repeats the page title, and at 390 it pushed the avatar
+     past the right edge. */
+  .adm-crumbs { display: none; }
+  .adm-topbar { gap: 10px; padding-inline: 12px; }
   .adm-chart { gap: 6px; height: 170px; }
   .adm-chart-label { font-size: 10px; }
   .adm-chart-col:nth-child(even) .adm-chart-label { visibility: hidden; }
