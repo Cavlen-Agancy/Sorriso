@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 definePageMeta({ layout: 'home' })
 const { t, locale } = useI18n()
 
@@ -32,7 +33,7 @@ useSeoMeta({
             v-for="(service, index) in services"
             :id="service.slug"
             :key="service.id"
-            :to="`/booking/${service.slug}`"
+            :to="localePath(`/booking/${service.slug}`)"
             class="svc"
           >
             <span class="svc-num">{{ String(index + 1).padStart(2, '0') }}</span>

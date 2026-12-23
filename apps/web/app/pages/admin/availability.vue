@@ -17,7 +17,7 @@ interface Settings {
 }
 
 const api = useApi()
-const { t, locale: adminLocale } = useAdminI18n()
+const { t, locale: adminLocale, errorText } = useAdminI18n()
 const { can } = useAdminAuth()
 const canEdit = computed(() => can('MANAGE_WORKING_HOURS'))
 
@@ -88,7 +88,7 @@ async function load() {
     closed.value = c.closedPeriods
     settings.value = s.settings
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }
@@ -105,7 +105,7 @@ async function saveDay(day: WorkingHours) {
     notice.value = 'Saved'
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 
@@ -119,7 +119,7 @@ async function addBreak() {
     })
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 
@@ -136,7 +136,7 @@ async function addHoliday() {
     newHoliday.nameEn = ''
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 
@@ -163,7 +163,7 @@ async function addClosed() {
     newClosed.reason = ''
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 
@@ -179,7 +179,7 @@ async function saveSettings() {
     settings.value = result.settings
     notice.value = 'Settings saved'
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 

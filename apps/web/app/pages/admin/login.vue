@@ -2,6 +2,13 @@
 definePageMeta({ layout: false })
 const { login } = useAdminAuth()
 const { locale: adminLocale, dir, t, setLocale } = useAdminI18n()
+
+useHead({
+  htmlAttrs: {
+    lang: computed(() => (adminLocale.value === 'ar' ? 'ar' : 'en')),
+    dir: computed(() => dir.value),
+  },
+})
 const router = useRouter()
 
 const email = ref('')
@@ -28,7 +35,7 @@ async function submit() {
   <div class="adm flex min-h-[100dvh] items-center justify-center bg-[#F7F2E8] px-4" :dir="dir">
     <div class="w-full max-w-[400px]">
       <div class="mb-6 flex items-center justify-center gap-2">
-        <img src="/brand/logo.png" alt="Sorriso" class="h-12 w-auto">
+        <img src="/brand/logo.png" :alt="t('brand')" class="h-12 w-auto">
         <span class="adm-brand-tag">{{ t('admin') }}</span>
       </div>
       <form class="adm-card p-7" @submit.prevent="submit">

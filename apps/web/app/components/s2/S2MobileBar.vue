@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 const { t } = useI18n()
 const bar = ref<HTMLElement | null>(null)
 let observer: ResizeObserver | null = null
@@ -29,7 +30,7 @@ const contact = computed(() => copy.value?.contact ?? {})
 const triggerBooking = inject<((slug?: string) => void) | null>('homeBookingTrigger', null)
 function goBook() {
   if (triggerBooking) triggerBooking()
-  else navigateTo('/booking')
+  else navigateTo(localePath('/booking'))
 }
 </script>
 

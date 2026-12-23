@@ -1,9 +1,10 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 const { t } = useI18n()
 const triggerBooking = inject<((slug?: string) => void) | null>('homeBookingTrigger', null)
 function goBook() {
   if (triggerBooking) triggerBooking()
-  else navigateTo('/booking')
+  else navigateTo(localePath('/booking'))
 }
 </script>
 
@@ -16,7 +17,7 @@ function goBook() {
       </div>
       <div class="cta-actions">
         <a class="btn btn-primary" href="#" @click.prevent="goBook">{{ t('s2.cta') }}</a>
-        <NuxtLink class="btn btn-outline" to="/contact">{{ t('s2.navContact') }}</NuxtLink>
+        <NuxtLink class="btn btn-outline" :to="localePath('/contact')">{{ t('s2.navContact') }}</NuxtLink>
       </div>
     </div>
   </section>

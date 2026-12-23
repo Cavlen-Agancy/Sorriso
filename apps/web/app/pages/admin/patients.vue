@@ -22,7 +22,7 @@ interface HistoryRow {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, serviceName, num, errorText } = useAdminI18n()
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -50,7 +50,7 @@ async function load() {
     items.value = result.items
     total.value = result.total
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }
@@ -70,7 +70,7 @@ async function saveNotes() {
     await open(selected.value.patient.id)
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     saving.value = false
   }

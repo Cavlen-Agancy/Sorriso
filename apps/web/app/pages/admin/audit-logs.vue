@@ -14,7 +14,7 @@ interface AuditRow {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, num } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, num, errorText } = useAdminI18n()
 
 /** Internal entity type names are stable English codes; show them in the reader's language. */
 const ENTITY_LABELS: Record<string, { ar: string; en: string }> = {
@@ -55,7 +55,7 @@ async function load() {
     items.value = result.items
     total.value = result.total
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 const props = withDefaults(defineProps<{
   services?: Array<{ slug: string, title: string, desc: string }>
   limit?: number
@@ -37,7 +38,7 @@ const items = computed(() => {
         </article>
       </div>
       <div v-if="withLink" style="margin-top:40px">
-        <NuxtLink class="link-arrow" to="/services">
+        <NuxtLink class="link-arrow" :to="localePath('/services')">
           {{ t('s2.all_services') }}
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </NuxtLink>

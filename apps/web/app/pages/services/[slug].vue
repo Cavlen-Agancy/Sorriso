@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 definePageMeta({ layout: 'home' })
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -39,7 +40,7 @@ useSeoMeta({ title: () => `${title.value} | ${t('s2.brandName')}`, description: 
           </dl>
         </div>
         <div style="margin-top:24px">
-          <NuxtLink class="btn btn-primary" :to="`/booking/${service.slug}`">{{ t('s2.cta') }}</NuxtLink>
+          <NuxtLink class="btn btn-primary" :to="localePath(`/booking/${service.slug}`)">{{ t('s2.cta') }}</NuxtLink>
         </div>
       </div>
     </section>

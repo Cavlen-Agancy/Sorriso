@@ -1,12 +1,13 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const copy = useCopy()
 
 const nav = computed(() => [
-  { to: '/', label: t('s2.navHome') },
-  { to: '/about', label: t('s2.navAbout') },
-  { to: '/services', label: t('s2.navServices') },
-  { to: '/contact', label: t('s2.navContact') },
+  { to: localePath('/'), label: t('s2.navHome') },
+  { to: localePath('/about'), label: t('s2.navAbout') },
+  { to: localePath('/services'), label: t('s2.navServices') },
+  { to: localePath('/contact'), label: t('s2.navContact') },
 ])
 
 const services = computed(() => {
@@ -43,7 +44,7 @@ const address = computed(() => {
   <footer class="site-footer">
     <div class="shell footer-grid">
       <div class="footer-brand">
-        <NuxtLink class="brand" to="/">
+        <NuxtLink class="brand" :to="localePath('/')">
           <img class="logo__img" src="/brand/logo.png" :alt="t('s2.brandName')" width="354" height="96" decoding="async">
         </NuxtLink>
         <p>{{ t('s2.footer_blurb') }}</p>
@@ -65,7 +66,7 @@ const address = computed(() => {
       <div class="footer-col--links">
         <h4>{{ t('s2.footer_services') }}</h4>
         <ul>
-          <li v-for="s in services" :key="s.slug"><NuxtLink :to="`/services#${s.slug}`">{{ s.title }}</NuxtLink></li>
+          <li v-for="s in services" :key="s.slug"><NuxtLink :to="`${localePath('/services')}#${s.slug}`">{{ s.title }}</NuxtLink></li>
         </ul>
       </div>
       <div class="footer-col--contact">

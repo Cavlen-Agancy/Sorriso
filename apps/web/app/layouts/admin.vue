@@ -3,6 +3,14 @@ const { user, logout, can } = useAdminAuth()
 const { locale, dir, t, setLocale } = useAdminI18n()
 const route = useRoute()
 
+// The document follows the dashboard language too, not just the wrapper.
+useHead({
+  htmlAttrs: {
+    lang: computed(() => (locale.value === 'ar' ? 'ar' : 'en')),
+    dir: computed(() => dir.value),
+  },
+})
+
 interface NavItem { to: string; label: string; icon: string; perm: string }
 interface NavGroup { label: string; items: NavItem[] }
 
@@ -117,7 +125,7 @@ watch(() => route.path, () => { open.value = false })
 
       <div class="adm-main-col">
         <header class="adm-topbar">
-          <button class="adm-icon-btn lg:hidden" type="button" aria-label="Menu" @click="open = !open">
+          <button class="adm-icon-btn lg:hidden" type="button" :aria-label="t('menu')" @click="open = !open">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
               <path :d="icon('menu')" />
             </svg>

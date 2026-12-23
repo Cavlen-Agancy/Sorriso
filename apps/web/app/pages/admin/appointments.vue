@@ -31,7 +31,7 @@ interface HistoryRow {
 interface ServiceDto { id: string; nameAr: string; nameEn: string; durationMinutes: number }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, serviceName, num } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, serviceName, num, errorText } = useAdminI18n()
 const { locale } = useI18n()
 const { can } = useAdminAuth()
 const route = useRoute()
@@ -110,7 +110,7 @@ async function load() {
     items.value = result.items
     total.value = result.total
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }
@@ -151,7 +151,7 @@ async function openDetail(id: string) {
     editNotes.value = result.appointment.internalNotes ?? ''
     editReason.value = ''
   } catch (err) {
-    actionError.value = (err as Error).message
+    actionError.value = errorText(err)
   } finally {
     detailLoading.value = false
   }
@@ -166,7 +166,7 @@ async function changeStatus(status: string) {
     await openDetail(selected.value.id)
     await load()
   } catch (err) {
-    actionError.value = (err as Error).message
+    actionError.value = errorText(err)
   } finally {
     busy.value = false
   }
@@ -187,7 +187,7 @@ async function saveChanges() {
     await openDetail(selected.value.id)
     await load()
   } catch (err) {
-    actionError.value = (err as Error).message
+    actionError.value = errorText(err)
   } finally {
     busy.value = false
   }

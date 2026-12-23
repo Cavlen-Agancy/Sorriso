@@ -2,18 +2,19 @@
 import { computed, inject, ref, onMounted, onBeforeUnmount } from 'vue'
 
 const { t, locale, setLocale } = useI18n()
+const localePath = useLocalePath()
 const route = useRoute()
 const localeCookie = useCookie<string | null>('sorriso-locale', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax', path: '/' })
 
 // The home layout provides a booking sheet; other layouts fall back to the page.
 const triggerBooking = inject<((slug?: string) => void) | null>('homeBookingTrigger', null)
-const bookingHref = computed(() => (locale.value === 'ar' ? '/booking' : '/booking'))
+const bookingHref = computed(() => localePath('/booking'))
 
 const nav = computed(() => [
-  { to: '/', label: t('s2.navHome') },
-  { to: '/about', label: t('s2.navAbout') },
-  { to: '/services', label: t('s2.navServices') },
-  { to: '/contact', label: t('s2.navContact') },
+  { to: localePath('/'), path: '/', label: t('s2.navHome') },
+  { to: localePath('/about'), path: '/about', label: t('s2.navAbout') },
+  { to: localePath('/services'), path: '/services', label: t('s2.navServices') },
+  { to: localePath('/contact'), path: '/contact', label: t('s2.navContact') },
 ])
 
 const open = ref(false)
@@ -40,7 +41,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <template>
   <header class="site-header">
     <div class="shell header-inner">
-      <NuxtLink class="brand" to="/" :aria-label="t('s2.brandName')">
+      <NuxtLink class="brand" :to="localePath('/')" :aria-label="t('s2.brandName')">
         <img class="logo__img" src="/brand/logo.png" :alt="t('s2.brandName')" width="354" height="96" decoding="async">
       </NuxtLink>
       <nav class="nav" :class="{ 'is-open': open }" id="s2-nav">
@@ -48,7 +49,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           v-for="item in nav"
           :key="item.to"
           :to="item.to"
-          :class="{ 'is-active': route.path === item.to }"
+          :class="{ 'is-active': route.path === item.path || route.path === `/en${item.path}` }"
           @click="open = false"
         >{{ item.label }}</NuxtLink>
         <a class="nav-cta" href="#" @click.prevent="goBook">{{ t('s2.cta') }}</a>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 const { t } = useI18n()
 const copy = useCopy()
 const steps = computed(() => {
@@ -31,7 +32,7 @@ const steps = computed(() => {
           </li>
         </ol>
         <div style="margin-top:28px">
-          <NuxtLink class="link-arrow" to="/booking">
+          <NuxtLink class="link-arrow" :to="localePath('/booking')">
             {{ t('s2.cta') }}
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </NuxtLink>

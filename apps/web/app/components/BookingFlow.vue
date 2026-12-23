@@ -25,6 +25,7 @@ interface DayDto {
 
 const { t, locale } = useI18n()
 const api = useApi()
+const localePath = useLocalePath()
 
 const services = ref<ServiceDto[]>([])
 const servicesLoading = ref(true)
@@ -301,7 +302,7 @@ onMounted(loadServices)
         </dl>
         <div class="bkq-success-actions">
           <button type="button" class="bkq-submit" @click="reset">{{ t('book.new_booking') }}</button>
-          <NuxtLink class="bkq-link" to="/">{{ t('book.home') }}</NuxtLink>
+          <NuxtLink class="bkq-link" :to="localePath('/')">{{ t('book.home') }}</NuxtLink>
         </div>
       </div>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const api = useApi()
+const { t } = useAdminI18n()
 const count = ref(0)
 const open = ref(false)
 const items = ref<Array<{ id: string; title: string; body: string; createdAt: string; isRead: boolean; entityId: string | null }>>([])
@@ -54,7 +55,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="relative">
-    <button class="adm-icon-btn" type="button" aria-label="Notifications" @click="toggle">
+    <button class="adm-icon-btn" type="button" :aria-label="t('notifications')" @click="toggle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M13.7 20a2 2 0 0 1-3.4 0" />
       </svg>

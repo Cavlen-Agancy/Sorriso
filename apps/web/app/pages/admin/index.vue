@@ -19,7 +19,7 @@ interface Overview {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, formatDay, serviceName, num } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, formatDay, serviceName, num, errorText } = useAdminI18n()
 const { can } = useAdminAuth()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
@@ -31,7 +31,7 @@ async function load() {
   try {
     data.value = await api.get<Overview>('/admin/overview')
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }

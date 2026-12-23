@@ -5,7 +5,7 @@ interface RoleRow { id: string; name: string; description: string | null; isSyst
 interface UserRow { id: string; email: string; fullName: string; isActive: boolean; lastLoginAt: string | null; role: { id: string; name: string } }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, num } = useAdminI18n()
+const { t, locale: adminLocale, formatDate, num, errorText } = useAdminI18n()
 const { can, user: me } = useAdminAuth()
 
 const users = ref<UserRow[]>([])
@@ -30,7 +30,7 @@ async function load() {
     roles.value = r.roles
     allPermissions.value = r.permissions
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }
@@ -61,19 +61,19 @@ async function saveUser() {
     editingUser.value = null
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     saving.value = false
   }
 }
 
 async function removeUser(row: UserRow) {
-  if (!confirm(`Delete ${row.fullName}? Their sessions end immediately.`)) return
+  if (!confirm(`${t('stDeleteUserAsk')} ${row.fullName}؟ ${t('stDeleteUserNote')}`)) return
   try {
     await api.del(`/admin/staff/users/${row.id}`)
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 
@@ -96,19 +96,19 @@ async function saveRole() {
     editingRole.value = null
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     saving.value = false
   }
 }
 
 async function removeRole(row: RoleRow) {
-  if (!confirm(`Delete role ${row.name}?`)) return
+  if (!confirm(`${t('stDeleteRoleAsk')} ${row.name}؟`)) return
   try {
     await api.del(`/admin/staff/roles/${row.id}`)
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 

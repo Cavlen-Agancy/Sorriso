@@ -16,7 +16,7 @@ interface ServiceDto {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, serviceName, num } = useAdminI18n()
+const { t, locale: adminLocale, serviceName, num, errorText } = useAdminI18n()
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 
@@ -33,7 +33,7 @@ async function load() {
     const result = await api.get<{ services: ServiceDto[] }>('/admin/services', { includeInactive: true })
     services.value = result.services
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }
@@ -67,7 +67,7 @@ async function save() {
     editing.value = null
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     saving.value = false
   }
@@ -80,7 +80,7 @@ async function archive(service: ServiceDto) {
     await api.del(`/admin/services/${service.id}`)
     await load()
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   }
 }
 

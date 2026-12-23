@@ -31,7 +31,7 @@ interface WorkingHourDto {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, serviceName, num, formatDay } = useAdminI18n()
+const { t, locale: adminLocale, serviceName, num, formatDay, errorText } = useAdminI18n()
 const { can } = useAdminAuth()
 
 const tz = 'Africa/Cairo'
@@ -136,7 +136,7 @@ async function load() {
     const result = await api.get<{ appointments: AppointmentDto[] }>('/admin/appointments/calendar', range.value)
     appointments.value = result.appointments
   } catch (err) {
-    error.value = (err as Error).message
+    error.value = errorText(err)
   } finally {
     loading.value = false
   }
@@ -432,7 +432,7 @@ async function save() {
     await load()
     setTimeout(() => (notice.value = ''), 4000)
   } catch (err) {
-    formError.value = (err as Error).message
+    formError.value = errorText(err)
   } finally {
     saving.value = false
   }

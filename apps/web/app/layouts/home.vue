@@ -1,10 +1,11 @@
 <script setup lang="ts">
+const localePath = useLocalePath()
 const { locale } = useI18n()
 const direction = computed(() => (locale.value === 'ar' ? 'rtl' : 'ltr'))
 
 // Every CTA on the public site opens the booking flow at /booking.
 provide('homeBookingTrigger', (slug?: string) => {
-  navigateTo(slug ? `/booking?service=${slug}` : '/booking')
+  navigateTo(localePath(slug ? `/booking?service=${slug}` : '/booking'))
 })
 </script>
 

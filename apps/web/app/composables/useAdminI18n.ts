@@ -110,6 +110,26 @@ const MESSAGES = {
     apTo: 'إلى',
     apAny: 'الكل',
     apAnyDate: 'أي تاريخ',
+    errValidation: 'بعض البيانات ناقصة أو غير صحيحة.',
+    errUnauthorized: 'انتهت الجلسة. سجّل الدخول من جديد.',
+    errForbidden: 'لا تملك صلاحية لهذا الإجراء.',
+    errNotFound: 'العنصر المطلوب غير موجود.',
+    errConflict: 'حصل تعارض مع بيانات أخرى. راجع الحالة وحاول من جديد.',
+    errRateLimited: 'محاولات كثيرة في وقت قصير. انتظر قليلًا.',
+    errGeneric: 'حصل خطأ غير متوقع. حاول من جديد.',
+    stDeleteUserAsk: 'حذف المستخدم',
+    stDeleteUserNote: 'جلسته هتنتهي فورًا.',
+    stDeleteRoleAsk: 'حذف الدور',
+    mkIntro: 'البيكسلات ما بتتحمّلش غير بعد ما الزائر يوافق على كوكيز التسويق. اسم المريض ورقم تليفونه وتفاصيل الموعد ما بتتبعتش للمنصات دي أبدًا.',
+    mkEnabled: 'مفعّل',
+    mkDisabled: 'متوقف',
+    mkEnabledLabel: 'مفعّل',
+    mkTrackingId: 'معرّف التتبع',
+    mkSave: 'حفظ',
+    mkTest: 'اختبار',
+    mkSaved: 'تم الحفظ',
+    mkUpdated: 'آخر تحديث',
+    saving: 'جارٍ الحفظ…',
     apApply: 'تطبيق',
     apClear: 'مسح',
     apLoading: 'جارٍ التحميل…',
@@ -347,6 +367,26 @@ const MESSAGES = {
     apTo: 'To',
     apAny: 'Any',
     apAnyDate: 'Any date',
+    errValidation: 'Some details are missing or invalid.',
+    errUnauthorized: 'Your session ended. Please sign in again.',
+    errForbidden: 'You do not have permission for this action.',
+    errNotFound: 'That item no longer exists.',
+    errConflict: 'That clashes with something else. Check the state and try again.',
+    errRateLimited: 'Too many attempts. Please wait a moment.',
+    errGeneric: 'Something went wrong. Please try again.',
+    stDeleteUserAsk: 'Delete user',
+    stDeleteUserNote: 'Their session ends immediately.',
+    stDeleteRoleAsk: 'Delete role',
+    mkIntro: 'Pixels load only after a visitor accepts marketing cookies. Patient names, phone numbers and appointment details are never sent to these platforms.',
+    mkEnabled: 'Enabled',
+    mkDisabled: 'Disabled',
+    mkEnabledLabel: 'Enabled',
+    mkTrackingId: 'Tracking ID',
+    mkSave: 'Save',
+    mkTest: 'Test',
+    mkSaved: 'saved',
+    mkUpdated: 'Updated',
+    saving: 'Saving…',
     apApply: 'Apply',
     apClear: 'Clear',
     apLoading: 'Loading…',
@@ -486,7 +526,10 @@ type Key = keyof typeof MESSAGES.en
 
 export function useAdminI18n() {
   const { user } = useAdminAuth()
-  const locale = useState<AdminLocale>('admin-locale', () => (user.value?.locale as AdminLocale) ?? 'ar')
+  // The account's saved language is the truth; the cookie carries it for a
+  // visitor who is not signed in yet, such as the login screen.
+  const cookie = useCookie<AdminLocale>('sorriso-admin-locale', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax', path: '/' })
+  const locale = useState<AdminLocale>('admin-locale', () => (user.value?.locale as AdminLocale) ?? cookie.value ?? 'ar')
 
   // Keep the state in step with the user record once /auth/me resolves.
   watch(
@@ -504,6 +547,7 @@ export function useAdminI18n() {
 
   async function setLocale(next: AdminLocale) {
     locale.value = next
+    cookie.value = next
     if (import.meta.client) {
       document.documentElement.setAttribute('lang', next)
       document.documentElement.setAttribute('dir', next === 'ar' ? 'rtl' : 'ltr')
@@ -569,6 +613,41 @@ export function useAdminI18n() {
     }).format(date)
   }
 
+
+  /**
+   * The API answers in English with a code. The dashboard shows the clinic's
+   * language, so the code is mapped here instead of printing the raw message.
+   */
+  const ERROR_KEYS: Record<string, Key> = {
+    VALIDATION_ERROR: 'errValidation',
+    BAD_REQUEST: 'errValidation',
+    UNAUTHORIZED: 'errUnauthorized',
+    FORBIDDEN: 'errForbidden',
+    NOT_FOUND: 'errNotFound',
+    CONFLICT: 'errConflict',
+    SLOT_UNAVAILABLE: 'errConflict',
+    RATE_LIMITED: 'errRateLimited',
+    INTERNAL_ERROR: 'errGeneric',
+  }
+  const ERROR_STATUS: Record<number, Key> = {
+    400: 'errValidation',
+    401: 'errUnauthorized',
+    403: 'errForbidden',
+    404: 'errNotFound',
+    409: 'errConflict',
+    429: 'errRateLimited',
+  }
+
+  function errorText(error: unknown): string {
+    const err = error as { code?: string; status?: number; message?: string } | null
+    const byCode = err?.code ? ERROR_KEYS[err.code] : undefined
+    if (byCode) return t(byCode)
+    const byStatus = err?.status ? ERROR_STATUS[err.status] : undefined
+    if (byStatus) return t(byStatus)
+    if (locale.value === 'ar') return t('errGeneric')
+    return err?.message || t('errGeneric')
+  }
+
   function formatDate(iso: string, withTime = true): string {
     const day = formatDay(iso)
     if (!day) return ''
@@ -581,5 +660,5 @@ export function useAdminI18n() {
     return locale.value === 'ar' ? service.nameAr || service.nameEn || '' : service.nameEn || service.nameAr || ''
   }
 
-  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, numberFormat, num, yearDigits }
+  return { locale, dir, t, setLocale, formatDate, formatDay, formatClock, serviceName, numberFormat, num, yearDigits, errorText }
 }
