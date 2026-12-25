@@ -415,3 +415,26 @@
   .av-day__head { margin-bottom: 0; min-width: 120px; }
   .av-day__times { margin-inline-start: auto; }
 }
+
+/* ---------------------------------------------------------------- empty states */
+.adm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 44px 24px;
+  text-align: center;
+}
+.adm-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--adm-canvas);
+  color: var(--adm-muted);
+}
+.adm-empty__icon svg { width: 22px; height: 22px; }
+.adm-empty__title { font-size: 15px; font-weight: 600; color: var(--adm-ink); }
+.adm-empty__body { font-size: 13.5px; line-height: 1.7; color: var(--adm-muted); max-width: 42ch; }

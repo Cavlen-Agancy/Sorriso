@@ -99,7 +99,12 @@ onMounted(load)
 
     <div class="adm-card overflow-x-auto">
       <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">{{ t('ptEmpty') }}</p>
+      <AdminEmpty
+        v-else-if="items.length === 0"
+        icon="users"
+        :title="t('ptEmptyTitle')"
+        :body="t('ptEmptyBody')"
+      />
       <table v-else class="adm-table">
         <thead><tr><th>{{ t('ptName') }}</th><th>{{ t('ptPhone') }}</th><th>{{ t('ptEmail') }}</th><th>{{ t('ptVisits') }}</th><th /></tr></thead>
         <tbody>

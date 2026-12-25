@@ -265,7 +265,12 @@ onMounted(async () => {
 
     <div class="adm-card overflow-x-auto">
       <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
-      <p v-else-if="items.length === 0" class="p-8 text-center text-sm adm-muted">{{ t('apEmpty') }}</p>
+      <AdminEmpty
+        v-else-if="items.length === 0"
+        :icon="activeFilters || filters.q ? 'search' : 'calendar'"
+        :title="activeFilters || filters.q ? t('apEmptyFiltered') : t('apEmptyTitle')"
+        :body="activeFilters || filters.q ? t('apEmptyFilteredBody') : t('apEmptyBody')"
+      />
       <table v-else class="adm-table">
         <thead>
           <tr><th>{{ t('colReference') }}</th><th>{{ t('colPatient') }}</th><th>{{ t('colService') }}</th><th>{{ t('colWhen') }}</th><th>{{ t('colStatus') }}</th><th /></tr>
