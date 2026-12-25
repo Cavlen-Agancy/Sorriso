@@ -5,10 +5,12 @@
 
 BEGIN;
 
+-- The three patients seen in the report of 2026-12-25, by id, with their names
+-- as a fallback so the match cannot drift onto a real record.
 CREATE TEMP TABLE doomed_patient AS
 SELECT id FROM "Patient"
-WHERE "fullName" IN ('Persistence Check', 'Marwa Adel')
-   OR "fullName" ~ '^(.)\1{3,}$';
+WHERE id IN ('cmxz664o90000rs01tdvxm3v3', 'cmxzczi6v0000ln01moo3peq1', 'cmxzd843i000jqt019sivpiub')
+   OR "fullName" IN ('Persistence Check', 'Marwa Adel', 'شسيشسي');
 
 CREATE TEMP TABLE doomed_appointment AS
 SELECT id FROM "Appointment" WHERE "patientId" IN (SELECT id FROM doomed_patient);
