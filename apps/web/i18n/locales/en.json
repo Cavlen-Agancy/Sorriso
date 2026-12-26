@@ -1478,9 +1478,9 @@
     "map_label": "Map",
     "map_cta": "Open in Google Maps",
     "video_kicker": "Videos",
-    "video_title_a": "The clinic inside, ",
-    "video_title_b": "before you visit.",
-    "video_desc": "A look inside the clinic before your visit.",
+    "video_title_a": "See the clinic before you visit",
+    "video_title_b": "",
+    "video_desc": "Meet our team and hear from our patients.",
     "video_play": "Play video",
     "video_unavailable": "This video will be added soon.",
     "video_loading": "Loading the video…",
@@ -1494,7 +1494,7 @@
       "phone_local": "01002263800",
       "phone_intl": "+20 100 226 3800",
       "email": "info{'@'}sorrisoclinics.com",
-      "hours_ar": "السبت إلى الخميس، من 2 الظهر إلى 10 مساءً",
+      "hours_ar": "السبت إلى الخميس، من 2 ظهرًا إلى 10 مساءً",
       "hours_en": "Saturday to Thursday, 2 pm to 10 pm",
       "hours_note_ar": "الجمعة إجازة",
       "hours_note_en": "Closed on Friday",
@@ -1580,8 +1580,8 @@
         "h1": "Visit the clinic"
       },
       "book": {
-    "prevMonth": "Previous month",
-    "nextMonth": "Next month",
+        "prevMonth": "Previous month",
+        "nextMonth": "Next month",
         "title": "Book an appointment · Sorriso Dental Clinics",
         "kicker": "Booking",
         "h1": "Book your appointment"

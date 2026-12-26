@@ -76,7 +76,7 @@ const MESSAGES = {
     statusRejected: 'مرفوض',
     statusNoShow: 'لم يحضر',
     loginTitle: 'دخول الفريق',
-    loginSub: 'إدارة مواعيد عيادة سوريسو للأسنان.',
+    loginSub: 'إدارة مواعيد عيادات سوريسو لطب الأسنان.',
     email: 'البريد الإلكتروني',
     password: 'كلمة المرور',
     signIn: 'تسجيل الدخول',
