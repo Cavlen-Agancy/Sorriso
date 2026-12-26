@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'admin', middleware: 'admin-auth', perm: 'MANAGE_PATIENTS' })
+definePageMeta({ layout: 'admin2', middleware: 'admin-auth', perm: 'MANAGE_PATIENTS' })
 
 interface PatientRow {
   id: string

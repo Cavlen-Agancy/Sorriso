@@ -70,7 +70,7 @@ watch(() => route.path, () => { open.value = false })
 </script>
 
 <template>
-  <div class="ov" :dir="dir">
+  <div class="adm ov" :dir="dir">
     <div v-if="open" class="an-scrim" @click="open = false" />
     <aside class="an-side" :class="{ 'is-open': open }">
       <NuxtLink to="/admin" class="an-logo" :aria-label="t('brand')">
@@ -95,10 +95,6 @@ watch(() => route.path, () => { open.value = false })
           </NuxtLink>
         </div>
       </nav>
-
-      <svg class="an-tooth" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path :d="ICONS.tooth" />
-      </svg>
 
       <div class="an-user">
         <div class="an-user-row">
@@ -145,7 +141,9 @@ watch(() => route.path, () => { open.value = false })
         </div>
       </header>
 
-      <slot />
+      <div class="an-content">
+        <slot />
+      </div>
     </div>
   </div>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'admin', middleware: 'admin-auth', perm: 'VIEW_APPOINTMENTS' })
+definePageMeta({ layout: 'admin2', middleware: 'admin-auth', perm: 'VIEW_APPOINTMENTS' })
 
 interface AppointmentDto {
   id: string

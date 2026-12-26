@@ -126,9 +126,6 @@ function dayLabel(day: string) {
     .format(new Date(`${day}T12:00:00`))
 }
 
-/** Counts on this page print in Latin digits: Arabic-Indic zero is a dot, which reads as a speck at display size. */
-const bigNum = (value: number) => new Intl.NumberFormat('en-US').format(value)
-
 const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.today) : ''))
 </script>
 
@@ -174,7 +171,7 @@ const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.toda
         </span>
         <p class="ov-kpi-title">{{ stat.label }}</p>
         <p class="ov-kpi-sub">{{ stat.sub }}</p>
-        <p class="ov-kpi-value">{{ bigNum(stat.value) }}</p>
+        <p class="ov-kpi-value">{{ num(stat.value) }}</p>
         <NuxtLink :to="stat.to" class="ov-kpi-link">
           {{ stat.link }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
@@ -209,7 +206,7 @@ const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.toda
               <span class="ov-snap-label">{{ row.label }}</span>
               <span class="ov-snap-hint">{{ row.hint }}</span>
             </span>
-            <span class="ov-snap-value">{{ bigNum(row.value) }}</span>
+            <span class="ov-snap-value">{{ num(row.value) }}</span>
           </NuxtLink>
         </template>
       </section>
@@ -218,14 +215,14 @@ const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.toda
         <div class="ov-chart-head">
           <div>
             <h2>{{ t('appointmentsPerDay') }}</h2>
-            <p class="ov-chart-sub">{{ bigNum(periodTotal) }} {{ t('bookedLast14') }}</p>
+            <p class="ov-chart-sub">{{ num(periodTotal) }} {{ t('bookedLast14') }}</p>
           </div>
-          <span class="ov-pill">{{ t('peak') }}: {{ bigNum(peak) }}</span>
+          <span class="ov-pill">{{ t('peak') }}: {{ num(peak) }}</span>
         </div>
         <div class="ov-chart-body">
           <div class="ov-plot">
             <div class="ov-plot-y" aria-hidden="true">
-              <span v-for="tick in chart.ticks" :key="`y-${tick.value}`" :style="{ top: `${tick.pct}%` }">{{ bigNum(tick.value) }}</span>
+              <span v-for="tick in chart.ticks" :key="`y-${tick.value}`" :style="{ top: `${tick.pct}%` }">{{ num(tick.value) }}</span>
             </div>
             <div class="ov-plot-area">
               <span

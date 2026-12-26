@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'admin', middleware: 'admin-auth', perm: 'MANAGE_SERVICES' })
+definePageMeta({ layout: 'admin2', middleware: 'admin-auth', perm: 'MANAGE_SERVICES' })
 
 interface ServiceDto {
   id: string
