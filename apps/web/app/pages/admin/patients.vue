@@ -148,7 +148,7 @@ onMounted(load)
           <h3 class="mb-3 font-bold">{{ t('ptHistory') }}</h3>
           <p v-if="selected.appointments.length === 0" class="adm-page-sub">{{ t('ptNoAppointments') }}</p>
           <ul v-else class="space-y-2 text-sm">
-            <li v-for="row in selected.appointments" :key="row.id" class="border-b border-[#E2E8EB] pb-2 last:border-0">
+            <li v-for="row in selected.appointments" :key="row.id" class="border-b adm-line-soft pb-2 last:border-0">
               <p class="font-semibold">{{ row.serviceNameEn }}</p>
               <p class="text-xs adm-muted">{{ fmt(row.startsAt) }} · {{ row.status }} · {{ row.reference }}</p>
             </li>

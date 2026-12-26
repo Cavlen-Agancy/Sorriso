@@ -79,11 +79,11 @@ onBeforeUnmount(() => {
         <li
           v-for="item in items"
           :key="item.id"
-          class="cursor-pointer border-b border-[#EDF1F3] px-4 py-3 text-sm last:border-0 hover:bg-[#F5F8F9]"
+          class="cursor-pointer border-b adm-line-soft px-4 py-3 text-sm last:border-0 hover:adm-tint"
           :class="{ 'font-medium': !item.isRead }"
           @click="openItem(item)"
         >
-          <p class="adm-muted !text-[#0F1B21]">{{ item.title }}</p>
+          <p class="adm-muted !adm-ink-text">{{ item.title }}</p>
           <p class="text-[13px] adm-muted">{{ item.body }}</p>
           <p class="mt-1 text-[11.5px] adm-muted">{{ new Date(item.createdAt).toLocaleString() }}</p>
         </li>

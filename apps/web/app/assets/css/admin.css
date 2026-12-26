@@ -28,6 +28,14 @@
   --adm-danger-tint: #FBE7E1;
   --adm-warn: #8A5A00;
   --adm-warn-tint: #FBF3DF;
+  --adm-danger-line: #EFCEC7;
+  --adm-success-line: #CFE6D8;
+  --adm-neutral: #6B5A2E;
+  --adm-neutral-tint: #F0EEE6;
+  --adm-tint: #F5F8F9;
+  --adm-line-soft: #E2E8EB;
+  --adm-skel-a: #EEF2F4;
+  --adm-skel-b: #E4EAEE;
   --adm-shadow: 0 1px 2px rgba(15, 35, 48, .05);
   --adm-radius: 16px;
   --adm-control-radius: 10px;
@@ -191,7 +199,7 @@
 .adm-btn svg { width: 16px; height: 16px; }
 .adm-btn--primary { background: var(--adm-accent); border-color: var(--adm-accent); color: #F4FAFB; font-weight: 500; height: 44px; padding: 0 18px; }
 .adm-btn--primary:hover { background: var(--adm-accent-deep); border-color: var(--adm-accent-deep); color: #F4FAFB; }
-.adm-btn--danger { color: var(--adm-danger); border-color: #EFCEC7; background: var(--adm-surface); }
+.adm-btn--danger { color: var(--adm-danger); border-color: var(--adm-danger-line); background: var(--adm-surface); }
 .adm-btn--danger:hover { background: var(--adm-danger-tint); border-color: var(--adm-danger); color: var(--adm-danger); }
 .adm-btn--ghost { border-color: transparent; background: transparent; color: var(--adm-muted); }
 .adm-btn--ghost:hover { background: var(--adm-surface-alt); color: var(--adm-ink); }
@@ -234,7 +242,7 @@
 .adm-badge--confirmed { background: var(--adm-accent-tint); color: var(--adm-accent-deep); }
 .adm-badge--completed { background: var(--adm-success-tint); color: var(--adm-success); }
 .adm-badge--cancelled, .adm-badge--rejected { background: var(--adm-danger-tint); color: var(--adm-danger); }
-.adm-badge--no_show { background: #F0EEE6; color: #6B5A2E; }
+.adm-badge--no_show { background: var(--adm-neutral-tint); color: var(--adm-neutral); }
 .adm-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
 
 /* ----------------------------------------------------------------- chart */
@@ -252,8 +260,8 @@
 /* -------------------------------------------------------------- utilities */
 .adm-muted { color: var(--adm-faint); }
 .adm-alert { border-radius: 12px; padding: 12px 14px; font-size: 14px; border: 1px solid var(--adm-border); background: var(--adm-surface-alt); color: var(--adm-muted); }
-.adm-alert--error { border-color: #EFCEC7; background: var(--adm-danger-tint); color: #8A2B1B; }
-.adm-alert--ok { border-color: #CFE6D8; background: var(--adm-success-tint); color: #14532D; }
+.adm-alert--error { border-color: var(--adm-danger-line); background: var(--adm-danger-tint); color: var(--adm-danger); }
+.adm-alert--ok { border-color: var(--adm-success-line); background: var(--adm-success-tint); color: var(--adm-success); }
 .adm-empty { padding: 40px 20px; text-align: center; font-size: 14.5px; color: var(--adm-faint); }
 .adm-list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EDF1F3; font-size: 14.5px; }
 .adm-list-row:last-child { border-bottom: 0; }
@@ -498,3 +506,53 @@
 @media (max-width: 900px) {
   .adm-skel-split { grid-template-columns: 1fr; }
 }
+
+/* ── Dark mode. Same layout, same spacing; only the palette changes. The theme
+   lives on the .adm wrapper as data-theme="dark", set from a cookie during SSR
+   so there is no flash of the light palette. ── */
+.adm[data-theme='dark'] {
+  --adm-canvas: #0E1A22;
+  --adm-surface: #16242E;
+  --adm-surface-alt: #1B2C37;
+  --adm-border: #263A47;
+  --adm-border-strong: #3A5566;
+  --adm-ink: #EAF1F5;
+  --adm-muted: #A9BCC7;
+  --adm-faint: #8AA0AD;
+  --adm-ghost: #6B8391;
+  --adm-accent: #246C95;
+  --adm-accent-deep: #2E82B0;
+  --adm-accent-tint: #1D3543;
+  --adm-accent-soft: #1A2C38;
+  --adm-success: #6FD39B;
+  --adm-success-tint: #14301F;
+  --adm-success-line: #1F4A31;
+  --adm-danger: #FF9C90;
+  --adm-danger-tint: #3A1D1A;
+  --adm-danger-line: #5A2A24;
+  --adm-warn: #F0C86A;
+  --adm-warn-tint: #33280F;
+  --adm-neutral: #D9C48C;
+  --adm-neutral-tint: #2C2718;
+  --adm-tint: #1F2F3A;
+  --adm-line-soft: #263A47;
+  --adm-skel-a: #1F2F3A;
+  --adm-skel-b: #2A3D4A;
+  --adm-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+.adm[data-theme='dark'] .adm-sidebar { background: var(--adm-surface); }
+.adm[data-theme='dark'] .adm-main { background: var(--adm-canvas); }
+.adm[data-theme='dark'] .adm-modal-backdrop { background: rgba(4, 10, 14, .7); }
+.adm[data-theme='dark'] .adm-skel__bar {
+  background: linear-gradient(90deg, var(--adm-skel-a) 0%, var(--adm-skel-b) 40%, var(--adm-skel-a) 80%);
+  background-size: 200% 100%;
+}
+
+/* Token-backed utilities, so a page never hard-codes a colour that breaks in
+   dark mode. */
+.adm-tint { background: var(--adm-tint); }
+.adm-line-soft { border-color: var(--adm-line-soft); }
+.adm-ink-text { color: var(--adm-ink); }
+.adm-accent-text { color: var(--adm-accent-deep); }
+.adm-canvas-bg { background: var(--adm-canvas); }

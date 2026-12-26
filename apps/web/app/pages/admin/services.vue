@@ -126,7 +126,7 @@ onMounted(load)
             <td :data-label="t('svcPrice')">{{ service.price === null ? '—' : num(service.price) }}</td>
             <td :data-label="t('svcOrder')">{{ num(service.sortOrder) }}</td>
             <td :data-label="t('colStatus')">
-              <span class="adm-badge" :class="service.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
+              <span class="adm-badge" :class="service.isActive ? 'adm-badge--confirmed' : 'adm-tint adm-muted'">
                 {{ service.isActive ? t('svcActive') : t('svcInactive') }}
               </span>
             </td>

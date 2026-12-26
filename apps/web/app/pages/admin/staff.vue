@@ -168,7 +168,7 @@ onMounted(load)
             <td :data-label="t('stRole')">{{ roleName(row.role.name) }}</td>
             <td class="text-xs adm-muted" :data-label="t('stLastLogin')">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
             <td :data-label="t('stStatus')">
-              <span class="adm-badge" :class="row.isActive ? 'adm-badge--confirmed' : 'bg-[#F5F8F9] adm-muted'">
+              <span class="adm-badge" :class="row.isActive ? 'adm-badge--confirmed' : 'adm-tint adm-muted'">
                 {{ row.isActive ? 'Active' : 'Disabled' }}
               </span>
             </td>
@@ -191,10 +191,10 @@ onMounted(load)
         <button v-if="can('MANAGE_ROLES')" class="adm-btn" @click="newRole">{{ t('stNewRole') }}</button>
       </div>
       <ul class="space-y-2 text-sm">
-        <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b border-[#E2E8EB] pb-2 last:border-0">
+        <li v-for="role in roles" :key="role.id" class="flex flex-wrap items-center gap-2 border-b adm-line-soft pb-2 last:border-0">
           <span class="font-semibold">{{ roleName(role.name) }}</span>
           <span class="text-xs adm-muted">{{ num(role.userCount) }} {{ t('stStaffWord') }} · {{ num(role.permissions.length) }} {{ t('stPermWord') }}</span>
-          <span v-if="role.isSystem" class="adm-badge bg-[#F5F8F9] adm-muted">{{ t('stBuiltIn') }}</span>
+          <span v-if="role.isSystem" class="adm-badge adm-tint adm-muted">{{ t('stBuiltIn') }}</span>
           <div class="ms-auto flex gap-1">
             <button v-if="can('MANAGE_ROLES') && role.name !== 'OWNER'" class="adm-btn !px-2 !py-0.5 text-xs" @click="editRole(role)">{{ t('stEdit') }}</button>
             <button v-if="can('MANAGE_ROLES') && !role.isSystem" class="adm-btn adm-btn--danger !px-2 !py-0.5 text-xs" @click="removeRole(role)">{{ t('stDelete') }}</button>
@@ -240,7 +240,7 @@ onMounted(load)
         <label class="adm-label">{{ t('stDescription') }}</label>
         <input v-model="editingRole.description" class="adm-input mb-3">
         <label class="adm-label">{{ t('stPermissions') }}</label>
-        <div class="grid max-h-[220px] grid-cols-1 gap-1 overflow-auto rounded border border-[#E2E8EB] p-3 text-sm">
+        <div class="grid max-h-[220px] grid-cols-1 gap-1 overflow-auto rounded border adm-line-soft p-3 text-sm">
           <label v-for="permission in allPermissions" :key="permission" class="flex items-center gap-2">
             <input v-model="editingRole.permissions" type="checkbox" :value="permission"> {{ permission }}
           </label>

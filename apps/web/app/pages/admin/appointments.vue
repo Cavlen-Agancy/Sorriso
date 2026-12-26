@@ -318,8 +318,8 @@ onMounted(async () => {
 
           <div class="mb-4 flex flex-wrap gap-2">
             <span class="adm-badge" :class="statusTone[selected.status]">{{ statusLabel(selected.status) }}</span>
-            <span class="adm-badge bg-[#F5F8F9]">{{ serviceName({ nameAr: selected.serviceNameAr, nameEn: selected.serviceNameEn }) }}</span>
-            <span class="adm-badge bg-[#F5F8F9]">{{ selected.serviceDurationMinutes }} {{ t('apMin') }}</span>
+            <span class="adm-badge adm-tint">{{ serviceName({ nameAr: selected.serviceNameAr, nameEn: selected.serviceNameEn }) }}</span>
+            <span class="adm-badge adm-tint">{{ selected.serviceDurationMinutes }} {{ t('apMin') }}</span>
           </div>
 
           <p v-if="actionError" class="adm-alert adm-alert--error mb-3">{{ actionError }}</p>
@@ -365,7 +365,7 @@ onMounted(async () => {
             <h3 class="mb-3 font-bold">{{ t('apHistory') }}</h3>
             <p v-if="selected.history.length === 0" class="adm-page-sub">{{ t('apNoHistory') }}</p>
             <ul v-else class="space-y-3 text-sm">
-              <li v-for="row in selected.history" :key="row.id" class="border-b border-[#E2E8EB] pb-2 last:border-0">
+              <li v-for="row in selected.history" :key="row.id" class="border-b adm-line-soft pb-2 last:border-0">
                 <p class="font-semibold">{{ row.action }}</p>
                 <p class="text-xs adm-muted">
                   {{ new Date(row.createdAt).toLocaleString() }}

@@ -269,7 +269,7 @@ onMounted(load)
           <li v-if="closed.length === 0" class="adm-muted">{{ t('avNoClosures') }}</li>
         </ul>
         <div v-if="canEdit" class="flex flex-wrap items-end gap-2">
-          <div class="flex flex-wrap items-end gap-2 rounded-xl border border-[#E2E8EB] p-2">
+          <div class="flex flex-wrap items-end gap-2 rounded-xl border adm-line-soft p-2">
             <AdminDateField v-model="newClosed.startDate" class="!w-44" :label="t('avFrom')" :placeholder="t('avPickDate')" />
             <AdminTimeField v-model="newClosed.startTime" class="!w-32" :label="t('avTime')" />
             <span class="adm-page-sub">{{ t('avTo') }}</span>

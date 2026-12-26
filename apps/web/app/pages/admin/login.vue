@@ -32,7 +32,7 @@ async function submit() {
 </script>
 
 <template>
-  <div class="adm flex min-h-[100dvh] items-center justify-center bg-[#F7F2E8] px-4" :dir="dir">
+  <div class="adm flex min-h-[100dvh] items-center justify-center adm-canvas-bg px-4" :dir="dir">
     <div class="w-full max-w-[400px]">
       <div class="mb-6 flex items-center justify-center gap-2">
         <img src="/brand/logo.png" :alt="t('brand')" class="h-12 w-auto">
@@ -61,7 +61,7 @@ async function submit() {
         </button>
       </form>
       <p class="mt-4 text-center text-xs adm-muted">
-        <NuxtLink to="/" class="font-semibold text-[#0E2C40] hover:underline">{{ t('backToSite') }}</NuxtLink>
+        <NuxtLink to="/" class="font-semibold adm-accent-text hover:underline">{{ t('backToSite') }}</NuxtLink>
       </p>
     </div>
   </div>
