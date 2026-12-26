@@ -409,3 +409,11 @@
 /* the page canvas itself, painted before hydration */
 html[data-admin-theme='dark'] body { background: #0E1A22; }
 html[data-admin-theme='light'] body { background: #F4F7FC; }
+
+/* calendar closed-day hatch follows the theme */
+.ov[data-theme='dark'] .cal-col.is-closed .cal-col-body {
+  background: repeating-linear-gradient(135deg, #18262F 0 8px, #1E2F3A 8px 16px);
+}
+.ov[data-theme='dark'] .cal-month-cell.is-closed {
+  background-image: repeating-linear-gradient(135deg, transparent 0 10px, #22343F 10px 20px);
+}
