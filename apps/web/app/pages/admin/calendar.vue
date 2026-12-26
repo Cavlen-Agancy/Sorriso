@@ -32,6 +32,9 @@ interface WorkingHourDto {
 
 const api = useApi()
 const { t, locale: adminLocale, serviceName, num, formatDay, errorText } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('calTitle')} · ${t('brand')}` })
 const { errors: fieldErrors, check, clear: clearFieldErrors, focusFirst } = useAdminFormErrors()
 const draftFormEl = ref<HTMLFormElement | null>(null)
 const { can } = useAdminAuth()

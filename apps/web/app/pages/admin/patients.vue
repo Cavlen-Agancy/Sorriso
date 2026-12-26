@@ -23,6 +23,9 @@ interface HistoryRow {
 
 const api = useApi()
 const { t, locale: adminLocale, formatDate, serviceName, num, errorText } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('ptTitle')} · ${t('brand')}` })
 const { can } = useAdminAuth()
 const { locale } = useI18n()
 

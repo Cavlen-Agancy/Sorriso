@@ -71,11 +71,11 @@ onBeforeUnmount(() => {
 
     <div v-if="open" class="adm-card absolute end-0 top-12 z-50 w-[340px] overflow-hidden shadow-xl">
       <div class="adm-card-head !py-3">
-        <span class="adm-card-title !text-[15px]">Notifications</span>
-        <button class="adm-btn adm-btn--sm adm-btn--ghost" type="button" @click="markAll">Mark all read</button>
+        <span class="adm-card-title !text-[15px]">{{ t('notifications') }}</span>
+        <button class="adm-btn adm-btn--sm adm-btn--ghost" type="button" @click="markAll">{{ t('markAllRead') }}</button>
       </div>
       <ul class="max-h-[360px] overflow-auto">
-        <li v-if="items.length === 0" class="adm-empty !py-8">Nothing yet</li>
+        <li v-if="items.length === 0" class="adm-empty !py-8">{{ t('noNotifications') }}</li>
         <li
           v-for="item in items"
           :key="item.id"

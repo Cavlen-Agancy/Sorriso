@@ -20,6 +20,9 @@ interface Overview {
 
 const api = useApi()
 const { t, locale: adminLocale, dir, formatDate, formatDay, serviceName, num, errorText } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('navOverview')} · ${t('brand')}` })
 const { can } = useAdminAuth()
 const data = ref<Overview | null>(null)
 const loading = ref(true)

@@ -32,6 +32,9 @@ interface ServiceDto { id: string; nameAr: string; nameEn: string; durationMinut
 
 const api = useApi()
 const { t, locale: adminLocale, formatDate, serviceName, num, errorText } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('apTitle')} · ${t('brand')}` })
 const { locale } = useI18n()
 const { can } = useAdminAuth()
 const route = useRoute()

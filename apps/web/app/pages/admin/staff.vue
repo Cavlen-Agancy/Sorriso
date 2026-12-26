@@ -6,6 +6,9 @@ interface UserRow { id: string; email: string; fullName: string; isActive: boole
 
 const api = useApi()
 const { t, locale: adminLocale, formatDate, num, errorText, roleName } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('stTitle')} · ${t('brand')}` })
 const { errors, check, clear: clearErrors, focusFirst } = useAdminFormErrors()
 const userFormEl = ref<HTMLFormElement | null>(null)
 const roleFormEl = ref<HTMLFormElement | null>(null)
@@ -169,10 +172,10 @@ onMounted(load)
             <td class="font-semibold" :data-label="t('stName')">{{ row.fullName }}</td>
             <td dir="ltr" :data-label="t('stEmail')">{{ row.email }}</td>
             <td :data-label="t('stRole')">{{ roleName(row.role.name) }}</td>
-            <td class="text-xs adm-muted" :data-label="t('stLastLogin')">{{ row.lastLoginAt ? new Date(row.lastLoginAt).toLocaleString() : '—' }}</td>
+            <td class="text-xs adm-muted" :data-label="t('stLastLogin')">{{ row.lastLoginAt ? formatDate(row.lastLoginAt) : '—' }}</td>
             <td :data-label="t('stStatus')">
               <span class="adm-badge" :class="row.isActive ? 'adm-badge--confirmed' : 'adm-tint adm-muted'">
-                {{ row.isActive ? 'Active' : 'Disabled' }}
+                {{ row.isActive ? t('activeStatus') : t('disabledStatus') }}
               </span>
             </td>
             <td class="text-end" data-label="">
@@ -224,7 +227,7 @@ onMounted(load)
           <option v-for="role in roles" :key="role.id" :value="{ id: role.id, name: role.name }">{{ roleName(role.name) }}</option>
         </select>
         <label class="mb-3 flex items-center gap-2 text-sm font-semibold">
-          <input v-model="editingUser.isActive" type="checkbox"> Active
+          <input v-model="editingUser.isActive" type="checkbox"> {{ t('activeStatus') }}
         </label>
         <div class="flex justify-end gap-2">
           <button type="button" class="adm-btn" @click="editingUser = null">{{ t('apCancel') }}</button>

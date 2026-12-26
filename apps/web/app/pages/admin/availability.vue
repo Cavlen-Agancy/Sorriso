@@ -18,6 +18,9 @@ interface Settings {
 
 const api = useApi()
 const { t, locale: adminLocale, errorText } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('avTitle')} · ${t('brand')}` })
 const { can } = useAdminAuth()
 const canEdit = computed(() => can('MANAGE_WORKING_HOURS'))
 

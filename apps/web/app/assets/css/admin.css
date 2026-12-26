@@ -376,9 +376,11 @@
 .av-day__to { font-size: 13px; color: var(--adm-muted); }
 .av-day__save { margin-inline-start: 10px; }
 @media (max-width: 480px) {
-  .av-day__times { gap: 6px; flex-wrap: nowrap; }
-  .av-day__times .adm-field { width: 96px !important; }
-  .av-day__save { margin-inline-start: 6px; flex: 0 0 auto; }
+  /* The save button stays inside the day card: the row wraps and the button
+     takes its own line instead of being pushed past the card edge. */
+  .av-day__times { gap: 6px; flex-wrap: wrap; }
+  .av-day__times .adm-field { width: 92px !important; }
+  .av-day__save { margin-inline-start: auto; flex: 0 0 auto; }
 }
 
 /* ---------------------------------------------------------------- appointment filters

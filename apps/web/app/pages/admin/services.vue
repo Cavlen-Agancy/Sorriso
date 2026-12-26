@@ -17,6 +17,9 @@ interface ServiceDto {
 
 const api = useApi()
 const { t, locale: adminLocale, serviceName, num, errorText } = useAdminI18n()
+
+// Each dashboard page names itself in the browser tab.
+useHead({ title: () => `${t('svcTitle')} · ${t('brand')}` })
 const { errors, check, clear: clearErrors, focusFirst } = useAdminFormErrors()
 const formEl = ref<HTMLFormElement | null>(null)
 const { can } = useAdminAuth()
@@ -150,7 +153,7 @@ onMounted(load)
           </div>
           <div>
             <label class="adm-label">{{ t('svcNameEn') }}</label>
-            <input v-model="editing.nameEn" class="adm-input" :class="{ 'is-invalid': errors.nameEn }" data-field="nameEn">
+            <input v-model="editing.nameEn" class="adm-input" dir="ltr" :class="{ 'is-invalid': errors.nameEn }" data-field="nameEn">
             <p v-if="errors.nameEn" class="adm-field-error" role="alert">{{ errors.nameEn }}</p>
           </div>
           <div class="col-span-2">
@@ -159,7 +162,7 @@ onMounted(load)
           </div>
           <div class="col-span-2">
             <label class="adm-label">{{ t('svcDescEn') }}</label>
-            <textarea v-model="editing.descriptionEn as string" class="adm-input" rows="2" />
+            <textarea v-model="editing.descriptionEn as string" class="adm-input" dir="ltr" rows="2" />
           </div>
           <div>
             <label class="adm-label">{{ t('svcDurationMin') }}</label>
