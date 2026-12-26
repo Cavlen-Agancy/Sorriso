@@ -6,7 +6,6 @@ const initialSlug = computed(() => (typeof route.query.service === 'string' ? ro
 useSeoMeta({ title: () => t('book.title'), description: () => t('book.lead') ,
   ogTitle: () => t('book.title'),
   ogDescription: () => t('book.lead'),
-  ogImage: () => '/og-cover.jpg',
   twitterCard: 'summary_large_image',
 })
 </script>

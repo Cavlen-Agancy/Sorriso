@@ -1,4 +1,7 @@
 const apiOrigin = process.env.API_ORIGIN ?? 'http://localhost:4000'
+// Link previews need an absolute image URL. It is baked at build time from the
+// public origin the deploy passes in, so no runtime composable is involved.
+const publicOrigin = process.env.NUXT_PUBLIC_SITE_URL ?? ''
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -26,6 +29,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ar', dir: 'rtl' },
+      meta: publicOrigin
+        ? [{ property: 'og:image', content: `${publicOrigin}/og-cover.jpg` }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }]
+        : [],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/cairo-700-arabic.woff2', crossorigin: 'anonymous' },

@@ -1,9 +1,61 @@
 <script setup lang="ts">
 const api = useApi()
-const { t } = useAdminI18n()
+const { t, locale, formatDate } = useAdminI18n()
 const count = ref(0)
 const open = ref(false)
-const items = ref<Array<{ id: string; title: string; body: string; createdAt: string; isRead: boolean; entityId: string | null }>>([])
+const items = ref<Array<{ id: string; type: string; title: string; body: string; createdAt: string; isRead: boolean; entityId: string | null }>>([])
+
+/**
+ * Notifications store the facts, so the list reads in the dashboard language
+ * instead of whatever language the server wrote at the time.
+ */
+const TITLES: Record<string, string> = {
+  BOOKING_NEW: 'notifBookingNew',
+  APPOINTMENT_UPDATED: 'notifUpdated',
+  APPOINTMENT_STATUS: 'notifStatus',
+  ADMIN_ACTION: 'notifAdmin',
+}
+
+function parseBody(raw: string): Record<string, string> | null {
+  if (!raw || !raw.startsWith('{')) return null
+  try {
+    return JSON.parse(raw) as Record<string, string>
+  } catch {
+    return null
+  }
+}
+
+function itemTitle(item: { type: string; title: string; body: string }): string {
+  const data = parseBody(item.body)
+  if (item.type === 'APPOINTMENT_STATUS' && data?.status) {
+    const key = STATUS_TITLES[data.status]
+    if (key) return t(key as never)
+  }
+  const key = TITLES[item.type]
+  return key ? t(key as never) : item.title
+}
+
+const STATUS_TITLES: Record<string, string> = {
+  CONFIRMED: 'notifConfirmed',
+  CANCELLED: 'notifCancelled',
+  COMPLETED: 'notifCompleted',
+  REJECTED: 'notifRejected',
+  NO_SHOW: 'notifNoShow',
+  PENDING: 'notifPending',
+}
+
+function itemBody(item: { body: string }): string {
+  const data = parseBody(item.body)
+  // Older rows hold a sentence written in English; the list shows the localized
+  // title alone rather than dropping an English line into an Arabic dashboard.
+  if (!data) return ''
+  const parts: string[] = []
+  if (data.patient) parts.push(data.patient)
+  if (data.serviceAr || data.serviceEn) parts.push(locale.value === 'ar' ? data.serviceAr : data.serviceEn)
+  if (data.reference) parts.push(data.reference)
+  if (data.startsAt) parts.push(formatDate(data.startsAt))
+  return parts.filter(Boolean).join(' · ')
+}
 let timer: ReturnType<typeof setInterval> | null = null
 
 /** The badge is not needed for the first paint, so it waits for the browser to be idle. */
@@ -83,9 +135,9 @@ onBeforeUnmount(() => {
           :class="{ 'font-medium': !item.isRead }"
           @click="openItem(item)"
         >
-          <p class="adm-muted !adm-ink-text">{{ item.title }}</p>
-          <p class="text-[13px] adm-muted">{{ item.body }}</p>
-          <p class="mt-1 text-[11.5px] adm-muted">{{ new Date(item.createdAt).toLocaleString() }}</p>
+          <p class="adm-muted !adm-ink-text">{{ itemTitle(item) }}</p>
+          <p v-if="itemBody(item)" class="text-[13px] adm-muted">{{ itemBody(item) }}</p>
+          <p class="mt-1 text-[11.5px] adm-muted">{{ formatDate(item.createdAt) }}</p>
         </li>
       </ul>
     </div>

@@ -134,7 +134,16 @@ export async function createPublicBooking(
         await createNotification(tx, {
           type: 'BOOKING_NEW',
           title: 'New booking request',
-          body: `${patient.fullName} requested ${service.nameEn} on ${row.startsAt.toISOString()}`,
+          // The body carries the facts, not a sentence: the dashboard renders it
+          // in the language the reader chose.
+          body: JSON.stringify({
+            kind: 'booking',
+            patient: patient.fullName,
+            serviceAr: service.nameAr,
+            serviceEn: service.nameEn,
+            startsAt: row.startsAt.toISOString(),
+            reference: row.reference,
+          }),
           entityType: 'Appointment',
           entityId: row.id,
         })
@@ -411,7 +420,12 @@ export async function updateAppointment(
       await createNotification(tx, {
         type: 'APPOINTMENT_UPDATED',
         title: 'Appointment updated',
-        body: `${updated.patient?.fullName ?? 'Patient'} · ${updated.reference} was updated`,
+        body: JSON.stringify({
+          kind: 'updated',
+          patient: updated.patient?.fullName ?? null,
+          reference: updated.reference,
+          startsAt: updated.startsAt.toISOString(),
+        }),
         entityType: 'Appointment',
         entityId: updated.id,
       })
@@ -485,7 +499,13 @@ export async function changeAppointmentStatus(
     await createNotification(tx, {
       type: 'APPOINTMENT_STATUS',
       title: `Appointment ${input.status.toLowerCase()}`,
-      body: `${updated.patient?.fullName ?? 'Patient'} · ${updated.reference}`,
+      body: JSON.stringify({
+        kind: 'status',
+        status: input.status,
+        patient: updated.patient?.fullName ?? null,
+        reference: updated.reference,
+        startsAt: updated.startsAt.toISOString(),
+      }),
       entityType: 'Appointment',
       entityId: updated.id,
     })
