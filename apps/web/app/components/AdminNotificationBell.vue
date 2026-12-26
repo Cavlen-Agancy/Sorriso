@@ -6,6 +6,13 @@ const open = ref(false)
 const items = ref<Array<{ id: string; title: string; body: string; createdAt: string; isRead: boolean; entityId: string | null }>>([])
 let timer: ReturnType<typeof setInterval> | null = null
 
+/** The badge is not needed for the first paint, so it waits for the browser to be idle. */
+function scheduleCount() {
+  const run = () => void refreshCount()
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2500 })
+  else setTimeout(run, 1200)
+}
+
 async function refreshCount() {
   try {
     const result = await api.get<{ count: number }>('/admin/notifications/unread-count')
@@ -45,7 +52,7 @@ async function openItem(item: (typeof items.value)[number]) {
 }
 
 onMounted(() => {
-  void refreshCount()
+  scheduleCount()
   timer = setInterval(refreshCount, 20_000)
 })
 onBeforeUnmount(() => {

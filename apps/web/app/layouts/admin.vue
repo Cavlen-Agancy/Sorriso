@@ -82,7 +82,7 @@ watch(() => route.path, () => { open.value = false })
     <div class="adm-shell">
       <aside class="adm-sidebar" :class="{ 'is-open': open }">
         <div class="adm-brand">
-          <img src="/brand/logo.png" alt="Sorriso Clinics">
+          <img src="/brand/logo.png" alt="Sorriso Clinics" width="354" height="96" decoding="async">
           <span class="adm-brand-tag">{{ t('admin') }}</span>
         </div>
 
