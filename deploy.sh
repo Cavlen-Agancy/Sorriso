@@ -85,7 +85,7 @@ compose run --rm --no-deps -T api npx prisma migrate deploy || {
   exit 1
 }
 
-step "seed (roles, permissions, services, settings, owner)"
+step "seed (roles, permissions, settings, working hours, owner) — services are never touched here"
 compose run --rm --no-deps -T -e SEED_OWNER_PASSWORD="${SEED_OWNER_PASSWORD:-}" \
   -e SEED_OWNER_EMAIL="${SEED_OWNER_EMAIL:-owner@sorisoclinics.com}" \
   api node prisma/seed.mjs || {

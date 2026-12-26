@@ -1,17 +1,15 @@
 /**
  * Idempotent seed: permissions, built-in roles, the owner account, clinic
- * settings, working hours, services and tracking rows. Safe to run repeatedly.
+ * settings, working hours and tracking rows. Safe to run repeatedly.
+ * Services are deliberately NOT seeded: they belong to the admin panel and a
+ * deploy must never rewrite or remove them.
  * Plain ESM so it runs inside the production image with `node prisma/seed.mjs`.
  */
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 import { DEFAULT_ROLE_PERMISSIONS, PERMISSIONS, PERMISSION_LABELS, SYSTEM_ROLES } from '@sorriso/shared'
 
 const prisma = new PrismaClient()
-const here = dirname(fileURLToPath(import.meta.url))
 
 async function seedPermissions() {
   for (const code of PERMISSIONS) {
@@ -88,30 +86,6 @@ async function seedWorkingHours() {
   }
 }
 
-async function seedServices() {
-  const rows = JSON.parse(readFileSync(join(here, 'seed-services.json'), 'utf8'))
-  for (const row of rows) {
-    await prisma.service.upsert({
-      where: { slug: row.slug },
-      create: {
-        slug: row.slug,
-        nameAr: row.nameAr,
-        nameEn: row.nameEn,
-        descriptionAr: row.descriptionAr,
-        descriptionEn: row.descriptionEn,
-        durationMinutes: row.durationMinutes,
-        sortOrder: row.sortOrder,
-        isActive: row.isActive,
-      },
-      // Existing services are owned by the admin panel (names, copy, durations,
-      // ordering are all editable there). The seed only creates missing rows so a
-      // deploy never overwrites what the clinic changed.
-      update: {},
-    })
-  }
-  console.log(`[seed] services: ${rows.length}`)
-}
-
 async function seedTracking() {
   for (const provider of ['META_PIXEL', 'GA4', 'GOOGLE_ADS', 'TIKTOK_PIXEL']) {
     await prisma.trackingIntegration.upsert({
@@ -122,13 +96,16 @@ async function seedTracking() {
   }
 }
 
+// Services are NOT seeded. They are managed entirely from the admin panel
+// (names, copy, durations, ordering, active state) and live in the database.
+// A routine deploy must never rewrite or delete them. seed-services.json is
+// kept only as a reference copy of the initial catalogue.
 async function main() {
   await seedPermissions()
   await seedRoles()
   await seedOwner()
   await seedSettings()
   await seedWorkingHours()
-  await seedServices()
   await seedTracking()
   console.log('[seed] done')
 }

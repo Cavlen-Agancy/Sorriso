@@ -50,6 +50,16 @@ jobs:
           SSH_OPTS="-o IdentitiesOnly=yes -o ServerAliveInterval=30 -o StrictHostKeyChecking=yes -i $HOME/.ssh/deploy_key"
           ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" "docker exec -i sorriso_postgres psql -U sorriso -d sorriso_db -v ON_ERROR_STOP=1" < scripts/db/inspect.sql
 
+      - name: Container images (read-only)
+        if: inputs.task == 'inspect'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-o IdentitiesOnly=yes -o ServerAliveInterval=30 -o StrictHostKeyChecking=yes -i $HOME/.ssh/deploy_key"
+          ssh $SSH_OPTS "$SSH_USER@$SSH_HOST" 'bash -s' < scripts/db/server-inspect.sh
+
       - name: Backup
         if: inputs.task == 'backup'
         env:
