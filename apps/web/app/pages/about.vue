@@ -62,7 +62,7 @@ const copy = computed(() => CONTENT[locale.value === 'ar' ? 'ar' : 'en'])
 useSeoMeta({ title: () => copy.value.title, description: () => copy.value.intro ,
   ogTitle: () => copy.value.title,
   ogDescription: () => copy.value.intro,
-  ogImage: () => '/og-cover.jpg',
+  ogImage: () => `${useRuntimeConfig().public.siteUrl}/og-cover.jpg`,
   twitterCard: 'summary_large_image',
 })
 </script>

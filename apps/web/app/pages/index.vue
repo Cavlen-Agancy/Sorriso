@@ -19,7 +19,7 @@ useSeoMeta({
   description: () => t('home.meta.description'),
   ogTitle: () => t('home.meta.title'),
   ogDescription: () => t('home.meta.description'),
-  ogImage: () => '/og-cover.jpg',
+  ogImage: () => `${useRuntimeConfig().public.siteUrl}/og-cover.jpg`,
   twitterCard: 'summary_large_image',
 })
 </script>
