@@ -1,5 +1,5 @@
 <script setup lang="ts">
-definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
+definePageMeta({ layout: 'admin2', middleware: 'admin-auth' })
 
 interface Overview {
   today: string
@@ -19,7 +19,7 @@ interface Overview {
 }
 
 const api = useApi()
-const { t, locale: adminLocale, formatDate, formatDay, serviceName, num, errorText } = useAdminI18n()
+const { t, locale: adminLocale, dir, formatDate, formatDay, serviceName, num, errorText } = useAdminI18n()
 const { can } = useAdminAuth()
 const data = ref<Overview | null>(null)
 const loading = ref(true)
@@ -39,28 +39,45 @@ async function load() {
 
 onMounted(load)
 
+const PATH: Record<string, string> = {
+  calendar: 'M4 7h16M8 3v4M16 3v4M5 7h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M13.7 20a2 2 0 0 1-3.4 0',
+  check: 'M20 6L9 17l-5-5',
+  close: 'M18 6L6 18M6 6l12 12',
+  bolt: 'M13 2L4 14h6l-1 8 9-12h-6l1-8z',
+  users: 'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM17 4.2a3.5 3.5 0 0 1 0 6.6M21 19v-1a4 4 0 0 0-3-3.8',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+}
+
 const stats = computed(() => {
   const s = data.value?.stats
   if (!s) return []
   return [
-    { key: 'today', label: t('statToday'), sub: t('statTodaySub'), value: s.today, icon: 'calendar', featured: true, to: '/admin/appointments', link: t('linkOpenDay'), perm: 'VIEW_APPOINTMENTS' },
+    { key: 'today', label: t('statToday'), sub: t('statTodaySub'), value: s.today, icon: 'calendar', to: '/admin/appointments', link: t('linkOpenDay'), perm: 'VIEW_APPOINTMENTS' },
     { key: 'pending', label: t('statPending'), sub: t('statPendingSub'), value: s.pending, icon: 'bell', to: '/admin/appointments?status=PENDING', link: t('linkReview'), perm: 'VIEW_APPOINTMENTS' },
     { key: 'confirmed', label: t('statConfirmed'), sub: t('statConfirmedSub'), value: s.confirmed, icon: 'check', to: '/admin/appointments?status=CONFIRMED', link: t('linkViewConfirmed'), perm: 'VIEW_APPOINTMENTS' },
     { key: 'cancelled', label: t('statCancelled'), sub: t('statCancelledSub'), value: s.cancelled, icon: 'close', to: '/admin/appointments?status=CANCELLED', link: t('linkViewCancelled'), perm: 'VIEW_APPOINTMENTS' },
   ].filter((stat) => can(stat.perm))
 })
 
-const ICONS: Record<string, string> = {
-  calendar: 'M4 7h16M8 3v4M16 3v4M5 7h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z',
-  bell: 'M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M13.7 20a2 2 0 0 1-3.4 0',
-  check: 'M20 6L9 17l-5-5',
-  close: 'M18 6L6 18M6 6l12 12',
-}
-
 const chart = computed(() => {
   const series = data.value?.series ?? []
   const max = Math.max(1, ...series.map((p) => p.count))
-  return { max, points: series.map((p) => ({ ...p, height: Math.round((p.count / max) * 100) })) }
+  const n = Math.max(1, series.length - 1)
+  const plot = { w: 720, h: 170, top: 10 }
+  const points = series.map((p, i) => {
+    const step = plot.w / n
+    const x = dir.value === 'rtl' ? plot.w - i * step : i * step
+    return { ...p, x, y: plot.top + (1 - p.count / max) * (plot.h - plot.top) }
+  })
+  return {
+    max,
+    points,
+    line: points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),
+    area: points.length ? `M0,${plot.h} L${points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L')} L${plot.w},${plot.h} Z` : '',
+    plot,
+    ticks: [0, 0.5, 1].map((f) => ({ y: plot.top + f * (plot.h - plot.top), value: Math.round(max * (1 - f)) })),
+  }
 })
 
 const periodTotal = computed(() => (data.value?.series ?? []).reduce((sum, p) => sum + p.count, 0))
@@ -69,21 +86,12 @@ const snapshot = computed(() => {
   const d = data.value
   if (!d) return []
   return [
-    { label: t('snapshotServices'), value: d.counts.services, hint: t('snapshotServicesHint'), to: '/admin/services', perm: 'MANAGE_SERVICES' },
-    { label: t('snapshotPatients'), value: d.counts.patients, hint: t('snapshotPatientsHint'), to: '/admin/patients', perm: 'MANAGE_PATIENTS' },
-    { label: t('snapshotUpcoming'), value: d.stats.upcoming, hint: t('snapshotUpcomingHint'), to: '/admin/calendar', perm: 'VIEW_APPOINTMENTS' },
-    { label: t('snapshotCompleted'), value: d.stats.completed, hint: t('snapshotCompletedHint'), to: '/admin/appointments?status=COMPLETED', perm: 'VIEW_APPOINTMENTS' },
+    { label: t('snapshotServices'), value: d.counts.services, hint: t('snapshotServicesHint'), icon: 'bolt', tone: 'amber', to: '/admin/services', perm: 'MANAGE_SERVICES' },
+    { label: t('snapshotPatients'), value: d.counts.patients, hint: t('snapshotPatientsHint'), icon: 'users', tone: 'blue', to: '/admin/patients', perm: 'MANAGE_PATIENTS' },
+    { label: t('snapshotUpcoming'), value: d.stats.upcoming, hint: t('snapshotUpcomingHint'), icon: 'calendar', tone: 'blue', to: '/admin/calendar', perm: 'VIEW_APPOINTMENTS' },
+    { label: t('snapshotCompleted'), value: d.stats.completed, hint: t('snapshotCompletedHint'), icon: 'check', tone: 'green', to: '/admin/appointments?status=COMPLETED', perm: 'VIEW_APPOINTMENTS' },
   ].filter((row) => can(row.perm))
 })
-
-const statusKey: Record<string, string> = {
-  PENDING: 'pending',
-  CONFIRMED: 'confirmed',
-  COMPLETED: 'completed',
-  CANCELLED: 'cancelled',
-  REJECTED: 'rejected',
-  NO_SHOW: 'no_show',
-}
 
 const STATUS_KEY: Record<string, string> = {
   PENDING: 'statusPending',
@@ -106,159 +114,156 @@ function dayLabel(day: string) {
   return new Intl.DateTimeFormat(adminLocale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short' })
     .format(new Date(`${day}T12:00:00`))
 }
+
+const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.today) : ''))
 </script>
 
 <template>
-  <div>
-    <header class="adm-page-head">
+  <main class="ov-body">
+    <section class="ov-hero">
+      <span class="ov-hero-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true">
+          <path :d="PATH.grid" />
+        </svg>
+      </span>
       <div>
-        <h1 class="adm-page-title">{{ t('overviewTitle') }}</h1>
-        <p class="adm-page-sub">
-          {{ t('overviewSub') }}<template v-if="data"> · {{ formatDay(data.today) }}</template>
-        </p>
+        <h1>{{ t('navOverview') }}</h1>
+        <p>{{ t('overviewSub') }}<template v-if="todayLabel"> • {{ todayLabel }}</template></p>
       </div>
-      <div class="adm-page-actions">
-        <span class="adm-btn adm-btn--pill" aria-hidden="true">{{ t('last14') }}</span>
-        <button class="adm-btn" type="button" :disabled="loading" @click="load">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="ov-hero-actions">
+        <span class="ov-pill">{{ t('last14') }}</span>
+        <button class="an-ghost-btn" type="button" :disabled="loading" @click="load">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
             <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
           </svg>
           {{ t('refresh') }}
         </button>
       </div>
-    </header>
+    </section>
 
-    <p v-if="error" class="adm-alert adm-alert--error mb-5">
-      {{ error }}
-      <button class="font-semibold underline ms-2" type="button" @click="load">{{ t('retry') }}</button>
-    </p>
+    <p v-if="error" class="ov-error" role="alert">{{ error }}</p>
 
-    <div v-if="loading && !data" class="adm-dash-skeleton">
-      <AdminSkeleton variant="stats" />
-      <div class="adm-skel-split">
-        <AdminSkeleton variant="cards" :rows="3" />
-        <AdminSkeleton variant="cards" :rows="4" />
-      </div>
+    <div v-if="loading && !data" class="ov-kpis">
+      <div v-for="n in 4" :key="n" class="ov-card ov-kpi ov-skel-block" />
+    </div>
+    <div v-else-if="data" class="ov-kpis">
+      <article
+        v-for="stat in stats"
+        :key="stat.key"
+        class="ov-card ov-kpi"
+        :class="[`ov-kpi--${stat.key}`, { 'ov-kpi--today': stat.key === 'today' }]"
+      >
+        <span class="ov-kpi-icon" :class="`tone-${stat.key}`">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true">
+            <path :d="PATH[stat.icon]" />
+          </svg>
+        </span>
+        <p class="ov-kpi-title">{{ stat.label }}</p>
+        <p class="ov-kpi-sub">{{ stat.sub }}</p>
+        <p class="ov-kpi-value">{{ num(stat.value) }}</p>
+        <NuxtLink :to="stat.to" class="ov-kpi-link">
+          {{ stat.link }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </NuxtLink>
+        <span class="ov-kpi-art" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <path :d="PATH[stat.icon]" />
+          </svg>
+        </span>
+      </article>
     </div>
 
-    <template v-if="data">
-      <section class="adm-stats">
-        <article
-          v-for="stat in stats"
-          :key="stat.key"
-          class="adm-stat"
-          :class="{ 'adm-stat--featured': stat.featured }"
-        >
-          <div class="adm-stat-top">
-            <span class="adm-stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path :d="ICONS[stat.icon]" />
+    <div class="ov-row2">
+      <section class="ov-card ov-snap">
+        <div class="ov-snap-head">
+          <h2>{{ t('snapshot') }}</h2>
+          <NuxtLink v-if="can('MANAGE_PATIENTS')" to="/admin/patients" class="ov-pill">{{ t('navPatients') }}</NuxtLink>
+        </div>
+        <template v-if="loading && !data">
+          <div v-for="n in 4" :key="n" class="ov-skel-row" />
+        </template>
+        <template v-else>
+          <NuxtLink v-for="row in snapshot" :key="row.label" :to="row.to" class="ov-snap-row">
+            <span class="ov-snap-icon" :class="`tone-${row.tone}`">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true">
+                <path :d="PATH[row.icon]" />
               </svg>
             </span>
-            <div>
-              <p class="adm-stat-label">{{ stat.label }}</p>
-              <p class="adm-stat-sub">{{ stat.sub }}</p>
-            </div>
-          </div>
-          <p class="adm-stat-value">{{ num(stat.value) }}</p>
-          <div class="adm-stat-foot">
-            <NuxtLink :to="stat.to" class="font-medium">{{ stat.link }}</NuxtLink>
-            <span aria-hidden="true">→</span>
-          </div>
-        </article>
+            <span>
+              <span class="ov-snap-label">{{ row.label }}</span>
+              <span class="ov-snap-hint">{{ row.hint }}</span>
+            </span>
+            <span class="ov-snap-value">{{ num(row.value) }}</span>
+          </NuxtLink>
+        </template>
       </section>
 
-      <section class="adm-grid mt-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-        <article class="adm-card">
-          <div class="adm-card-head">
-            <h2 class="adm-card-title">{{ t('snapshot') }}</h2>
-            <NuxtLink v-if="can('MANAGE_PATIENTS')" to="/admin/patients" class="adm-btn adm-btn--sm adm-btn--pill">{{ t('patients') }}</NuxtLink>
+      <section class="ov-card ov-chart">
+        <div class="ov-chart-head">
+          <div>
+            <h2>{{ t('appointmentsPerDay') }}</h2>
+            <p class="ov-chart-sub">{{ num(periodTotal) }} {{ t('bookedLast14') }}</p>
           </div>
-          <div class="adm-card-body pt-1">
-            <NuxtLink
-              v-for="row in snapshot"
-              :key="row.label"
-              :to="row.to"
-              class="adm-list-row"
-            >
-              <div>
-                <p class="font-medium">{{ row.label }}</p>
-                <p class="text-[13px] adm-muted">{{ row.hint }}</p>
-              </div>
-              <span class="adm-chip-icon">{{ num(row.value) }}</span>
-            </NuxtLink>
-          </div>
-        </article>
-
-        <article class="adm-card">
-          <div class="adm-card-head">
-            <div>
-              <h2 class="adm-card-title">{{ t('chartTitle') }}</h2>
-              <p class="text-[13px] adm-muted mt-1">{{ num(periodTotal) }} {{ t('chartSub') }}</p>
-            </div>
-            <span class="adm-delta adm-delta--flat">{{ t('chartPeak') }} {{ num(chart.max) }}</span>
-          </div>
-          <div class="adm-card-body">
-            <div class="adm-chart">
-              <div
-                v-for="point in chart.points"
-                :key="point.day"
-                class="adm-chart-col"
-                :class="{ 'is-peak': point.count === chart.max && point.count > 0 }"
-                :title="`${dayLabel(point.day)}: ${point.count}`"
-              >
-                <span v-if="point.count > 0" class="adm-chart-value">{{ num(point.count) }}</span>
-                <div class="adm-chart-bar" :style="{ height: `${Math.max(3, point.height)}%` }" />
-                <span class="adm-chart-label">{{ dayLabel(point.day) }}</span>
-              </div>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section class="adm-card mt-5">
-        <div class="adm-card-head">
-          <h2 class="adm-card-title">{{ t('recent') }}</h2>
-          <NuxtLink v-if="can('VIEW_APPOINTMENTS')" to="/admin/appointments" class="adm-btn adm-btn--sm">{{ t('allAppointments') }}</NuxtLink>
+          <span class="ov-pill">{{ t('peak') }}: {{ num(chart.max) }}</span>
         </div>
-        <p v-if="data.recent.length === 0" class="adm-empty">
-          {{ t('recentEmpty') }}
-        </p>
-        <div v-else class="overflow-x-auto">
-          <table class="adm-table">
-            <thead>
-              <tr>
-                <th>{{ t('colPatient') }}</th>
-                <th>{{ t('colService') }}</th>
-                <th>{{ t('colWhen') }}</th>
-                <th>{{ t('colReference') }}</th>
-                <th>{{ t('colStatus') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="item in data.recent" :key="item.id">
-                <td :data-label="t('colPatient')">
-                  <div class="flex items-center gap-3">
-                    <span class="adm-chip-icon">{{ item.patient.fullName.slice(0, 2).toUpperCase() }}</span>
-                    <div>
-                      <p class="font-medium leading-tight">{{ item.patient.fullName }}</p>
-                      <p class="text-[12.5px] adm-muted" dir="ltr">{{ item.patient.phone }}</p>
-                    </div>
-                  </div>
-                </td>
-                <td :data-label="t('colService')">{{ serviceName({ nameAr: item.serviceNameAr, nameEn: item.serviceNameEn }) }}</td>
-                <td class="adm-num whitespace-nowrap" :data-label="t('colWhen')">{{ fmt(item.startsAt) }}</td>
-                <td class="adm-muted text-[13px]" :data-label="t('colReference')">{{ item.reference }}</td>
-                <td :data-label="t('colStatus')">
-                  <span class="adm-badge" :class="`adm-badge--${statusKey[item.status] ?? ''}`">
-                    <span class="adm-dot" />{{ statusLabel(item.status) }}
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="ov-chart-body">
+          <svg viewBox="0 0 720 170" preserveAspectRatio="none" role="img" :aria-label="t('appointmentsPerDay')">
+            <defs>
+              <linearGradient id="ovArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#246C95" stop-opacity=".22" />
+                <stop offset="100%" stop-color="#246C95" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <line v-for="tick in chart.ticks" :key="tick.y" x1="0" :y1="tick.y" x2="720" :y2="tick.y" stroke="#EDF2F9" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <path v-if="chart.area" :d="chart.area" fill="url(#ovArea)" />
+            <polyline
+              v-if="chart.points.length"
+              :points="chart.line"
+              fill="none"
+              stroke="#246C95"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle v-for="p in chart.points" :key="p.day" :cx="p.x" :cy="p.y" r="3" fill="#fff" stroke="#246C95" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="ov-axis" :dir="dir">
+            <span v-for="p in chart.points" :key="p.day">{{ dayLabel(p.day) }}</span>
+          </div>
         </div>
       </section>
-    </template>
-  </div>
+    </div>
+
+    <section class="ov-card ov-recent">
+      <div class="ov-recent-head">
+        <h2>{{ t('recent') }}</h2>
+        <NuxtLink to="/admin/appointments" class="an-ghost-btn">
+          {{ t('allAppointments') }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </NuxtLink>
+      </div>
+      <div v-if="data && data.recent.length === 0" class="ov-empty">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="10" y="14" width="44" height="38" rx="6" />
+          <path d="M10 26h44M22 8v10M42 8v10M26 38h12" />
+        </svg>
+        <div>
+          <p class="ov-empty-title">{{ t('recentEmpty') }}</p>
+        </div>
+      </div>
+      <ul v-else-if="data" class="ov-recent-list">
+        <li v-for="item in data.recent" :key="item.id">
+          <span class="ov-recent-name">{{ item.patient.fullName }}</span>
+          <span class="ov-recent-service">{{ serviceName(item) }}</span>
+          <span class="ov-recent-when">{{ fmt(item.startsAt) }}</span>
+          <span class="ov-recent-status" :data-status="item.status">{{ statusLabel(item.status) }}</span>
+        </li>
+      </ul>
+    </section>
+  </main>
 </template>
