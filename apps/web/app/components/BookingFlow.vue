@@ -47,15 +47,16 @@ const formEl = ref<HTMLFormElement | null>(null)
 
 const clinicTz = 'Africa/Cairo'
 
-/** One digit style per language, same rule as the dashboard. */
-const digits = computed(() => new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB'))
+/** Booking figures, days and times print in Latin digits in both languages. */
+const numLocale = computed(() => (locale.value === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'))
+const digits = computed(() => new Intl.NumberFormat(numLocale.value))
 function num(value: number): string {
   return digits.value.format(value)
 }
 
 /** Years are never grouped: ٢٠٢٦, not ٢٬٠٢٦. */
 function yearNum(value: number): string {
-  return new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { useGrouping: false }).format(value)
+  return new Intl.NumberFormat(numLocale.value, { useGrouping: false }).format(value)
 }
 
 const selectedService = computed(() => services.value.find((s) => s.id === selectedServiceId.value) || null)
@@ -70,15 +71,16 @@ function serviceDescription(service: ServiceDto): string {
 }
 
 function formatTime(iso: string): string {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
-    hour: '2-digit',
+  return new Intl.DateTimeFormat(numLocale.value, {
+    hour: 'numeric',
     minute: '2-digit',
+    hour12: true,
     timeZone: clinicTz,
   }).format(new Date(iso))
 }
 
 function formatDate(iso: string): string {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+  return new Intl.DateTimeFormat(numLocale.value, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -152,7 +154,7 @@ function shiftMonth(direction: number) {
 }
 
 function dayNumber(iso: string) {
-  return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', timeZone: clinicTz }).format(new Date(`${iso}T12:00:00Z`))
+  return new Intl.DateTimeFormat(numLocale.value, { day: 'numeric', timeZone: clinicTz }).format(new Date(`${iso}T12:00:00Z`))
 }
 
 async function loadServices() {
@@ -361,7 +363,7 @@ onMounted(loadServices)
             <select v-model="selectedServiceId" required @change="onServiceChange">
               <option value="" disabled>{{ t('book.service_pick') }}</option>
               <option v-for="service in services" :key="service.id" :value="service.id">
-                {{ serviceName(service) }} · {{ num(service.durationMinutes) }} {{ t('book.minutes') }}
+                {{ serviceName(service) }} ({{ num(service.durationMinutes) }} {{ t('book.minutes') }})
               </option>
             </select>
             <span>{{ t('book.service') }}</span>

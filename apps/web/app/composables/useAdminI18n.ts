@@ -661,9 +661,12 @@ export function useAdminI18n() {
     }
   }
 
-  const numberFormat = computed(() => new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB'))
+  // Client decision (edit list item 24): the dashboard prints Latin digits in
+  // both languages, because an Arabic-Indic zero reads as a speck at display size.
+  const numLocale = computed(() => (locale.value === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'))
+  const numberFormat = computed(() => new Intl.NumberFormat(numLocale.value))
 
-  /** One digit style per language: Arabic-Indic digits in Arabic, Latin digits in English. */
+  /** Latin digits in both languages. */
   function num(value: number | string | null | undefined): string {
     if (value === null || value === undefined || value === '') return ''
     const parsed = typeof value === 'number' ? value : Number(value)
@@ -688,11 +691,11 @@ export function useAdminI18n() {
     return year && month && day ? { day, month, year } : null
   }
 
-  /** Years are never grouped: ٢٠٢٦, not ٢٬٠٢٦. */
+  /** Years are never grouped: 2026, not 2,026. */
   function yearDigits(value: string | number): string {
     const parsed = typeof value === 'number' ? value : Number(value)
     if (!Number.isFinite(parsed)) return String(value)
-    return new Intl.NumberFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', { useGrouping: false }).format(parsed)
+    return new Intl.NumberFormat(numLocale.value, { useGrouping: false }).format(parsed)
   }
 
   /** ٢٣/١٢/٢٠٢٦ in Arabic, 23/12/2026 in English. */
@@ -702,11 +705,11 @@ export function useAdminI18n() {
     return `${num(parts.day)}/${num(parts.month)}/${yearDigits(parts.year)}`
   }
 
-  /** ٢:٠٠ م in Arabic, 2:00 pm in English. */
+  /** 2:00 م in Arabic, 2:00 pm in English. */
   function formatClock(iso: string): string {
     const date = new Date(iso)
     if (Number.isNaN(date.getTime())) return ''
-    return new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-EG' : 'en-GB', {
+    return new Intl.DateTimeFormat(numLocale.value, {
       hour: 'numeric',
       minute: '2-digit',
       hour12: true,
