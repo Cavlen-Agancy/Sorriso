@@ -64,6 +64,7 @@
   position: absolute; inset-inline-start: 50%; bottom: 96px; transform: translateX(-50%);
   width: 150px; height: 150px; color: #E3EBF6; pointer-events: none;
 }
+[dir="rtl"] .an-tooth { transform: translateX(50%); }
 .an-user {
   margin-top: auto; border: 1px solid var(--ov-line); border-radius: 14px;
   padding: 10px; display: flex; flex-direction: column; gap: 8px; background: #fff;
@@ -132,7 +133,7 @@
 .ov-hero::before {
   content: ""; position: absolute; inset: 0;
   background-image: url("/images/reception-1.webp");
-  background-size: cover; background-position: center 40%;
+  background-size: cover; background-position: center 72%;
   opacity: .1; filter: saturate(.55);
 }
 .ov-hero::after {
@@ -285,6 +286,9 @@
 .ov-skel-block { min-height: 148px; background: #EDF3FA; border-color: #E6EDF6; animation: ov-shimmer 1.4s ease-in-out infinite; }
 .ov-skel-row { height: 52px; border-radius: 10px; background: #F1F6FC; margin-bottom: 8px; animation: ov-shimmer 1.4s ease-in-out infinite; }
 
+@media (max-width: 720px) {
+  .an-top .an-ghost-btn { display: none; }
+}
 @media (max-width: 900px) {
   .ov-recent-list li { grid-template-columns: 1fr auto; row-gap: 4px; }
   .ov-recent-service, .ov-recent-when { grid-column: 1 / -1; }
