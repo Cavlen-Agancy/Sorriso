@@ -60,23 +60,34 @@ const stats = computed(() => {
   ].filter((stat) => can(stat.perm))
 })
 
+const peak = computed(() => Math.max(0, ...(data.value?.series ?? []).map((p) => p.count)))
+
 const chart = computed(() => {
   const series = data.value?.series ?? []
-  const max = Math.max(1, ...series.map((p) => p.count))
+  // The badge reports the real peak; the scale only borrows a floor of 1 so an
+  // all-zero series still draws a baseline instead of collapsing.
+  const top = peak.value <= 4 ? Math.max(1, peak.value) : Math.ceil(peak.value / 4) * 4
+  const steps = peak.value <= 4 ? Math.max(1, peak.value) : 4
   const n = Math.max(1, series.length - 1)
   const plot = { w: 720, h: 170, top: 10 }
   const points = series.map((p, i) => {
     const step = plot.w / n
     const x = dir.value === 'rtl' ? plot.w - i * step : i * step
-    return { ...p, x, y: plot.top + (1 - p.count / max) * (plot.h - plot.top) }
+    return { ...p, x, y: plot.top + (1 - p.count / top) * (plot.h - plot.top) }
   })
   return {
-    max,
+    top,
     points,
     line: points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),
     area: points.length ? `M0,${plot.h} L${points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L')} L${plot.w},${plot.h} Z` : '',
     plot,
-    ticks: [0, 0.5, 1].map((f) => ({ y: plot.top + f * (plot.h - plot.top), value: Math.round(max * (1 - f)) })),
+    ticks: Array.from({ length: steps + 1 }, (_, i) => {
+      const value = Math.round(top - (i * top) / steps)
+      return {
+        value,
+        pct: ((plot.top + (1 - value / top) * (plot.h - plot.top)) / plot.h) * 100,
+      }
+    }),
   }
 })
 
@@ -114,6 +125,9 @@ function dayLabel(day: string) {
   return new Intl.DateTimeFormat(adminLocale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: '2-digit' })
     .format(new Date(`${day}T12:00:00`))
 }
+
+/** Counts on this page print in Latin digits: Arabic-Indic zero is a dot, which reads as a speck at display size. */
+const bigNum = (value: number) => new Intl.NumberFormat('en-US').format(value)
 
 const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.today) : ''))
 </script>
@@ -160,7 +174,7 @@ const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.toda
         </span>
         <p class="ov-kpi-title">{{ stat.label }}</p>
         <p class="ov-kpi-sub">{{ stat.sub }}</p>
-        <p class="ov-kpi-value">{{ num(stat.value) }}</p>
+        <p class="ov-kpi-value">{{ bigNum(stat.value) }}</p>
         <NuxtLink :to="stat.to" class="ov-kpi-link">
           {{ stat.link }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
@@ -195,7 +209,7 @@ const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.toda
               <span class="ov-snap-label">{{ row.label }}</span>
               <span class="ov-snap-hint">{{ row.hint }}</span>
             </span>
-            <span class="ov-snap-value">{{ num(row.value) }}</span>
+            <span class="ov-snap-value">{{ bigNum(row.value) }}</span>
           </NuxtLink>
         </template>
       </section>
@@ -204,32 +218,45 @@ const todayLabel = computed(() => (data.value?.today ? formatDay(data.value.toda
         <div class="ov-chart-head">
           <div>
             <h2>{{ t('appointmentsPerDay') }}</h2>
-            <p class="ov-chart-sub">{{ num(periodTotal) }} {{ t('bookedLast14') }}</p>
+            <p class="ov-chart-sub">{{ bigNum(periodTotal) }} {{ t('bookedLast14') }}</p>
           </div>
-          <span class="ov-pill">{{ t('peak') }}: {{ num(chart.max) }}</span>
+          <span class="ov-pill">{{ t('peak') }}: {{ bigNum(peak) }}</span>
         </div>
         <div class="ov-chart-body">
-          <svg viewBox="0 0 720 170" preserveAspectRatio="none" role="img" :aria-label="t('appointmentsPerDay')">
-            <defs>
-              <linearGradient id="ovArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#246C95" stop-opacity=".22" />
-                <stop offset="100%" stop-color="#246C95" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <line v-for="tick in chart.ticks" :key="tick.y" x1="0" :y1="tick.y" x2="720" :y2="tick.y" stroke="#EDF2F9" stroke-width="1" vector-effect="non-scaling-stroke" />
-            <path v-if="chart.area" :d="chart.area" fill="url(#ovArea)" />
-            <polyline
-              v-if="chart.points.length"
-              :points="chart.line"
-              fill="none"
-              stroke="#246C95"
-              stroke-width="2"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              vector-effect="non-scaling-stroke"
-            />
-            <circle v-for="p in chart.points" :key="p.day" :cx="p.x" :cy="p.y" r="3" fill="#fff" stroke="#246C95" stroke-width="1.6" vector-effect="non-scaling-stroke" />
-          </svg>
+          <div class="ov-plot">
+            <div class="ov-plot-y" aria-hidden="true">
+              <span v-for="tick in chart.ticks" :key="`y-${tick.value}`" :style="{ top: `${tick.pct}%` }">{{ bigNum(tick.value) }}</span>
+            </div>
+            <div class="ov-plot-area">
+              <span
+                v-for="tick in chart.ticks"
+                :key="`g-${tick.value}`"
+                class="ov-grid-line"
+                :style="{ top: `${tick.pct}%` }"
+                aria-hidden="true"
+              />
+              <svg viewBox="0 0 720 170" preserveAspectRatio="none" role="img" :aria-label="t('appointmentsPerDay')">
+                <defs>
+                  <linearGradient id="ovArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#246C95" stop-opacity=".22" />
+                    <stop offset="100%" stop-color="#246C95" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path v-if="chart.area" :d="chart.area" fill="url(#ovArea)" />
+                <polyline
+                  v-if="chart.points.length"
+                  :points="chart.line"
+                  fill="none"
+                  stroke="#246C95"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  vector-effect="non-scaling-stroke"
+                />
+                <circle v-for="p in chart.points" :key="p.day" :cx="p.x" :cy="p.y" r="3" fill="#fff" stroke="#246C95" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+              </svg>
+            </div>
+          </div>
           <div class="ov-axis" :dir="dir">
             <span v-for="p in chart.points" :key="p.day">{{ dayLabel(p.day) }}</span>
           </div>

@@ -205,9 +205,18 @@
 .ov-chart-head .ov-pill { margin-inline-start: auto; }
 .ov-chart-sub { font-size: 12.5px; color: var(--ov-muted); }
 .ov-chart-body { margin-top: 10px; }
-.ov-chart-body svg { width: 100%; height: 178px; display: block; }
+.ov-plot { display: flex; gap: 8px; align-items: stretch; }
+.ov-plot-y { position: relative; width: 24px; height: 170px; flex: 0 0 24px; }
+.ov-plot-y span {
+  position: absolute; inset-inline-end: 0; transform: translateY(-50%);
+  font-size: 10.5px; color: #93A3B6; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.ov-plot-area { position: relative; flex: 1 1 auto; min-width: 0; height: 170px; }
+.ov-grid-line { position: absolute; inset-inline: 0; height: 1px; background: #EDF2F9; }
+.ov-plot-area svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
 @media (max-width: 900px) { .ov-axis span:nth-child(even) { visibility: hidden; } }
-.ov-axis { display: grid; grid-template-columns: repeat(14, 1fr); margin-top: 6px; }
+.ov-axis { display: grid; grid-template-columns: repeat(14, 1fr); margin-top: 6px; margin-inline-start: 32px; }
 .ov-axis span { font-size: 10.5px; color: #93A3B6; text-align: center; font-variant-numeric: tabular-nums; }
 .ov-kpi-value, .ov-snap-value { font-variant-numeric: tabular-nums; }
 
