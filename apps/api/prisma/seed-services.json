@@ -78,5 +78,35 @@
     "durationMinutes": 30,
     "sortOrder": 8,
     "isActive": true
+  },
+  {
+    "slug": "orthodontics",
+    "nameAr": "تقويم الأسنان",
+    "nameEn": "Orthodontics",
+    "descriptionAr": "تقويم معدني وسيراميك وشفاف لتصحيح تناسق الأسنان.",
+    "descriptionEn": "Metal, ceramic and clear braces to align your teeth.",
+    "durationMinutes": 30,
+    "sortOrder": 9,
+    "isActive": true
+  },
+  {
+    "slug": "dental-implants",
+    "nameAr": "زراعة الأسنان",
+    "nameEn": "Dental Implants",
+    "descriptionAr": "تعويض جذور الأسنان بزرعات من التيتانيوم وتركيبات ثابتة.",
+    "descriptionEn": "Titanium implants that replace tooth roots, with fixed restorations.",
+    "durationMinutes": 30,
+    "sortOrder": 10,
+    "isActive": true
+  },
+  {
+    "slug": "gum-treatment",
+    "nameAr": "علاج اللثة",
+    "nameEn": "Gum Treatment",
+    "descriptionAr": "تشخيص أمراض اللثة والوقاية منها وعلاجها.",
+    "descriptionEn": "Diagnosis, prevention and treatment of gum disease.",
+    "durationMinutes": 30,
+    "sortOrder": 11,
+    "isActive": true
   }
 ]
