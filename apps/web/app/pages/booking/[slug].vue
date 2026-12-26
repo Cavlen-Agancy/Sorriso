@@ -3,7 +3,12 @@ definePageMeta({ layout: 'home' })
 const { t } = useI18n()
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
-useSeoMeta({ title: () => t('book.title'), description: () => t('book.lead') })
+useSeoMeta({ title: () => t('book.title'), description: () => t('book.lead') ,
+  ogTitle: () => t('book.title'),
+  ogDescription: () => t('book.lead'),
+  ogImage: () => '/og-cover.jpg',
+  twitterCard: 'summary_large_image',
+})
 </script>
 
 <template>

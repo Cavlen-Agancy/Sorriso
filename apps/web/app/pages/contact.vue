@@ -1,7 +1,12 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'home' })
 const { t } = useI18n()
-useSeoMeta({ title: () => t('s2.visit_title'), description: () => t('s2.hero_sub') })
+useSeoMeta({ title: () => t('s2.visit_title'), description: () => t('s2.hero_sub') ,
+  ogTitle: () => t('s2.visit_title'),
+  ogDescription: () => t('s2.visit_lead'),
+  ogImage: () => '/og-cover.jpg',
+  twitterCard: 'summary_large_image',
+})
 </script>
 
 <template>

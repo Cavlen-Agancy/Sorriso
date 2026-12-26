@@ -25,7 +25,12 @@ const service = computed(() => data.value!.service)
 const title = computed(() => (locale.value === 'ar' ? service.value.nameAr : service.value.nameEn))
 const description = computed(() => (locale.value === 'ar' ? service.value.descriptionAr : service.value.descriptionEn) || '')
 
-useSeoMeta({ title: () => `${title.value} | ${t('s2.brandName')}`, description: () => description.value })
+useSeoMeta({ title: () => `${title.value} | ${t('s2.brandName')}`, description: () => description.value ,
+  ogTitle: () => `${title.value} | ${t('s2.brandName')}`,
+  ogDescription: () => description.value,
+  ogImage: () => '/og-cover.jpg',
+  twitterCard: 'summary_large_image',
+})
 </script>
 
 <template>

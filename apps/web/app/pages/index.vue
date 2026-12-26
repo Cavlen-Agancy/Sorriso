@@ -17,6 +17,10 @@ const services = computed(() =>
 useSeoMeta({
   title: () => t('home.meta.title'),
   description: () => t('home.meta.description'),
+  ogTitle: () => t('home.meta.title'),
+  ogDescription: () => t('home.meta.description'),
+  ogImage: () => '/og-cover.jpg',
+  twitterCard: 'summary_large_image',
 })
 </script>
 

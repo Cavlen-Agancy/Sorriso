@@ -20,6 +20,10 @@ const services = computed(() => data.value?.services ?? [])
 useSeoMeta({
   title: () => `${t('s2.navServices')} | ${t('s2.brandName')}`,
   description: () => t('s2.services_intro'),
+  ogTitle: () => `${t('s2.navServices')} | ${t('s2.brandName')}`,
+  ogDescription: () => t('s2.services_intro'),
+  ogImage: () => '/og-cover.jpg',
+  twitterCard: 'summary_large_image',
 })
 </script>
 
