@@ -420,3 +420,35 @@
   .s2 .fs-dot {height: 44px; padding: 21px 4px; background-clip: content-box; box-sizing: border-box;}
   .consent-banner .btn {min-height: 44px;}
 }
+
+/* ── Public page motion. This file is loaded by nuxt.config; main.css is not,
+   which is why the first version of this never reached the browser.
+   Sections are hidden only while `motion-ready` sits on <html> (an inline
+   script in the public layout sets it before first paint). Scoped to
+   [data-motion], so the dashboard never sees it. If the observer never runs,
+   the 3.5s fallback shows everything anyway. ── */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-motion] main section {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: motion-fallback 1ms linear 3.5s forwards;
+  }
+  html.motion-ready [data-motion] main section.is-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes motion-fallback {
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-motion] main section {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
