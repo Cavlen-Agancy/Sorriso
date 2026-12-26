@@ -22,6 +22,7 @@
   --ov-soft: #F7FAFE;
   --ov-grid: #EDF2F9;
   --ov-control-ink: #44576E;
+  --ov-faint: #5C6E85;
   --ov-hero-veil: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.86) 55%, rgba(255,255,255,.62) 100%);
   --ov-hero-tint: #DCE8F6;
 
@@ -34,7 +35,7 @@
   --adm-border-strong: #D7E2EF;
   --adm-ink: #0F2742;
   --adm-muted: #5C6E85;
-  --adm-faint: #93A3B6;
+  --adm-faint: #5C6E85;
   --adm-accent: #14568C;
   --adm-accent-deep: #0E2A47;
   --adm-accent-tint: #E8F0FA;
@@ -76,7 +77,7 @@
 .an-group { margin-bottom: 18px; }
 .an-group-label {
   font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase;
-  color: #9AA9BC; font-weight: 600; padding: 0 10px; margin-bottom: 8px;
+  color: var(--ov-faint); font-weight: 600; padding: 0 10px; margin-bottom: 8px;
 }
 .an-nav-item {
   display: flex; align-items: center; gap: 10px;
@@ -248,7 +249,7 @@
 .ov-plot-y { position: relative; width: 24px; height: 170px; flex: 0 0 24px; }
 .ov-plot-y span {
   position: absolute; inset-inline-end: 0; transform: translateY(-50%);
-  font-size: 10.5px; color: #93A3B6; font-variant-numeric: tabular-nums; line-height: 1;
+  font-size: 10.5px; color: var(--ov-faint); font-variant-numeric: tabular-nums; line-height: 1;
 }
 .ov-plot-area { position: relative; flex: 1 1 auto; min-width: 0; height: 170px; }
 .ov-grid-line { position: absolute; inset-inline: 0; height: 1px; background: var(--ov-grid); }
@@ -256,7 +257,7 @@
 
 @media (max-width: 900px) { .ov-axis span:nth-child(even) { visibility: hidden; } }
 .ov-axis { display: grid; grid-template-columns: repeat(14, 1fr); margin-top: 6px; margin-inline-start: 32px; }
-.ov-axis span { font-size: 10.5px; color: #93A3B6; text-align: center; font-variant-numeric: tabular-nums; }
+.ov-axis span { font-size: 10.5px; color: var(--ov-faint); text-align: center; font-variant-numeric: tabular-nums; }
 .ov-kpi-value, .ov-snap-value { font-variant-numeric: tabular-nums; }
 
 .ov-recent { padding: 16px 18px 20px; }
@@ -377,10 +378,13 @@
   --ov-soft: #1B2C37;
   --ov-grid: #22343F;
   --ov-control-ink: #C6D5DF;
+  --ov-faint: #9FB2C6;
   --ov-hero-tint: #16242E;
   --ov-hero-veil: linear-gradient(90deg, rgba(14,26,34,.95) 0%, rgba(14,26,34,.88) 55%, rgba(14,26,34,.66) 100%);
   color-scheme: dark;
 }
+/* grid lines read a touch stronger in dark */
+.ov[data-theme='dark'] .ov-grid-line { background: #2A3F4E; }
 .ov[data-theme='dark'] .ov-hero::before { opacity: .12; filter: saturate(.4) brightness(.8); }
 .ov[data-theme='dark'] .ov-hero-icon { background: #1D4A6B; }
 .ov[data-theme='dark'] .an-avatar { background: #246C95; }
