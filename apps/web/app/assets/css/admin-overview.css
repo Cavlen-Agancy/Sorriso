@@ -417,3 +417,11 @@ html[data-admin-theme='light'] body { background: #F4F7FC; }
 .ov[data-theme='dark'] .cal-month-cell.is-closed {
   background-image: repeating-linear-gradient(135deg, transparent 0 10px, #22343F 10px 20px);
 }
+
+/* calendar closed-day hatch in the new palette */
+.ov .cal-col.is-closed .cal-col-body {
+  background: repeating-linear-gradient(135deg, #F4F7FC 0 8px, #E8EFF8 8px 16px);
+}
+.ov .cal-month-cell.is-closed {
+  background-image: repeating-linear-gradient(135deg, transparent 0 10px, #E8EFF8 10px 20px);
+}
