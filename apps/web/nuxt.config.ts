@@ -1,7 +1,7 @@
 const apiOrigin = process.env.API_ORIGIN ?? 'http://localhost:4000'
 // Link previews need an absolute image URL. It is baked at build time from the
 // public origin the deploy passes in, so no runtime composable is involved.
-const publicOrigin = process.env.NUXT_PUBLIC_SITE_URL ?? ''
+const publicOrigin = process.env.NUXT_PUBLIC_SITE_URL || 'https://sorriso.2.24.50.216.sslip.io'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -29,9 +29,17 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'ar', dir: 'rtl' },
-      meta: publicOrigin
-        ? [{ property: 'og:image', content: `${publicOrigin}/og-cover.jpg` }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }]
-        : [],
+      // Link previews: absolute URLs, JPEG, 1200x630 — what WhatsApp and
+      // Facebook actually read. Baked at build time so no runtime code is involved.
+      meta: [
+        { property: 'og:image', content: `${publicOrigin}/og-cover.jpg` },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'عيادات سوريسو لطب الأسنان' },
+        { property: 'og:type', content: 'website' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: `${publicOrigin}/og-cover.jpg` },
+      ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/cairo-700-arabic.woff2', crossorigin: 'anonymous' },
