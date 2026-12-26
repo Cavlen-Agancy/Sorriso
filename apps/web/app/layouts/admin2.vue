@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { user, logout, can } = useAdminAuth()
+const { theme, toggleTheme } = useAdminTheme()
 const { locale, dir, t, setLocale, roleName } = useAdminI18n()
 const route = useRoute()
 
@@ -7,6 +8,8 @@ useHead({
   htmlAttrs: {
     lang: computed(() => (locale.value === 'ar' ? 'ar' : 'en')),
     dir: computed(() => dir.value),
+    // Server-rendered so the canvas is already dark on the first byte.
+    'data-admin-theme': computed(() => theme.value),
   },
 })
 
@@ -70,7 +73,7 @@ watch(() => route.path, () => { open.value = false })
 </script>
 
 <template>
-  <div class="adm ov" :dir="dir">
+  <div class="adm ov" :dir="dir" :data-theme="theme">
     <div v-if="open" class="an-scrim" @click="open = false" />
     <aside class="an-side" :class="{ 'is-open': open }">
       <NuxtLink to="/admin" class="an-logo" :aria-label="t('brand')">
@@ -126,6 +129,21 @@ watch(() => route.path, () => { open.value = false })
           <strong>{{ currentLabel }}</strong>
         </div>
         <div class="an-top-actions">
+          <button
+            class="an-iconbtn"
+            type="button"
+            :aria-label="theme === 'dark' ? (locale === 'ar' ? 'الوضع النهاري' : 'Light mode') : (locale === 'ar' ? 'الوضع الليلي' : 'Dark mode')"
+            :title="theme === 'dark' ? (locale === 'ar' ? 'الوضع النهاري' : 'Light mode') : (locale === 'ar' ? 'الوضع الليلي' : 'Dark mode')"
+            @click="toggleTheme"
+          >
+            <svg v-if="theme === 'dark'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
           <div class="an-lang" role="group" :aria-label="locale === 'ar' ? 'اللغة' : 'Language'">
             <button type="button" :class="{ 'is-on': locale === 'ar' }" @click="setLocale('ar')">AR</button>
             <button type="button" :class="{ 'is-on': locale === 'en' }" @click="setLocale('en')">EN</button>
