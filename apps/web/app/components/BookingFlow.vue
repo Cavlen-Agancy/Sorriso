@@ -449,7 +449,10 @@ onMounted(loadServices)
           </button>
         </div>
         <p class="bkq-note">{{ t('book.pending_note') }}</p>
-        <p class="bkq-note bkq-note--muted">{{ t('book.privacy_note') }}</p>
+        <p class="bkq-note bkq-note--muted">
+          {{ t('book.privacy_note') }}
+          <NuxtLink :to="localePath('/privacy')" class="bkq-privacy-link">{{ locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}</NuxtLink>
+        </p>
       </form>
     </div>
   </section>
@@ -543,6 +546,7 @@ onMounted(loadServices)
 .bkq-error--box { padding: 12px 14px; border-radius: 12px; background: #FBE7E1; }
 
 .bkq-actions { margin-top: 22px; }
+.bkq-privacy-link { font-weight: 600; text-decoration: underline; color: inherit; }
 .bkq-submit {
   width: 100%; padding: 16px 20px; border: 0; border-radius: 14px;
   background: #123A52; color: #FFFCF5; font: inherit; font-size: 15.5px; font-weight: 800;

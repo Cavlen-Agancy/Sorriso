@@ -82,7 +82,12 @@ const address = computed(() => {
       </div>
     </div>
     <div class="shell footer-bottom">
-      <span>{{ t('s2.copyright') }}</span><span>{{ t('s2.place') }}</span>
+      <span>{{ t('s2.copyright') }}</span>
+      <span class="footer-legal">
+        <NuxtLink :to="localePath('/privacy')">{{ locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}</NuxtLink>
+        <span aria-hidden="true">·</span>
+        <span>{{ t('s2.place') }}</span>
+      </span>
     </div>
   </footer>
 </template>

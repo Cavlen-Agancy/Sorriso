@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const { state, acceptAll, rejectAll, save } = useConsent()
 const showDetails = ref(false)
 const analytics = ref(state.value.analytics)
@@ -48,6 +49,7 @@ function confirmChoices() {
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p class="max-w-[640px] text-sm leading-relaxed" style="color: var(--caption)">
           {{ t('cookieConsent.body') }}
+          <NuxtLink :to="localePath('/privacy')" class="font-semibold underline">{{ locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy' }}</NuxtLink>
         </p>
         <div class="flex flex-wrap items-center gap-2">
           <button class="btn btn-outline !px-4 !py-2.5 text-sm" type="button" @click="showDetails = !showDetails">
