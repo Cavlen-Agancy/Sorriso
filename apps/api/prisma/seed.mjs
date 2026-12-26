@@ -103,14 +103,10 @@ async function seedServices() {
         sortOrder: row.sortOrder,
         isActive: row.isActive,
       },
-      update: {
-        nameAr: row.nameAr,
-        nameEn: row.nameEn,
-        descriptionAr: row.descriptionAr,
-        descriptionEn: row.descriptionEn,
-        durationMinutes: row.durationMinutes,
-        sortOrder: row.sortOrder,
-      },
+      // Existing services are owned by the admin panel (names, copy, durations,
+      // ordering are all editable there). The seed only creates missing rows so a
+      // deploy never overwrites what the clinic changed.
+      update: {},
     })
   }
   console.log(`[seed] services: ${rows.length}`)
