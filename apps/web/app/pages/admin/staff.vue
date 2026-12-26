@@ -45,7 +45,10 @@ async function load() {
 
 function newUser() {
   clearErrors()
-  editingUser.value = { fullName: '', email: '', password: '', isActive: true, role: roles.value[0] ? { id: roles.value[0].id, name: roles.value[0].name } : undefined }
+  // A new member is almost always front desk, so Receptionist is the default
+  // rather than whichever role happens to sort first (that was Owner).
+  const preset = roles.value.find((r) => r.name === 'RECEPTIONIST') ?? roles.value[0]
+  editingUser.value = { fullName: '', email: '', password: '', isActive: true, role: preset ? { id: preset.id, name: preset.name } : undefined }
 }
 
 function editUser(row: UserRow) {

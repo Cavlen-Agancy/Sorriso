@@ -15,6 +15,7 @@ const email = ref('')
 const password = ref('')
 const error = ref('')
 const submitting = ref(false)
+const showPassword = ref(false)
 
 async function submit() {
   error.value = ''
@@ -52,7 +53,32 @@ async function submit() {
         <input id="email" v-model="email" class="adm-input mb-4" type="email" autocomplete="username" required>
 
         <label class="adm-label" for="password">{{ t('password') }}</label>
-        <input id="password" v-model="password" class="adm-input mb-4" type="password" autocomplete="current-password" required>
+        <div class="pw-wrap mb-4">
+          <input
+            id="password"
+            v-model="password"
+            class="adm-input"
+            :type="showPassword ? 'text' : 'password'"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            class="pw-toggle"
+            type="button"
+            :aria-label="showPassword ? t('hidePassword') : t('showPassword')"
+            :title="showPassword ? t('hidePassword') : t('showPassword')"
+            :aria-pressed="showPassword"
+            @click="showPassword = !showPassword"
+          >
+            <svg v-if="showPassword" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18">
+              <path d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.8 2.8M9.4 5.4A9.6 9.6 0 0 1 12 5c5 0 9 4.6 9 7 0 .9-.6 2.1-1.7 3.2M6.2 6.6C4.2 8 3 9.9 3 12c0 2.4 4 7 9 7 1.3 0 2.5-.3 3.6-.8" />
+            </svg>
+            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18">
+              <path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
 
         <p v-if="error" class="adm-alert adm-alert--error mb-4">{{ error }}</p>
 

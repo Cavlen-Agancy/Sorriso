@@ -439,3 +439,13 @@ html[data-admin-theme='light'] body { background: #E9F0F8; }
 .ov .cal-page .cal-month-cell.is-closed {
   background-image: repeating-linear-gradient(135deg, transparent 0 10px, #E8EFF8 10px 20px);
 }
+
+/* password field with a show/hide control (admin login) */
+.pw-wrap { position: relative; }
+.pw-wrap .adm-input { padding-inline-end: 46px; width: 100%; }
+.pw-toggle {
+  position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--adm-muted); display: grid; place-items: center; cursor: pointer;
+}
+.pw-toggle:hover { background: var(--adm-surface-alt); color: var(--adm-ink); }
