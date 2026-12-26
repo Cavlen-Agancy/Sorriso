@@ -4,7 +4,7 @@ const { t } = useI18n()
 useSeoMeta({ title: () => t('s2.visit_title'), description: () => t('s2.hero_sub') ,
   ogTitle: () => t('s2.visit_title'),
   ogDescription: () => t('s2.visit_lead'),
-  ogImage: () => `${useRuntimeConfig().public.siteUrl}/og-cover.jpg`,
+  ogImage: () => '/og-cover.jpg',
   twitterCard: 'summary_large_image',
 })
 </script>

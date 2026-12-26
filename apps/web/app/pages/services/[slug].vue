@@ -28,7 +28,7 @@ const description = computed(() => (locale.value === 'ar' ? service.value.descri
 useSeoMeta({ title: () => `${title.value} | ${t('s2.brandName')}`, description: () => description.value ,
   ogTitle: () => `${title.value} | ${t('s2.brandName')}`,
   ogDescription: () => description.value,
-  ogImage: () => `${useRuntimeConfig().public.siteUrl}/og-cover.jpg`,
+  ogImage: () => '/og-cover.jpg',
   twitterCard: 'summary_large_image',
 })
 </script>

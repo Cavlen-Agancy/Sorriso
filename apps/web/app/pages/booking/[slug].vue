@@ -6,7 +6,7 @@ const slug = computed(() => String(route.params.slug))
 useSeoMeta({ title: () => t('book.title'), description: () => t('book.lead') ,
   ogTitle: () => t('book.title'),
   ogDescription: () => t('book.lead'),
-  ogImage: () => `${useRuntimeConfig().public.siteUrl}/og-cover.jpg`,
+  ogImage: () => '/og-cover.jpg',
   twitterCard: 'summary_large_image',
 })
 </script>

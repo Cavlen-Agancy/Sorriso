@@ -22,7 +22,7 @@ useSeoMeta({
   description: () => t('s2.services_intro'),
   ogTitle: () => `${t('s2.navServices')} | ${t('s2.brandName')}`,
   ogDescription: () => t('s2.services_intro'),
-  ogImage: () => `${useRuntimeConfig().public.siteUrl}/og-cover.jpg`,
+  ogImage: () => '/og-cover.jpg',
   twitterCard: 'summary_large_image',
 })
 </script>
