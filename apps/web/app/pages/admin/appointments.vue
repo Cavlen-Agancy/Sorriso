@@ -264,7 +264,7 @@ onMounted(async () => {
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
+      <AdminSkeleton v-if="loading" variant="table" :rows="6" :columns="5" />
       <AdminEmpty
         v-else-if="items.length === 0"
         :icon="activeFilters || filters.q ? 'search' : 'calendar'"

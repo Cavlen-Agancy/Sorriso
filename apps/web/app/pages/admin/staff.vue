@@ -156,7 +156,7 @@ onMounted(load)
     </header>
 
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
-    <p v-if="loading" class="adm-page-sub">{{ t('stLoading') }}</p>
+    <AdminSkeleton v-if="loading" variant="table" :rows="4" :columns="5" />
 
     <section class="adm-card overflow-x-auto">
       <table class="adm-table">

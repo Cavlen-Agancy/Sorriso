@@ -438,3 +438,63 @@
 .adm-empty__icon svg { width: 22px; height: 22px; }
 .adm-empty__title { font-size: 15px; font-weight: 600; color: var(--adm-ink); }
 .adm-empty__body { font-size: 13.5px; line-height: 1.7; color: var(--adm-muted); max-width: 42ch; }
+
+/* ---------------------------------------------------------------- skeletons
+   Shown while a page loads. The bars match the height and rhythm of the real
+   rows and cards, so nothing jumps when the data arrives. */
+.adm-skel { padding: 4px 0; }
+.adm-skel__bar {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #EEF2F4 0%, #E4EAEE 40%, #EEF2F4 80%);
+  background-size: 200% 100%;
+  animation: adm-skel-shimmer 1.25s ease-in-out infinite;
+}
+@keyframes adm-skel-shimmer {
+  from { background-position: 130% 0; }
+  to { background-position: -30% 0; }
+}
+.adm-skel__row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--adm-border);
+}
+.adm-skel__row:last-child { border-bottom: 0; }
+.adm-skel__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--adm-border);
+  border-radius: 16px;
+  background: var(--adm-surface);
+}
+.adm-skel--stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.adm-skel__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--adm-border);
+  border-radius: 14px;
+  background: var(--adm-surface);
+}
+.adm-skel--cards { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.adm-skel__field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.adm-skel--form { padding: 4px; }
+@media (max-width: 900px) {
+  .adm-skel--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-skel__bar { animation: none; }
+}
+
+/* Dashboard: the skeleton stands where the real blocks will be. */
+.adm-dash-skeleton { display: flex; flex-direction: column; gap: 20px; }
+.adm-skel-split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+@media (max-width: 900px) {
+  .adm-skel-split { grid-template-columns: 1fr; }
+}

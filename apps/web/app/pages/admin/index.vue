@@ -133,7 +133,13 @@ function dayLabel(day: string) {
       <button class="font-semibold underline ms-2" type="button" @click="load">{{ t('retry') }}</button>
     </p>
 
-    <p v-if="loading && !data" class="adm-alert">{{ t('loading') }}</p>
+    <div v-if="loading && !data" class="adm-dash-skeleton">
+      <AdminSkeleton variant="stats" />
+      <div class="adm-skel-split">
+        <AdminSkeleton variant="cards" :rows="3" />
+        <AdminSkeleton variant="cards" :rows="4" />
+      </div>
+    </div>
 
     <template v-if="data">
       <section class="adm-stats">

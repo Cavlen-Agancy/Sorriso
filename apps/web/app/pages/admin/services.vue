@@ -113,7 +113,7 @@ onMounted(load)
     <p v-if="error" class="adm-alert adm-alert--error mb-3">{{ error }}</p>
 
     <div class="adm-card overflow-x-auto">
-      <p v-if="loading" class="p-6 text-sm adm-muted">{{ t('apLoading') }}</p>
+      <AdminSkeleton v-if="loading" variant="table" :rows="6" :columns="5" />
       <table v-else class="adm-table">
         <thead><tr><th>{{ t('svcName') }}</th><th>{{ t('svcDuration') }}</th><th>{{ t('svcPrice') }}</th><th>{{ t('svcOrder') }}</th><th>{{ t('colStatus') }}</th><th /></tr></thead>
         <tbody>
