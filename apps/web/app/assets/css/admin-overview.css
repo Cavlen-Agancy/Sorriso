@@ -4,7 +4,7 @@
 --------------------------------------------------------------------------- */
 
 .ov {
-  --ov-bg: #F4F7FC;
+  --ov-bg: #E9F0F8;
   --ov-card: #FFFFFF;
   --ov-ink: #0F2742;
   --ov-muted: #6B7C93;
@@ -28,7 +28,7 @@
 
   /* Re-point the existing component tokens at the new palette, so tables,
      forms, buttons, badges and modals follow without touching their markup. */
-  --adm-canvas: #F4F7FC;
+  --adm-canvas: #E9F0F8;
   --adm-surface: #FFFFFF;
   --adm-surface-alt: #F7FAFE;
   --adm-border: #E6EDF6;
@@ -408,7 +408,7 @@
 
 /* the page canvas itself, painted before hydration */
 html[data-admin-theme='dark'] body { background: #0E1A22; }
-html[data-admin-theme='light'] body { background: #F4F7FC; }
+html[data-admin-theme='light'] body { background: #E9F0F8; }
 
 /* calendar closed-day hatch follows the theme */
 .ov[data-theme='dark'] .cal-page .cal-col.is-closed .cal-col-body {
