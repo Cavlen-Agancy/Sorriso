@@ -66,14 +66,14 @@ const address = computed(() => {
       <div class="footer-col--links">
         <h4>{{ t('s2.footer_services') }}</h4>
         <ul>
-          <li v-for="s in services" :key="s.slug"><NuxtLink :to="`${localePath('/services')}#${s.slug}`">{{ s.title }}</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/services')">{{ t('s2.navServices') }}</NuxtLink></li>
         </ul>
       </div>
       <div class="footer-col--contact">
         <h4>{{ t('s2.footer_contact') }}</h4>
         <ul>
           <li><a :href="`tel:${contact.phone_local}`"><span dir="ltr">{{ contact.phone_local }}</span></a></li>
-          <li><a :href="contact.whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a :href="contact.whatsapp" target="_blank" rel="noopener">{{ locale === 'ar' ? 'واتساب' : 'WhatsApp' }}</a></li>
           <li><a :href="`mailto:${contact.email}`">{{ contact.email }}</a></li>
           <li>{{ hours }}</li>
           <li>{{ hoursNote }}</li>
