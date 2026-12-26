@@ -33,7 +33,7 @@ const mapSrc = computed(() => `https://maps.google.com/maps?q=${encodeURICompone
         <div class="visit-card">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h2.2l1.6 3.7-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 3.7 1.6v2.2a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 4 6.2 2.5 2.5 0 0 1 6.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
           <h3>{{ t('s2.label_phone') }}</h3>
-          <p dir="ltr" style="text-align:start">{{ contact.phone_local }}</p>
+          <p dir="ltr" style="text-align:start"><a :href="`tel:${contact.phone_local}`">{{ contact.phone_local }}</a></p>
           <p class="muted"><a :href="`mailto:${contact.email}`">{{ contact.email }}</a></p>
         </div>
       </div>

@@ -1588,7 +1588,8 @@
       }
     },
     "map_load": "Show the map",
-    "map_note": "The map loads from Google only when you tap it"
+    "map_note": "The map loads from Google only when you tap it",
+    "visit_lead": "Visit us at The Gate Plaza Mall, or reach us by phone or WhatsApp."
   },
   "book": {
     "kicker": "Appointments",
