@@ -148,15 +148,24 @@ staffRouter.get(
   asyncHandler(async (_req, res) => {
     const roles = await prisma.role.findMany({
       orderBy: { createdAt: 'asc' },
-      include: { permissions: { include: { permission: true } }, _count: { select: { users: true } } },
+      include: { permissions: { include: { permission: true } } },
     })
+    // Removed accounts are kept with a deletedAt stamp, so the member count has
+    // to skip them; counting every row left "Receptionist: 2 members" on a team
+    // with nobody in it.
+    const liveCounts = await prisma.user.groupBy({
+      by: ['roleId'],
+      where: { deletedAt: null },
+      _count: { _all: true },
+    })
+    const countByRole = new Map(liveCounts.map((row) => [row.roleId, row._count._all]))
     return ok(res, {
       roles: roles.map((role) => ({
         id: role.id,
         name: role.name,
         description: role.description,
         isSystem: role.isSystem,
-        userCount: role._count.users,
+        userCount: countByRole.get(role.id) ?? 0,
         permissions: role.permissions.map((p) => p.permission.code),
       })),
       permissions: PERMISSIONS,
