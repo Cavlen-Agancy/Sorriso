@@ -23,6 +23,7 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   min-height: 100dvh;
   display: flex;
+  overflow-x: clip;
 }
 
 /* ------------------------------------------------------------------ sidebar */
@@ -73,8 +74,8 @@
   display: grid; place-items: center; background: var(--ov-navy); color: #fff;
   font-size: 11.5px; font-weight: 700;
 }
-.an-user-name { font-size: 13px; font-weight: 600; line-height: 1.3; }
-.an-user-role { font-size: 11.5px; color: var(--ov-muted); }
+.an-user-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.an-user-role { display: block; font-size: 11.5px; color: var(--ov-muted); line-height: 1.3; }
 .an-signout {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   height: 34px; border-radius: 9px; border: 1px solid var(--ov-line);
@@ -132,7 +133,7 @@
   content: ""; position: absolute; inset: 0;
   background-image: url("/images/reception-1.webp");
   background-size: cover; background-position: center 40%;
-  opacity: .18; filter: saturate(.7);
+  opacity: .1; filter: saturate(.55);
 }
 .ov-hero::after {
   content: ""; position: absolute; inset: 0;
@@ -203,9 +204,11 @@
 .ov-chart-head .ov-pill { margin-inline-start: auto; }
 .ov-chart-sub { font-size: 12.5px; color: var(--ov-muted); }
 .ov-chart-body { margin-top: 10px; }
-.ov-chart-body svg { width: 100%; height: 190px; display: block; }
+.ov-chart-body svg { width: 100%; height: 178px; display: block; }
+@media (max-width: 900px) { .ov-axis span:nth-child(even) { visibility: hidden; } }
 .ov-axis { display: grid; grid-template-columns: repeat(14, 1fr); margin-top: 6px; }
-.ov-axis span { font-size: 10.5px; color: #93A3B6; text-align: center; }
+.ov-axis span { font-size: 10.5px; color: #93A3B6; text-align: center; font-variant-numeric: tabular-nums; }
+.ov-kpi-value, .ov-snap-value { font-variant-numeric: tabular-nums; }
 
 .ov-recent { padding: 16px 18px 20px; }
 .ov-recent-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }

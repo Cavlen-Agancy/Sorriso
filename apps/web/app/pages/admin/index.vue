@@ -111,7 +111,7 @@ function fmt(iso: string) {
 }
 
 function dayLabel(day: string) {
-  return new Intl.DateTimeFormat(adminLocale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short' })
+  return new Intl.DateTimeFormat(adminLocale.value === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: '2-digit' })
     .format(new Date(`${day}T12:00:00`))
 }
 
