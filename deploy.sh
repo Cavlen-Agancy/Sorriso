@@ -115,8 +115,21 @@ for container in "$API_CONTAINER" "$WEB_CONTAINER"; do
   fi
 done
 
-step "prune old Sorriso images (keep the current two)"
-docker image prune -f --filter "label=org.opencontainers.image.source=https://github.com/Cavlen-Agancy/Sorriso" >/dev/null 2>&1 || true
+step "prune old Sorriso images (keep only the two running images)"
+echo "disk before:"; df -h / | tail -1
+KEEP_IMAGES="$(docker inspect -f '{{.Image}}' "$API_CONTAINER" 2>/dev/null) $(docker inspect -f '{{.Image}}' "$WEB_CONTAINER" 2>/dev/null)"
+SORRISO_REF='^ghcr\.io/cavlen-agancy/sorriso-(api|web):'
+echo "sorriso image tags before: $(docker images --format '{{.Repository}}:{{.Tag}}' | grep -cE "$SORRISO_REF")"
+# Only the two repositories above are ever considered; every other project's
+# images on this shared host are left alone.
+docker images --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}' | grep -E "$SORRISO_REF" | while read -r ref id; do
+  case " $KEEP_IMAGES " in
+    *" $id "*) echo "keep   $ref" ;;
+    *) if docker rmi "$ref" >/dev/null 2>&1; then echo "remove $ref"; else echo "keep   $ref (in use by another image)"; fi ;;
+  esac
+done
+echo "sorriso image tags after: $(docker images --format '{{.Repository}}:{{.Tag}}' | grep -cE "$SORRISO_REF")"
+echo "disk after:"; df -h / | tail -1
 
 step "api origin config"
 compose exec -T api printenv | grep -E '^(PUBLIC_ORIGIN|WEB_ORIGIN|NODE_ENV)=' || true

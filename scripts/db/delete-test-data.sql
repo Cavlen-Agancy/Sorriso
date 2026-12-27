@@ -1,19 +1,41 @@
--- Removes only the test rows the client approved for deletion:
---   "Persistence Check", "Marwa Adel", and a name that is one letter repeated.
--- Everything else is left alone. Runs in one transaction.
+-- Removes exactly the rows the client approved on 2026-12-27:
+--   appointments SR-JP9RJU (cancelled) and SR-U9XNZS (pending),
+--   and their two test patients (phones 01000000000 and 01000000001).
+-- Nothing else is touched. Runs in one transaction and prints global counts
+-- before and after so the difference can be checked line by line.
 \set ON_ERROR_STOP on
 
 BEGIN;
 
--- The three patients seen in the report of 2026-12-25, by id, with their names
--- as a fallback so the match cannot drift onto a real record.
+CREATE TEMP TABLE doomed_appointment AS
+SELECT id FROM "Appointment" WHERE reference IN ('SR-JP9RJU', 'SR-U9XNZS');
+
 CREATE TEMP TABLE doomed_patient AS
 SELECT id FROM "Patient"
-WHERE id IN ('cmxz664o90000rs01tdvxm3v3', 'cmxzczi6v0000ln01moo3peq1', 'cmxzd843i000jqt019sivpiub')
-   OR "fullName" IN ('Persistence Check', 'Marwa Adel', 'شسيشسي');
+WHERE phone IN ('01000000000', '01000000001')
+  AND "fullName" IN ('اختبار الحجز الآلي', 'اختبار الإشعار الجديد');
 
-CREATE TEMP TABLE doomed_appointment AS
-SELECT id FROM "Appointment" WHERE "patientId" IN (SELECT id FROM doomed_patient);
+-- Safety net: if either patient owns an appointment that is not one of the two
+-- approved references, stop instead of deleting anything.
+DO $$
+DECLARE stray int;
+BEGIN
+  SELECT count(*) INTO stray
+  FROM "Appointment" a
+  WHERE a."patientId" IN (SELECT id FROM doomed_patient)
+    AND a.id NOT IN (SELECT id FROM doomed_appointment);
+  IF stray > 0 THEN
+    RAISE EXCEPTION 'refusing: a doomed patient owns % appointment(s) outside the approved two', stray;
+  END IF;
+END $$;
+
+\echo '--- global counts BEFORE'
+SELECT 'patients' AS what, count(*)::text AS value FROM "Patient"
+UNION ALL SELECT 'appointments', count(*)::text FROM "Appointment"
+UNION ALL SELECT 'appointment_history', count(*)::text FROM "AppointmentHistory"
+UNION ALL SELECT 'notifications', count(*)::text FROM "Notification"
+UNION ALL SELECT 'services', count(*)::text FROM "Service"
+ORDER BY 1;
 
 \echo '--- rows about to be removed'
 SELECT 'patients' AS what, count(*)::text AS rows FROM doomed_patient
@@ -21,22 +43,32 @@ UNION ALL SELECT 'appointments', count(*)::text FROM doomed_appointment
 UNION ALL SELECT 'appointment_history', count(*)::text FROM "AppointmentHistory"
   WHERE "appointmentId" IN (SELECT id FROM doomed_appointment)
 UNION ALL SELECT 'notifications', count(*)::text FROM "Notification"
-  WHERE "entityType" = 'Appointment' AND "entityId" IN (SELECT id FROM doomed_appointment);
+  WHERE "entityType" = 'Appointment' AND "entityId" IN (SELECT id FROM doomed_appointment)
+ORDER BY 1;
+
+\echo '--- what is being removed (reference / patient / status)'
+SELECT a.reference, p."fullName", p.phone, a.status
+FROM "Appointment" a JOIN "Patient" p ON p.id = a."patientId"
+WHERE a.id IN (SELECT id FROM doomed_appointment);
 
 DELETE FROM "Notification"
 WHERE "entityType" = 'Appointment' AND "entityId" IN (SELECT id FROM doomed_appointment);
-
 DELETE FROM "AppointmentHistory" WHERE "appointmentId" IN (SELECT id FROM doomed_appointment);
 DELETE FROM "Appointment" WHERE id IN (SELECT id FROM doomed_appointment);
 DELETE FROM "Patient" WHERE id IN (SELECT id FROM doomed_patient);
 
-COMMIT;
-
-\echo '--- state after the delete'
+\echo '--- global counts AFTER'
 SELECT 'patients' AS what, count(*)::text AS value FROM "Patient"
 UNION ALL SELECT 'appointments', count(*)::text FROM "Appointment"
 UNION ALL SELECT 'appointment_history', count(*)::text FROM "AppointmentHistory"
-UNION ALL SELECT 'orphan_appointments', count(*)::text FROM "Appointment" a
+UNION ALL SELECT 'notifications', count(*)::text FROM "Notification"
+UNION ALL SELECT 'services', count(*)::text FROM "Service"
+ORDER BY 1;
+
+\echo '--- integrity: no orphans left behind'
+SELECT 'orphan_appointments' AS what, count(*)::text AS value FROM "Appointment" a
   WHERE NOT EXISTS (SELECT 1 FROM "Patient" p WHERE p.id = a."patientId")
 UNION ALL SELECT 'orphan_history', count(*)::text FROM "AppointmentHistory" h
   WHERE NOT EXISTS (SELECT 1 FROM "Appointment" a WHERE a.id = h."appointmentId");
+
+COMMIT;

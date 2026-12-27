@@ -23,6 +23,15 @@ echo
 echo "== build keys in the server-side compose file (should be none)"
 grep -nE '^[[:space:]]*(build|image):' /opt/apps/projects/sorriso/docker-compose.prod.yml || true
 echo
+echo "== disk"
+df -h / | tail -1
+echo
+echo "== sorriso image tags still on the server"
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^ghcr\.io/cavlen-agancy/sorriso-(api|web):' | wc -l
+echo
+echo "== other projects' images (must be untouched)"
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E 'el-amir|ultra|tawasul|nafees|dantelle' | head -12
+echo
 echo "== project dir"
 ls -la /opt/apps/projects/sorriso | head -25
 echo
