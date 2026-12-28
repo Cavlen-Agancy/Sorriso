@@ -72,7 +72,7 @@ useSeoMeta({ title: () => copy.value.title, description: () => copy.value.intro 
       :kicker="t('s2.about_kicker')"
       :title="copy.title"
       :lead="copy.intro"
-      media="/images/reception-1.webp"
+      media="/images/clinic/exam-room.webp"
     />
     <section class="section section--tight">
       <div class="shell about-copy">

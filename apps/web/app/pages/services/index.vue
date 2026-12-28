@@ -28,7 +28,7 @@ useSeoMeta({
 
 <template>
   <div>
-    <S2PageHero :kicker="t('s2.services_kicker')" :title="t('s2.navServices')" :lead="t('s2.services_intro')" />
+    <S2PageHero :kicker="t('s2.services_kicker')" :title="t('s2.navServices')" :lead="t('s2.services_intro')" media="/images/clinic/exam-room.webp" />
     <section class="section rule">
       <div class="shell">
         <div class="svc-grid">

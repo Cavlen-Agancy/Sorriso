@@ -26,14 +26,14 @@ function goBook() {
       <div class="hero-media">
         <figure class="media media--main">
           <picture>
-            <source type="image/webp" sizes="(max-width: 860px) 92vw, 640px" srcset="/images/reception-1-640.webp 640w, /images/reception-1-960.webp 960w, /images/reception-1.webp 1280w">
-            <img src="/images/reception-1.webp" width="1280" height="853" :alt="t('s2.img_hero_main')" fetchpriority="high" decoding="async">
+            <source type="image/webp" sizes="(max-width: 860px) 92vw, 640px" srcset="/images/clinic/lobby.webp 600w">
+            <img src="/images/clinic/lobby.webp" width="600" height="400" :alt="t('s2.img_lobby')" fetchpriority="high" decoding="async">
           </picture>
         </figure>
         <figure class="media media--small">
           <picture>
-            <source type="image/webp" sizes="(max-width: 860px) 40vw, 280px" srcset="/images/reception-2-640.webp 640w, /images/reception-2-960.webp 960w, /images/reception-2.webp 1280w">
-            <img src="/images/reception-2.webp" width="1280" height="853" :alt="t('s2.img_hero_small_sub')" loading="lazy" decoding="async">
+            <source type="image/webp" sizes="(max-width: 860px) 40vw, 280px" srcset="/images/clinic/entrance.webp 480w">
+            <img src="/images/clinic/entrance.webp" width="480" height="320" :alt="t('s2.img_entrance')" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>

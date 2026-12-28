@@ -34,7 +34,7 @@ useSeoMeta({ title: () => `${title.value} | ${t('s2.brandName')}`, description: 
 
 <template>
   <div>
-    <S2PageHero :kicker="t('s2.services_kicker')" :title="title" :lead="description" />
+    <S2PageHero :kicker="t('s2.services_kicker')" :title="title" :lead="description" media="/images/clinic/exam-room.webp" />
     <section class="section rule">
       <div class="shell">
         <div class="bk-summary" style="max-width:520px">

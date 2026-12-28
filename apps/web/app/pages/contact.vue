@@ -14,7 +14,7 @@ useSeoMeta({ title: () => t('s2.visit_title'), description: () => t('s2.hero_sub
       :kicker="t('s2.visit_kicker')"
       :title="t('s2.visit_title')"
       :lead="t('s2.visit_lead')"
-      media="/images/reception-2.webp"
+      media="/images/clinic/waiting.webp"
     />
     <S2Visit :with-map="true" :with-head="false" />
   </div>

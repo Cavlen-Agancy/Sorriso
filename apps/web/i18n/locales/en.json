@@ -1589,7 +1589,12 @@
     },
     "map_load": "Show the map",
     "map_note": "The map loads from Google only when you tap it",
-    "visit_lead": "Visit us at The Gate Plaza Mall, or reach us by phone or WhatsApp."
+    "visit_lead": "Visit us at The Gate Plaza Mall, or reach us by phone or WhatsApp.",
+    "img_lobby": "Sorriso reception and the gold logo wall",
+    "img_entrance": "The clinic entrance with the Sorriso logo",
+    "img_exam": "A treatment room with modern dental equipment and daylight",
+    "img_sterilization": "The clinic sterilization room with autoclaves",
+    "img_waiting": "The clinic waiting area"
   },
   "book": {
     "kicker": "Appointments",

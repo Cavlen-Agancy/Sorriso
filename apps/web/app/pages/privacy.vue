@@ -122,7 +122,7 @@ useSeoMeta({ title: () => copy.value.title ,
       :kicker="t('s2.footer_pages')"
       :title="copy.title"
       :lead="copy.intro"
-      media="/images/reception-3.webp"
+      media="/images/clinic/exam-room.webp"
     />
     <section class="section section--tight">
       <div class="shell legal">
