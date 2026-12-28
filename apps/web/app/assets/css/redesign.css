@@ -489,4 +489,8 @@
 .s2 .header-actions .btn-primary, .s2 .header-actions .lang {display: inline-flex;}
 .s2 .header-actions .btn-primary {padding: 11px 18px; font-size: 14px;}
 .s2 .logo__img {height: 34px;}
+/* The layered hero works on a tablet too: the entrance photo comes back as the
+   small overlapping card, with room below it so it never hangs off the section. */
+.s2 .hero-media {padding-bottom: 44px;}
+.s2 .hero-media .media--small {display: block; inset-inline-end: 24px; width: 38%; aspect-ratio: 3 / 2;}
 }
