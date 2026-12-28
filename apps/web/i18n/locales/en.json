@@ -402,7 +402,7 @@
     },
     "meta": {
       "title": "Sorriso Dental Clinics | Smile makers — Sheikh Zayed",
-      "description": "A dental clinic in The Gate Plaza Mall, Sheikh Zayed, Giza. Calm, precise care for the whole family, with modern equipment and a team of 10 specialists."
+      "description": "A dental clinic in The Gate Plaza Mall, Sheikh Zayed, Giza. Calm, precise care for the whole family, with modern equipment and a team of doctors who also work in Egyptian universities."
     },
     "brand": {
       "name": "Sorriso Dental Clinics",
@@ -1438,8 +1438,8 @@
     "label_hours": "Working hours",
     "intl": "International",
     "team_kicker": "Our team",
-    "team_count_num": "10",
-    "team_count_text": "specialist dentists",
+    "team_count_num": "",
+    "team_count_text": "A team of doctors who also work in Egyptian universities",
     "book_kicker": "Booking",
     "book_title": "Book your appointment",
     "book_intro": "Would you like to look after your smile? Contact Sorriso Clinics to ask about our services or request an appointment.",
@@ -1636,7 +1636,14 @@
     "notes_q": "Anything we should know before your visit?",
     "pick_service_first": "Choose a service first to see the available days.",
     "pick_day_first": "Pick a day to see the available times.",
-    "pending_note": "Your slot is recorded as a request and the clinic confirms it by phone."
+    "pending_note": "Your slot is recorded as a request and the clinic confirms it by phone.",
+    "err_name": "Enter your full name (at least two letters).",
+    "err_phone": "That mobile number is not valid. Enter 11 digits starting with 01.",
+    "err_email": "That email address is not valid.",
+    "err_service": "Choose the service you need.",
+    "err_day": "Choose an available day.",
+    "err_time": "Choose an available time.",
+    "required_note": "Fields marked * are required."
   },
   "cookieConsent": {
     "body": "We use essential cookies to run the site. With your permission we also use analytics and advertising cookies to understand how the site is used. We never send your name, phone number or appointment details to those services.",

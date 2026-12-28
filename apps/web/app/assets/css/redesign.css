@@ -84,6 +84,7 @@
 .s2 .team-count-inner {display: flex; align-items: center; gap: 28px; padding-block: 40px; flex-wrap: wrap;}
 .s2 .team-count-num {font-size: 104px; line-height: .82; font-weight: 700; color: var(--ink); letter-spacing: -3px;}
 .s2 .team-count-text {font-size: 28px; line-height: 1.3; font-weight: 700; color: var(--ink);}
+.s2 .team-count-text--lead {font-size: clamp(26px, 3.4vw, 40px); line-height: 1.25; max-width: 22ch;}
 .s2 .proof {padding-block: 40px;}
 .s2 .proof-grid {display: grid; grid-template-columns: repeat(4, 1fr);}
 .s2 .proof-item {padding-inline: 32px; border-inline-start: 1px solid var(--line);}

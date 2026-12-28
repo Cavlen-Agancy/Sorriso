@@ -339,15 +339,15 @@ onMounted(async () => {
             <h3 class="mb-3 font-bold">{{ t('apChangeTitle') }}</h3>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="adm-label" for="d">{{ t('apDate') }}</label>
+                <label class="adm-label" for="d">{{ t('apDate') }} *</label>
                 <AdminDateField input-id="d" v-model="editDate" :label="t('apDate')" />
               </div>
               <div>
-                <label class="adm-label" for="t">{{ t('apTime') }}</label>
+                <label class="adm-label" for="t">{{ t('apTime') }} *</label>
                 <AdminTimeField input-id="t" v-model="editTime" :label="t('apTime')" step="900" />
               </div>
               <div class="col-span-2">
-                <label class="adm-label" for="sv">{{ t('apService') }}</label>
+                <label class="adm-label" for="sv">{{ t('apService') }} *</label>
                 <select id="sv" v-model="editServiceId" class="adm-input">
                   <option v-for="s in services" :key="s.id" :value="s.id">{{ serviceName(s) }} · {{ num(s.durationMinutes) }} {{ t('apMin') }}</option>
                 </select>

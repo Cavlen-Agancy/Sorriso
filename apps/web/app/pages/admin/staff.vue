@@ -213,16 +213,16 @@ onMounted(load)
     <div v-if="editingUser" class="adm-modal-backdrop flex items-center justify-center p-4" @click.self="editingUser = null">
       <form ref="userFormEl" class="adm-modal w-full max-w-[460px] p-6" novalidate @submit.prevent="saveUser">
         <h2 class="mb-4 text-lg font-bold">{{ editingUser.id ? t('stEditUser') : t('stNewUserTitle') }}</h2>
-        <label class="adm-label">{{ t('stFullName') }}</label>
+        <label class="adm-label">{{ t('stFullName') }} *</label>
         <input v-model="editingUser.fullName" class="adm-input" :class="{ 'is-invalid': errors.fullName, 'mb-3': !errors.fullName }" data-field="fullName">
         <p v-if="errors.fullName" class="adm-field-error mb-3" role="alert">{{ errors.fullName }}</p>
-        <label class="adm-label">{{ t('stEmail') }}</label>
+        <label class="adm-label">{{ t('stEmail') }} *</label>
         <input v-model="editingUser.email" class="adm-input" :class="{ 'is-invalid': errors.email, 'mb-3': !errors.email }" data-field="email" type="email">
         <p v-if="errors.email" class="adm-field-error mb-3" role="alert">{{ errors.email }}</p>
-        <label class="adm-label">{{ editingUser.id ? t('stNewPassword') : t('stPassword') }}</label>
+        <label class="adm-label">{{ editingUser.id ? t('stNewPassword') : t('stPassword') }} <span v-if="!editingUser.id">*</span></label>
         <input v-model="editingUser.password" class="adm-input" :class="{ 'is-invalid': errors.password, 'mb-3': !errors.password }" data-field="password" type="password">
         <p v-if="errors.password" class="adm-field-error mb-3" role="alert">{{ errors.password }}</p>
-        <label class="adm-label">{{ t('stRole') }}</label>
+        <label class="adm-label">{{ t('stRole') }} *</label>
         <select v-model="editingUser.role" class="adm-input mb-3">
           <option v-for="role in roles" :key="role.id" :value="{ id: role.id, name: role.name }">{{ roleName(role.name) }}</option>
         </select>

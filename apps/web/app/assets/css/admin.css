@@ -410,6 +410,7 @@
   border-color: var(--adm-danger);
   background: #FDF6F5;
 }
+.adm-required-note { margin: 0 0 14px; font-size: 12px; font-weight: 600; color: var(--adm-muted, #6b7a86); }
 .adm-field-error {
   margin: 6px 0 0;
   font-size: 12.5px;

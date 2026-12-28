@@ -16,8 +16,16 @@ export default defineNuxtConfig({
   // hashed stylesheet from the previous build renders completely unstyled.
   // Hashed assets keep their immutable cache.
   nitro: {
+    // Ship pre-compressed copies of the public assets: without this the JS and
+    // CSS went out uncompressed (~340 KB on a first visit) while the HTML did not.
+    compressPublicAssets: { gzip: true, brotli: true },
     routeRules: {
       '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      // Photos, fonts and the logo never change under the same name: keep them
+      // on the device instead of re-downloading them on every visit.
+      '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/brand/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/**': { headers: { 'cache-control': 'no-cache, must-revalidate' } },
     },
   },

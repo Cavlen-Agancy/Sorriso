@@ -14,11 +14,21 @@ const router = useRouter()
 const email = ref('')
 const password = ref('')
 const error = ref('')
+const emailError = ref('')
+const passwordError = ref('')
 const submitting = ref(false)
 const showPassword = ref(false)
 
+function validate(): boolean {
+  const mail = email.value.trim()
+  emailError.value = !mail ? t('errEmailRequired') : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) ? '' : t('errEmailInvalid')
+  passwordError.value = password.value ? '' : t('errPasswordRequired')
+  return !emailError.value && !passwordError.value
+}
+
 async function submit() {
   error.value = ''
+  if (!validate()) return
   submitting.value = true
   try {
     await login(email.value.trim(), password.value)
@@ -49,10 +59,25 @@ async function submit() {
         </div>
         <p class="adm-page-sub mb-6">{{ t('loginSub') }}</p>
 
-        <label class="adm-label" for="email">{{ t('email') }}</label>
-        <input id="email" v-model="email" class="adm-input mb-4" type="email" autocomplete="username" required>
+        <p class="adm-required-note">{{ t('requiredNote') }}</p>
 
-        <label class="adm-label" for="password">{{ t('password') }}</label>
+        <label class="adm-label" for="email">{{ t('email') }} *</label>
+        <input
+          id="email"
+          v-model="email"
+          class="adm-input"
+          :class="{ 'is-invalid': emailError }"
+          type="email"
+          autocomplete="username"
+          :aria-invalid="emailError ? 'true' : undefined"
+          :aria-describedby="emailError ? 'err-email' : undefined"
+          required
+          @input="emailError = ''"
+        >
+        <p v-if="emailError" id="err-email" class="adm-field-error mb-4" role="alert">{{ emailError }}</p>
+        <div v-else class="mb-4"></div>
+
+        <label class="adm-label" for="password">{{ t('password') }} *</label>
         <div class="pw-wrap mb-4">
           <input
             id="password"
@@ -60,7 +85,11 @@ async function submit() {
             class="adm-input"
             :type="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
+            :class="{ 'is-invalid': passwordError }"
+            :aria-invalid="passwordError ? 'true' : undefined"
+            :aria-describedby="passwordError ? 'err-password' : undefined"
             required
+            @input="passwordError = ''"
           >
           <button
             class="pw-toggle"
@@ -79,6 +108,8 @@ async function submit() {
             </svg>
           </button>
         </div>
+
+        <p v-if="passwordError" id="err-password" class="adm-field-error mb-4" role="alert">{{ passwordError }}</p>
 
         <p v-if="error" class="adm-alert adm-alert--error mb-4">{{ error }}</p>
 

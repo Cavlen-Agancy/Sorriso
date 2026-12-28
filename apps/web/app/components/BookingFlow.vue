@@ -42,7 +42,7 @@ const submitting = ref(false)
 const errorMessage = ref('')
 const result = ref<{ reference: string; startsAt: string; serviceNameAr: string; serviceNameEn: string; durationMinutes: number } | null>(null)
 const form = reactive({ fullName: '', phone: '', email: '', notes: '', marketingConsent: false })
-const fieldErrors = reactive<{ fullName?: string; phone?: string }>({})
+const fieldErrors = reactive<{ fullName?: string; phone?: string; email?: string; service?: string; day?: string; time?: string }>({})
 const formEl = ref<HTMLFormElement | null>(null)
 
 const clinicTz = 'Africa/Cairo'
@@ -204,6 +204,7 @@ async function loadSlots(date: string) {
 }
 
 async function onServiceChange() {
+  clearError('service')
   selectedDate.value = ''
   selectedSlot.value = ''
   slots.value = []
@@ -213,6 +214,7 @@ async function onServiceChange() {
 
 async function chooseDay(day: { date: string; count: number }) {
   if (day.count === 0) return
+  clearError('day')
   selectedDate.value = day.date
   await loadSlots(day.date)
 }
@@ -220,15 +222,34 @@ async function chooseDay(day: { date: string; count: number }) {
 function chooseSlot(slot: SlotDto) {
   selectedSlot.value = slot.startAt
   errorMessage.value = ''
+  clearError('time')
+}
+
+type FieldKey = 'fullName' | 'phone' | 'email' | 'service' | 'day' | 'time'
+
+/** Every field carries its own message, so the visitor knows exactly what to fix. */
+function clearError(key: FieldKey) {
+  if (fieldErrors[key]) fieldErrors[key] = undefined
 }
 
 function validate(): boolean {
-  fieldErrors.fullName = form.fullName.trim().length < 2 ? t('book.name') : undefined
-  const digits = form.phone.replace(/[^\d]/g, '')
-  fieldErrors.phone = digits.length < 8 ? t('book.phone') : undefined
-  if (!selectedServiceId.value) errorMessage.value = t('book.service')
-  if (!selectedSlot.value) errorMessage.value = t('book.time')
-  return !fieldErrors.fullName && !fieldErrors.phone && Boolean(selectedServiceId.value) && Boolean(selectedSlot.value)
+  const name = form.fullName.trim()
+  fieldErrors.fullName = name.length < 2 ? t('book.err_name') : undefined
+
+  const phoneDigits = form.phone.replace(/[^\d]/g, '')
+  const phoneOk = phoneDigits.startsWith('01')
+    ? phoneDigits.length === 11
+    : phoneDigits.length >= 8 && phoneDigits.length <= 15
+  fieldErrors.phone = phoneOk ? undefined : t('book.err_phone')
+
+  const email = form.email.trim()
+  fieldErrors.email = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? undefined : t('book.err_email')
+
+  fieldErrors.service = selectedServiceId.value ? undefined : t('book.err_service')
+  fieldErrors.day = selectedDate.value ? undefined : t('book.err_day')
+  fieldErrors.time = selectedSlot.value ? undefined : t('book.err_time')
+
+  return !fieldErrors.fullName && !fieldErrors.phone && !fieldErrors.email && !fieldErrors.service && !fieldErrors.day && !fieldErrors.time
 }
 
 /** Focus the first control the visitor still has to fix, so the error is not just red text. */
@@ -237,11 +258,15 @@ function focusFirstInvalid() {
     ? formEl.value?.querySelector<HTMLElement>('input[autocomplete="name"]')
     : fieldErrors.phone
       ? formEl.value?.querySelector<HTMLElement>('input[autocomplete="tel"]')
-      : !selectedServiceId.value
-        ? formEl.value?.querySelector<HTMLElement>('select')
-        : !selectedSlot.value
-          ? formEl.value?.querySelector<HTMLElement>('.bkq-slot')
-          : null
+      : fieldErrors.email
+        ? formEl.value?.querySelector<HTMLElement>('input[autocomplete="email"]')
+        : fieldErrors.service
+          ? formEl.value?.querySelector<HTMLElement>('select')
+          : fieldErrors.day
+            ? formEl.value?.querySelector<HTMLElement>('.bkq-cal-day:not([disabled])')
+            : fieldErrors.time
+              ? formEl.value?.querySelector<HTMLElement>('.bkq-slot')
+              : null
   target?.focus({ preventScroll: false })
   target?.scrollIntoView({ block: 'center', behavior: 'smooth' })
 }
@@ -338,23 +363,32 @@ onMounted(loadServices)
 
       <!-- Form -->
       <form v-else ref="formEl" class="bkq-card" novalidate @submit.prevent="submit">
+        <p class="bkq-req-note">{{ t('book.required_note') }}</p>
         <div class="bkq-row">
-          <label class="bkq-fl">
-            <input v-model="form.fullName" type="text" autocomplete="name" :placeholder="t('book.name')" :aria-invalid="fieldErrors.fullName ? 'true' : undefined" required>
-            <span>{{ t('book.name') }} *</span>
-          </label>
-          <label class="bkq-fl">
-            <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" :aria-invalid="fieldErrors.phone ? 'true' : undefined" required>
-            <span>{{ t('book.phone') }} *</span>
-          </label>
+          <div class="bkq-field">
+            <label class="bkq-fl">
+              <input v-model="form.fullName" type="text" autocomplete="name" :placeholder="t('book.name')" :aria-invalid="fieldErrors.fullName ? 'true' : undefined" aria-describedby="fieldErrors.fullName ? 'err-fullName' : undefined" required @input="clearError('fullName')">
+              <span>{{ t('book.name') }} *</span>
+            </label>
+            <p v-if="fieldErrors.fullName" id="err-fullName" class="bkq-field-error" role="alert">{{ fieldErrors.fullName }}</p>
+          </div>
+          <div class="bkq-field">
+            <label class="bkq-fl">
+              <input v-model="form.phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" :aria-invalid="fieldErrors.phone ? 'true' : undefined" aria-describedby="fieldErrors.phone ? 'err-phone' : undefined" required @input="clearError('phone')">
+              <span>{{ t('book.phone') }} *</span>
+            </label>
+            <p v-if="fieldErrors.phone" id="err-phone" class="bkq-field-error" role="alert">{{ fieldErrors.phone }}</p>
+          </div>
         </div>
-        <p v-if="fieldErrors.fullName || fieldErrors.phone" class="bkq-error" role="alert">{{ fieldErrors.fullName || fieldErrors.phone }}</p>
 
         <div class="bkq-row bkq-row--single">
-          <label class="bkq-fl">
-            <input v-model="form.email" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
-            <span>{{ t('book.email') }}</span>
-          </label>
+          <div class="bkq-field">
+            <label class="bkq-fl">
+              <input v-model="form.email" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" :aria-invalid="fieldErrors.email ? 'true' : undefined" aria-describedby="fieldErrors.email ? 'err-email' : undefined" @input="clearError('email')">
+              <span>{{ t('book.email') }}</span>
+            </label>
+            <p v-if="fieldErrors.email" id="err-email" class="bkq-field-error" role="alert">{{ fieldErrors.email }}</p>
+          </div>
         </div>
 
         <div class="bkq-group">
@@ -368,6 +402,7 @@ onMounted(loadServices)
             </select>
             <span>{{ t('book.service') }}</span>
           </div>
+          <p v-if="fieldErrors.service" class="bkq-field-error" role="alert">{{ fieldErrors.service }}</p>
           <p v-if="selectedService" class="bkq-hint">{{ serviceDescription(selectedService) }}</p>
         </div>
 
@@ -407,6 +442,7 @@ onMounted(loadServices)
             </div>
             <p v-if="monthLoading" class="bkq-hint">…</p>
           </div>
+          <p v-if="fieldErrors.day" class="bkq-field-error" role="alert">{{ fieldErrors.day }}</p>
         </div>
 
         <div class="bkq-group">
@@ -426,6 +462,7 @@ onMounted(loadServices)
               {{ formatTime(slot.startAt) }}
             </button>
           </div>
+          <p v-if="fieldErrors.time" class="bkq-field-error" role="alert">{{ fieldErrors.time }}</p>
         </div>
 
         <div class="bkq-group">
@@ -543,6 +580,9 @@ onMounted(loadServices)
 .bkq-consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: #123A52; flex: none; }
 
 .bkq-error { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #B3261E; }
+.bkq-field { display: block; }
+.bkq-field-error { margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: #B3261E; }
+.bkq-req-note { margin: 0 0 16px; font-size: 12.5px; font-weight: 600; color: #4A5D6B; }
 .bkq-error--box { padding: 12px 14px; border-radius: 12px; background: #FBE7E1; }
 
 .bkq-actions { margin-top: 22px; }
