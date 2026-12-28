@@ -470,3 +470,23 @@
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------- tablet header
+   Between 768 and 1080 the page still uses the stacked mobile layout, but the
+   header kept the phone treatment: a hamburger with the booking button hidden
+   inside the menu. Tablets have room for the full nav and the button, so they
+   get the desktop header, sized down until it fits. */
+@media (min-width: 768px) and (max-width: 1080px) {
+.s2 {--header-h: 76px; --pad: 24px;}
+.s2 .nav-toggle {display: none;}
+.s2 .nav {position: static; inset: auto; transform: none; visibility: visible; flex-direction: row; align-items: center; gap: 16px; margin-inline-start: auto; margin: 0 0 0 auto; padding: 0; border: 0; background: transparent;}
+.s2 .nav.is-open {transform: none;}
+.s2 .nav a {font-size: 14px; padding-block: 6px; border-bottom: 2px solid transparent;}
+.s2 .nav a.is-active {border-bottom-color: var(--yellow);}
+.s2 .nav-cta, .s2 .nav-lang {display: none;}
+.s2 .header-inner {gap: 16px;}
+.s2 .header-actions {margin-inline-start: 0; gap: 10px;}
+.s2 .header-actions .btn-primary, .s2 .header-actions .lang {display: inline-flex;}
+.s2 .header-actions .btn-primary {padding: 11px 18px; font-size: 14px;}
+.s2 .logo__img {height: 34px;}
+}
