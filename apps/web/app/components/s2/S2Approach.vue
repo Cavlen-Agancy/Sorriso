@@ -14,8 +14,8 @@ const steps = computed(() => {
       <div class="approach-media">
         <figure class="media">
           <picture>
-            <source type="image/webp" sizes="(max-width: 860px) 92vw, 560px" srcset="/images/clinic/sterilization-640.webp 640w, /images/clinic/sterilization-875.webp 875w">
-            <img src="/images/clinic/sterilization-875.webp" width="875" height="583" :alt="t('s2.img_sterilization')" loading="lazy" decoding="async">
+            <source type="image/webp" sizes="(max-width: 860px) 92vw, 400px" srcset="/images/clinic/sterilization-640.webp 640w, /images/clinic/sterilization.webp 875w">
+            <img src="/images/clinic/sterilization.webp" width="875" height="1313" :alt="t('s2.img_sterilization')" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
