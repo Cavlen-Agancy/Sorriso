@@ -23,7 +23,10 @@ for c in $(docker ps -aq); do
 done
 echo
 echo "== top 5 containers by writable-layer size (bytes)"
-docker ps -a --size --format '{{.Names}} {{.SizeRw}}' | sort -k2 -n -r | head -5
+docker inspect --size -f '{{.Name}} {{.SizeRw}}' $(docker ps -aq) 2>/dev/null | sort -k2 -n -r | head -5
+echo
+echo "== docker system df -v (first block)"
+docker system df -v 2>/dev/null | sed -n '1,22p'
 echo
 echo "== any container that is restarting, exited or unhealthy"
 docker ps -a --format '{{.Names}} | {{.Status}}' | grep -viE 'healthy|Up [0-9]' || echo "(none)"
