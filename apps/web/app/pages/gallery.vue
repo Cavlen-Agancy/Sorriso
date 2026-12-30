@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
       :kicker="t('s2.gallery_kicker')"
       :title="t('s2.gallery_title')"
       :lead="t('s2.gallery_lead')"
-      media="/images/clinic/lobby.webp"
+      media="/images/clinic/exam-room.webp"
     />
 
     <section class="section">
