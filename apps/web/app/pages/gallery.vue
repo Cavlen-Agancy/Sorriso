@@ -76,7 +76,6 @@ onBeforeUnmount(() => {
       :kicker="t('s2.gallery_kicker')"
       :title="t('s2.gallery_title')"
       :lead="t('s2.gallery_lead')"
-      media="/images/clinic/exam-room.webp"
     />
 
     <section class="section">
@@ -149,12 +148,13 @@ onBeforeUnmount(() => {
 .gal-head--videos { margin-top: 40px; }
 .gal-hint { font-size: 13.5px; color: var(--s2-body, #43555F); margin: 0 0 20px; }
 
-.gal-grid { columns: 3; column-gap: 18px; list-style: none; margin: 0; padding: 0; }
-.gal-item { break-inside: avoid; margin: 0 0 18px; }
+.gal-grid { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; margin: 0; padding: 0; }
+.gal-item { margin: 0; }
 
 .gal-btn {
-  display: block;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 0;
   border: 1px solid var(--s2-line, #E6DFCF);
   border-radius: 14px;
@@ -166,9 +166,11 @@ onBeforeUnmount(() => {
 }
 .gal-btn:hover { box-shadow: 0 10px 24px rgba(18, 58, 82, .12); transform: translateY(-2px); }
 .gal-btn:focus-visible { outline: 3px solid var(--s2-teal, #246C95); outline-offset: 3px; }
-.gal-btn img { display: block; width: 100%; height: auto; }
+.gal-btn img { display: block; width: auto; height: 262px; }
 .gal-cap {
   display: block;
+  flex: 1;
+  text-align: center;
   padding: 9px 12px 11px;
   font-size: 12.5px;
   line-height: 1.6;
@@ -227,10 +229,12 @@ onBeforeUnmount(() => {
 .gal-lb__nav:focus-visible, .gal-lb__close:focus-visible { outline: 3px solid var(--s2-yellow, #FCCE0C); outline-offset: 2px; }
 
 @media (max-width: 1100px) {
-  .gal-grid { columns: 2; }
+  .gal-item { flex: 0 1 calc(50% - 9px); max-width: calc(50% - 9px); }
+  .gal-btn img { width: 100%; height: 220px; object-fit: cover; }
 }
 @media (max-width: 640px) {
-  .gal-grid { columns: 1; }
+  .gal-item { flex: 1 1 100%; max-width: 100%; }
+  .gal-btn img { width: 100%; height: auto; }
   .gal-lb { padding: 12px; }
   .gal-lb__nav { width: 40px; height: 40px; font-size: 24px; }
   .gal-lb__fig img { max-width: 92vw; max-height: 70vh; }
