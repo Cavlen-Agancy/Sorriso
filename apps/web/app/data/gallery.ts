@@ -35,6 +35,14 @@ export const CLINIC_PHOTOS: ClinicPhoto[] = [
 
 export const CLINIC_VIDEOS: ClinicVideo[] = [
   {
+    src: '/media/clinic/clinic-tour.mp4',
+    poster: '/media/clinic/clinic-tour.webp',
+    width: 1080,
+    height: 566,
+    captionAr: 'جولة داخل العيادة — ٣:٠٠',
+    captionEn: 'A tour inside the clinic — 3:00',
+  },
+  {
     src: '/media/clinic/clinic-0.mp4',
     poster: '/media/clinic/clinic-0.webp',
     width: 1080,
