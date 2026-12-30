@@ -84,12 +84,12 @@ onBeforeUnmount(() => {
         <p class="gal-hint">{{ t('s2.gallery_hint') }}</p>
 
         <ul class="gal-grid">
-          <li v-for="(photo, i) in photos" :key="photo.src" class="gal-item">
+          <li v-for="(photo, i) in photos" :key="photo.src" class="gal-item" :class="{ 'gal-item--hero': i === 0 }">
             <button type="button" class="gal-btn" @click="open(i)">
               <img
                 :src="photo.src"
                 :srcset="photoSrcset(photo)"
-                sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 360px"
+                :sizes="i === 0 ? '(max-width: 900px) 92vw, 1240px' : '(max-width: 900px) 92vw, 620px'"
                 :width="photo.width"
                 :height="photo.height"
                 :alt="t(`s2.${photo.captionKey}`)"
@@ -148,8 +148,10 @@ onBeforeUnmount(() => {
 .gal-head--videos { margin-top: 40px; }
 .gal-hint { font-size: 13.5px; color: var(--s2-body, #43555F); margin: 0 0 20px; }
 
-.gal-grid { display: flex; flex-wrap: wrap; gap: 18px; list-style: none; margin: 0; padding: 0; }
-.gal-item { margin: 0; }
+.gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.gal-item { margin: 0; min-width: 0; }
+/* Reception leads the section as a full-width banner; the other four sit in a 2x2 grid, all 3:2. */
+.gal-item--hero { grid-column: 1 / -1; }
 
 .gal-btn {
   display: flex;
@@ -166,7 +168,7 @@ onBeforeUnmount(() => {
 }
 .gal-btn:hover { box-shadow: 0 10px 24px rgba(18, 58, 82, .12); transform: translateY(-2px); }
 .gal-btn:focus-visible { outline: 3px solid var(--s2-teal, #246C95); outline-offset: 3px; }
-.gal-btn img { display: block; width: auto; height: 262px; }
+.gal-btn img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .gal-cap {
   display: block;
   flex: 1;
@@ -234,13 +236,10 @@ onBeforeUnmount(() => {
 .gal-lb__nav:hover { background: rgba(255, 252, 245, .26); }
 .gal-lb__nav:focus-visible, .gal-lb__close:focus-visible { outline: 3px solid var(--s2-yellow, #FCCE0C); outline-offset: 2px; }
 
-@media (max-width: 1100px) {
-  .gal-item { flex: 0 1 calc(50% - 9px); max-width: calc(50% - 9px); }
-  .gal-btn img { width: 100%; height: 220px; object-fit: cover; }
+@media (max-width: 900px) {
+  .gal-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .gal-item { flex: 1 1 100%; max-width: 100%; }
-  .gal-btn img { width: 100%; height: auto; }
   .gal-lb { padding: 12px; }
   .gal-lb__nav { width: 40px; height: 40px; font-size: 24px; }
   .gal-lb__fig img { max-width: 92vw; max-height: 70vh; }

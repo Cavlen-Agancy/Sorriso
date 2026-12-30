@@ -26,11 +26,12 @@ export type ClinicVideo = {
 }
 
 export const CLINIC_PHOTOS: ClinicPhoto[] = [
-  { src: '/images/clinic/lobby.webp', widths: [600], width: 600, height: 400, captionKey: 'img_lobby' },
-  { src: '/images/clinic/exam-room.webp', widths: [1600, 960, 640], width: 1600, height: 686, captionKey: 'img_exam' },
+  // The first entry is the full-width banner: the reception with the gold logo wall.
+  { src: '/images/clinic/lobby.webp', widths: [1280, 960, 640], width: 1280, height: 853, captionKey: 'img_lobby' },
+  { src: '/images/clinic/exam-room.webp', widths: [1600, 960, 640], width: 1600, height: 1067, captionKey: 'img_exam' },
   { src: '/images/clinic/entrance.webp', widths: [480], width: 480, height: 320, captionKey: 'img_entrance' },
-  { src: '/images/clinic/sterilization.webp', widths: [875, 640], width: 875, height: 1313, captionKey: 'img_sterilization' },
-  { src: '/images/clinic/waiting.webp', widths: [480], width: 480, height: 360, captionKey: 'img_waiting' },
+  { src: '/images/clinic/sterilization.webp', widths: [1066, 640], width: 1066, height: 711, captionKey: 'img_sterilization' },
+  { src: '/images/clinic/waiting.webp', widths: [480], width: 480, height: 320, captionKey: 'img_waiting' },
 ]
 
 export const CLINIC_VIDEOS: ClinicVideo[] = [
