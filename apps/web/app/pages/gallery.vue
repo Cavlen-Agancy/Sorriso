@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
         <template v-if="videos.length">
           <h2 class="gal-head gal-head--videos">{{ t('s2.gallery_videos_head') }}</h2>
           <ul class="gal-videos">
-            <li v-for="video in videos" :key="video.src" class="gal-video">
+            <li v-for="(video, vi) in videos" :key="video.src" class="gal-video" :class="{ 'gal-video--hero': vi === 0 }">
               <video
                 :poster="video.poster"
                 :width="video.width"
@@ -178,9 +178,15 @@ onBeforeUnmount(() => {
   background: var(--s2-paper, #FFFCF5);
 }
 
-.gal-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.gal-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .gal-video { border: 1px solid var(--s2-line, #E6DFCF); border-radius: 14px; overflow: hidden; background: var(--s2-paper, #FFFCF5); }
 .gal-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0F2330; }
+/* The clinic tour leads the section: full-width hero, then the six clips in a 3x2 grid. */
+.gal-video--hero { grid-column: 1 / -1; }
+.gal-video--hero .gal-cap { font-size: 15px; }
+@media (max-width: 900px) {
+  .gal-videos { grid-template-columns: 1fr; }
+}
 
 .gal-cta { margin: 40px 0 0; }
 
