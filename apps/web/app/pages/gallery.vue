@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
   background: var(--s2-paper, #FFFCF5);
 }
 
-.gal-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+.gal-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
 .gal-video { border: 1px solid var(--s2-line, #E6DFCF); border-radius: 14px; overflow: hidden; background: var(--s2-paper, #FFFCF5); }
 .gal-video video { display: block; width: 100%; height: auto; background: #0F2330; }
 

@@ -33,7 +33,56 @@ export const CLINIC_PHOTOS: ClinicPhoto[] = [
   { src: '/images/clinic/waiting.webp', widths: [480], width: 480, height: 360, captionKey: 'img_waiting' },
 ]
 
-export const CLINIC_VIDEOS: ClinicVideo[] = []
+export const CLINIC_VIDEOS: ClinicVideo[] = [
+  {
+    src: '/media/clinic/clinic-0.mp4',
+    poster: '/media/clinic/clinic-0.webp',
+    width: 1080,
+    height: 608,
+    captionAr: 'د. خالد طالب — ٢:٥٢',
+    captionEn: 'Dr. Khaled Teleb — 2:52',
+  },
+  {
+    src: '/media/clinic/clinic-1.mp4',
+    poster: '/media/clinic/clinic-1.webp',
+    width: 1080,
+    height: 608,
+    captionAr: 'د. خالد طالب — ٢:١١',
+    captionEn: 'Dr. Khaled Teleb — 2:11',
+  },
+  {
+    src: '/media/clinic/clinic-2.mp4',
+    poster: '/media/clinic/clinic-2.webp',
+    width: 1080,
+    height: 608,
+    captionAr: 'د. خالد طالب — ٢:٣٩',
+    captionEn: 'Dr. Khaled Teleb — 2:39',
+  },
+  {
+    src: '/media/clinic/clinic-3.mp4',
+    poster: '/media/clinic/clinic-3.webp',
+    width: 1080,
+    height: 608,
+    captionAr: 'د. خالد طالب — ٢:٥٣',
+    captionEn: 'Dr. Khaled Teleb — 2:53',
+  },
+  {
+    src: '/media/clinic/clinic-4.mp4',
+    poster: '/media/clinic/clinic-4.webp',
+    width: 1080,
+    height: 608,
+    captionAr: 'د. خالد طالب — ٣:٢٣',
+    captionEn: 'Dr. Khaled Teleb — 3:23',
+  },
+  {
+    src: '/media/clinic/clinic-5.mp4',
+    poster: '/media/clinic/clinic-5.webp',
+    width: 1080,
+    height: 608,
+    captionAr: 'جلسة علاج داخل العيادة — ١:٣١',
+    captionEn: 'A treatment session inside the clinic — 1:31',
+  },
+]
 
 /** Build a srcset from the widths that exist for a photo (base file + `-<w>` variants). */
 export function photoSrcset(photo: ClinicPhoto): string | undefined {
