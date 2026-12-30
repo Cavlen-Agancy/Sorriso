@@ -51,7 +51,7 @@ const CONTENT = {
       },
       {
         head: 'للتواصل',
-        items: ['هاتف وواتساب: 01002263800', 'ذا جيت بلازا مول، مبنى B1، الدور الثاني، وحدة 13، الشيخ زايد، الجيزة'],
+        items: ['هاتف وواتساب: (+20) 100 226 3800', 'ذا جيت بلازا مول، مبنى B1، الدور الثاني، وحدة 13، الشيخ زايد، الجيزة'],
       },
     ],
   },
@@ -102,7 +102,7 @@ const CONTENT = {
       },
       {
         head: 'Contact',
-        items: ['Phone and WhatsApp: 01002263800', 'The Gate Plaza Mall, Building B1, 2nd floor, Unit 13, Sheikh Zayed, Giza'],
+        items: ['Phone and WhatsApp: (+20) 100 226 3800', 'The Gate Plaza Mall, Building B1, 2nd floor, Unit 13, Sheikh Zayed, Giza'],
       },
     ],
   },

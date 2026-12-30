@@ -1492,7 +1492,7 @@
       "address_ar": "ذا جيت بلازا مول، مبنى B1، الدور الثاني، وحدة 13، الشيخ زايد، الجيزة",
       "address_en": "The Gate Plaza Mall, Building B1, 2nd floor, Unit 13, Sheikh Zayed, Giza",
       "phone_local": "01002263800",
-      "phone_intl": "+20 100 226 3800",
+      "phone_intl": "(+20) 100 226 3800",
       "email": "info{'@'}sorrisoclinics.com",
       "hours_ar": "السبت إلى الخميس، من 2 ظهرًا إلى 10 مساءً",
       "hours_en": "Saturday to Thursday, 2 pm to 10 pm",
@@ -1502,7 +1502,9 @@
       "maps": "https://www.google.com/maps/search/?api=1&query=Sorriso+Dental+Clinic+The+Gate+Plaza+Mall+Sheikh+Zayed",
       "facebook": "https://www.facebook.com/search/top?q=Sorriso%20Dental%20Clinic",
       "instagram": "https://www.instagram.com/explore/search/keyword/?q=sorriso%20dental%20clinic",
-      "tiktok": "https://www.tiktok.com/search?q=Sorriso%20Dental%20Clinic"
+      "tiktok": "https://www.tiktok.com/search?q=Sorriso%20Dental%20Clinic",
+      "phone_display": "(+20) 100 226 3800",
+      "phone_tel": "+201002263800"
     },
     "services": [
       {
@@ -1594,7 +1596,17 @@
     "img_entrance": "The clinic entrance with the Sorriso logo",
     "img_exam": "A treatment room with modern dental equipment and daylight",
     "img_sterilization": "The clinic sterilization room with autoclaves",
-    "img_waiting": "The clinic waiting area"
+    "img_waiting": "The clinic waiting area",
+    "navGallery": "Photos & videos",
+    "gallery_kicker": "Photos & videos",
+    "gallery_title": "Photos and videos of the clinic",
+    "gallery_lead": "A quick look inside Sorriso Dental Clinics in Sheikh Zayed: reception, treatment rooms and sterilization, plus videos from inside the clinic.",
+    "gallery_photos_head": "Clinic photos",
+    "gallery_videos_head": "Clinic videos",
+    "gallery_hint": "Click any photo to view it full size.",
+    "gallery_close": "Close",
+    "gallery_prev": "Previous photo",
+    "gallery_next": "Next photo"
   },
   "book": {
     "kicker": "Appointments",

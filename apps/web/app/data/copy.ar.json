@@ -69,8 +69,8 @@
   "label_hours": "ساعات العمل",
   "intl": "دولي",
   "team_kicker": "فريقنا الطبي",
-  "team_count_num": "10",
-  "team_count_text": "أطباء متخصصين",
+  "team_count_num": "",
+  "team_count_text": "فريق أطباء يعمل بالجامعات المصرية",
   "book_kicker": "الحجز",
   "book_title": "احجز موعدك",
   "book_intro": "هل ترغب في الاهتمام بصحة ابتسامتك؟ تواصل مع عيادات سوريسو للاستفسار عن خدماتنا أو طلب موعد.",
@@ -123,17 +123,19 @@
     "address_ar": "ذا جيت بلازا مول، مبنى B1، الدور الثاني، وحدة 13، الشيخ زايد، الجيزة",
     "address_en": "The Gate Plaza Mall, Building B1, 2nd floor, Unit 13, Sheikh Zayed, Giza",
     "phone_local": "01002263800",
-    "phone_intl": "+20 100 226 3800",
+    "phone_intl": "(+20) 100 226 3800",
     "email": "info@sorrisoclinics.com",
     "hours_ar": "السبت إلى الخميس، من 2 ظهرًا إلى 10 مساءً",
     "hours_en": "Saturday to Thursday, 2 pm to 10 pm",
     "hours_note_ar": "الجمعة إجازة",
     "hours_note_en": "Closed on Friday",
     "whatsapp": "https://wa.me/201002263800",
-    "maps": "https://maps.app.goo.gl/V9YsawDFHhW2evqD8",
-    "facebook": "https://www.facebook.com/Sorrisoclinics",
-    "instagram": "https://www.instagram.com/sorrisoclinics/",
-    "tiktok": "https://www.tiktok.com/@sorrisoclinics"
+    "maps": "https://www.google.com/maps/search/?api=1&query=Sorriso+Dental+Clinic+The+Gate+Plaza+Mall+Sheikh+Zayed",
+    "facebook": "https://www.facebook.com/search/top?q=Sorriso%20Dental%20Clinic",
+    "instagram": "https://www.instagram.com/explore/search/keyword/?q=sorriso%20dental%20clinic",
+    "tiktok": "https://www.tiktok.com/search?q=Sorriso%20Dental%20Clinic",
+    "phone_display": "(+20) 100 226 3800",
+    "phone_tel": "+201002263800"
   },
   "services": [
     {
@@ -211,9 +213,29 @@
       "h1": "زيارة العيادة"
     },
     "book": {
+      "prevMonth": "الشهر السابق",
+      "nextMonth": "الشهر التالي",
       "title": "حجز موعد · عيادات سوريسو",
       "kicker": "الحجز",
       "h1": "احجز موعدك"
     }
-  }
+  },
+  "map_load": "عرض الخريطة",
+  "map_note": "الخريطة تُحمَّل من Google عند الضغط فقط",
+  "visit_lead": "زورنا في ذا جيت بالزا مول، أو تواصل معنا هاتفيًا أو عبر واتساب",
+  "img_lobby": "استقبال عيادات سوريسو وحائط الشعار الذهبي",
+  "img_entrance": "مدخل العيادة والزجاج الأمامي بشعار سوريسو",
+  "img_exam": "غرفة كشف بأجهزة أسنان حديثة وإضاءة طبيعية",
+  "img_sterilization": "غرفة التعقيم وأجهزة الأوتوكلاف في العيادة",
+  "img_waiting": "صالة انتظار العيادة بكراسي مريحة",
+  "navGallery": "فيديوهات وصور",
+  "gallery_kicker": "فيديوهات وصور",
+  "gallery_title": "صور وفيديوهات العيادة",
+  "gallery_lead": "جولة سريعة داخل عيادات سوريسو بالشيخ زايد: الاستقبال، غرف الكشف، والتعقيم، وفيديوهات من داخل العيادة.",
+  "gallery_photos_head": "صور العيادة",
+  "gallery_videos_head": "فيديوهات العيادة",
+  "gallery_hint": "اضغط على أي صورة لعرضها بالحجم الكامل.",
+  "gallery_close": "إغلاق",
+  "gallery_prev": "الصورة السابقة",
+  "gallery_next": "الصورة التالية"
 }

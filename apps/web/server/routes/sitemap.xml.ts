@@ -9,7 +9,7 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const origin = (config.public.siteUrl || 'https://sorriso.2.24.50.216.sslip.io').replace(/\/$/, '')
 
-  const staticPaths = ['', '/about', '/services', '/booking', '/contact', '/privacy', '/articles']
+  const staticPaths = ['', '/about', '/services', '/gallery', '/booking', '/contact', '/privacy', '/articles']
 
   // The API origin is a build-time default; the container passes API_ORIGIN at
   // runtime, and the site's own /api proxy is the last resort.

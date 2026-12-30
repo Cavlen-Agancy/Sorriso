@@ -14,6 +14,7 @@ const nav = computed(() => [
   { to: localePath('/'), path: '/', label: t('s2.navHome') },
   { to: localePath('/about'), path: '/about', label: t('s2.navAbout') },
   { to: localePath('/services'), path: '/services', label: t('s2.navServices') },
+  { to: localePath('/gallery'), path: '/gallery', label: t('s2.navGallery') },
   { to: localePath('/contact'), path: '/contact', label: t('s2.navContact') },
 ])
 

@@ -1509,7 +1509,7 @@
       "address_ar": "ذا جيت بلازا مول، مبنى B1، الدور الثاني، وحدة 13، الشيخ زايد، الجيزة",
       "address_en": "The Gate Plaza Mall, Building B1, 2nd floor, Unit 13, Sheikh Zayed, Giza",
       "phone_local": "01002263800",
-      "phone_intl": "+20 100 226 3800",
+      "phone_intl": "(+20) 100 226 3800",
       "email": "info{'@'}sorrisoclinics.com",
       "hours_ar": "السبت إلى الخميس، من 2 ظهرًا إلى 10 مساءً",
       "hours_en": "Saturday to Thursday, 2 pm to 10 pm",
@@ -1519,7 +1519,9 @@
       "maps": "https://www.google.com/maps/search/?api=1&query=Sorriso+Dental+Clinic+The+Gate+Plaza+Mall+Sheikh+Zayed",
       "facebook": "https://www.facebook.com/search/top?q=Sorriso%20Dental%20Clinic",
       "instagram": "https://www.instagram.com/explore/search/keyword/?q=sorriso%20dental%20clinic",
-      "tiktok": "https://www.tiktok.com/search?q=Sorriso%20Dental%20Clinic"
+      "tiktok": "https://www.tiktok.com/search?q=Sorriso%20Dental%20Clinic",
+      "phone_display": "(+20) 100 226 3800",
+      "phone_tel": "+201002263800"
     },
     "services": [
       {
@@ -1611,7 +1613,17 @@
     "img_entrance": "مدخل العيادة والزجاج الأمامي بشعار سوريسو",
     "img_exam": "غرفة كشف بأجهزة أسنان حديثة وإضاءة طبيعية",
     "img_sterilization": "غرفة التعقيم وأجهزة الأوتوكلاف في العيادة",
-    "img_waiting": "صالة انتظار العيادة بكراسي مريحة"
+    "img_waiting": "صالة انتظار العيادة بكراسي مريحة",
+    "navGallery": "فيديوهات وصور",
+    "gallery_kicker": "فيديوهات وصور",
+    "gallery_title": "صور وفيديوهات العيادة",
+    "gallery_lead": "جولة سريعة داخل عيادات سوريسو بالشيخ زايد: الاستقبال، غرف الكشف، والتعقيم، وفيديوهات من داخل العيادة.",
+    "gallery_photos_head": "صور العيادة",
+    "gallery_videos_head": "فيديوهات العيادة",
+    "gallery_hint": "اضغط على أي صورة لعرضها بالحجم الكامل.",
+    "gallery_close": "إغلاق",
+    "gallery_prev": "الصورة السابقة",
+    "gallery_next": "الصورة التالية"
   },
   "book": {
     "kicker": "حجز موعد",
